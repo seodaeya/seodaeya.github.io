@@ -275,6 +275,7 @@ excerpt: "기존 무회전 모델을 둘째에게 물려주고 첫째용으로 �
 <p><strong>기준일</strong>: 2026년 11월 21일. 이 글은 직접 구매한 제품의 동봉 매뉴얼과 실제 조립 과정을 바탕으로 작성했습니다. 제품 사양과 구성은 구매 시점과 옵션에 따라 달라질 수 있으므로, 조립 전에 반드시 동봉된 매뉴얼을 확인하세요.</p>
 <p><strong>함께 보면 좋은 글</strong></p>
 <ul>
+<li><a href="/posts/20261121-2-xpanse-electric-standing-desk-assembly-guide/">전동 모션데스크 추천: Xpanse 1200×600 조립·사용법 후기</a></li>
 <li><a href="/posts/20261117-2-child-allowance-2026-2027-expansion-guide/">아동수당 2026·2027 총정리: 지역별 지급액·확대 논의</a></li>
 <li><a href="/planner/">가족 플래너: 아이 일정과 준비물을 한곳에서 관리하기</a></li>
 <li><a href="/time-train/">아이 시간 학습: 시계 읽기와 시간 감각 익히기</a></li>
