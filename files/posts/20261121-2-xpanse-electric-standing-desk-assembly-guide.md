@@ -187,7 +187,7 @@ excerpt: "Xpanse 1200×600 전동 모션데스크를 직접 개봉·조립하며
 
 ## 🏠 6. 임시 배치 → 아이 방 정식 배치 완료 모습
 
-조립을 막 마쳤을 때 거실 한쪽에 임시로 세워 둔 모습과, 실제로 <strong>동봉된 그레이 데스크 매트(`I×1`)와 핸드 컨트롤러</strong>까지 모두 장착해 <strong>아이 방에 정식 배치한 모습</strong>입니다. 컴팩트한 `1200×600mm` 사이즈라 아이 방에 깔끔하게 들어가고, [유어체어스 띵크 메쉬 의자](/posts/20261121-1-your-chairs-think-mesh-child-chair-review/)와 조합해 두니 공간 활용도도 좋습니다.
+조립을 막 마쳤을 때 거실 한쪽에 임시로 세워 둔 모습과, 실제로 <strong>핸드 컨트롤러와 별도 구매한 그레이 데스크 매트</strong>까지 모두 세팅해 <strong>아이 방에 정식 배치한 모습</strong>입니다. 컴팩트한 `1200×600mm` 사이즈라 아이 방에 깔끔하게 들어가고, [유어체어스 띵크 메쉬 의자](/posts/20261121-1-your-chairs-think-mesh-child-chair-review/)와 조합해 두니 공간 활용도도 좋습니다.
 
 <div style="margin: 28px 0; text-align: center;">
   <img src="/images/standing_desk_finished.jpg" alt="조립 직후 거실에 임시로 배치해 본 Xpanse 전동 모션데스크" width="1024" height="776" loading="lazy" style="max-width: 720px; width: 100%; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);" />
@@ -196,10 +196,10 @@ excerpt: "Xpanse 1200×600 전동 모션데스크를 직접 개봉·조립하며
 
 <div style="margin: 28px 0; text-align: center;">
   <img src="/images/standing_desk_kids_room.jpg" alt="아이 방에 데스크 매트와 컨트롤러, 유어체어스 의자까지 함께 배치한 Xpanse 전동 모션데스크" width="1024" height="790" loading="lazy" style="max-width: 720px; width: 100%; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);" />
-  <p style="margin-top: 10px; font-size: 13px; color: var(--text-secondary, #a1a1aa);">▲ 아이 방에 최종 배치한 모습. 동봉된 그레이 데스크 매트와 우측 하단 컨트롤러, 유어체어스 의자까지 세팅을 마쳤습니다.</p>
+  <p style="margin-top: 10px; font-size: 13px; color: var(--text-secondary, #a1a1aa);">▲ 아이 방에 최종 배치한 모습. 별도 구매한 그레이 데스크 매트와 우측 하단 컨트롤러, 유어체어스 의자까지 세팅을 마쳤습니다.</p>
 </div>
 
-- <strong>장점</strong>: 라벨별 나사 포장 덕분에 조립 동선이 깔끔하고, 하부 타공과 완충 패드·데스크 매트·케이블 클립·컵홀더·헤드폰 걸이까지 기본 제공되어 구성이 알찹니다. 동봉 매뉴얼상으로는 메모리 4개와 차일드락(`Loc`), 충돌 방지 기능도 안내되어 있어 아이 방에서 실사용하며 활용할 수 있습니다. *(다만 막 배치를 마친 단계라 차일드락·충돌 방지 실동작은 아직 직접 써보지 않은 상태입니다.)*
+- <strong>장점</strong>: 라벨별 나사 포장 덕분에 조립 동선이 깔끔하고, 하부 타공과 완충 패드·케이블 클립·컵홀더·헤드폰 걸이까지 기본 제공되어 구성이 알찹니다. 동봉 매뉴얼상으로는 메모리 4개와 차일드락(`Loc`), 충돌 방지 기능도 안내되어 있어 아이 방에서 실사용하며 활용할 수 있습니다. *(다만 막 배치를 마친 단계라 차일드락·충돌 방지 실동작은 아직 직접 써보지 않은 상태입니다.)*
 - <strong>참고할 점</strong>: 싱글 모터 + 구동축 연결 구조이므로 초반 `L1=L2` 수평 맞추기와 `M-A` 무두 볼트 고정을 꼼꼼히 해야 합니다. 또 상판을 뒤집어 조립할 때 찍힘을 막으려면 포장된 <strong>모서리 보호대</strong>를 끼운 상태로 작업하는 편이 안전합니다.
 
 ---
