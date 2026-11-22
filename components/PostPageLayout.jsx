@@ -13,6 +13,7 @@ import SmartRandomWidget from '@/components/SmartRandomWidget';
 import { useTrackReading, useReadPostsSet, isContentRead } from '@/lib/readingHistory';
 import { loadMermaid } from '@/lib/mermaidClient';
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import styles from '@/styles/post.module.css';
 
 const PostContent = React.memo(function PostContent({ content }) {
@@ -71,8 +72,76 @@ export default function PostPageLayout({
   const postId = canonicalId || id;
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [copiedInsta, setCopiedInsta] = useState(false);
+  const [lightboxImg, setLightboxImg] = useState(null);
+  const [zoomScale, setZoomScale] = useState(1);
+  const [panOffset, setPanOffset] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const dragStartRef = React.useRef({ x: 0, y: 0, ox: 0, oy: 0 });
   useTrackReading(`posts/${postId}`);
   const readSet = useReadPostsSet();
+
+  const openLightbox = (src, alt) => {
+    setLightboxImg({ src, alt });
+    setZoomScale(1);
+    setPanOffset({ x: 0, y: 0 });
+  };
+
+  const closeLightbox = () => {
+    setLightboxImg(null);
+    setZoomScale(1);
+    setPanOffset({ x: 0, y: 0 });
+    setIsDragging(false);
+  };
+
+  const clampZoom = (val) => Math.min(3, Math.max(0.5, Number(val.toFixed(2))));
+
+  const handleZoomIn = (e) => {
+    e?.stopPropagation();
+    setZoomScale((prev) => clampZoom(prev + 0.4));
+  };
+
+  const handleZoomOut = (e) => {
+    e?.stopPropagation();
+    setZoomScale((prev) => {
+      const next = clampZoom(prev - 0.4);
+      if (next <= 1) setPanOffset({ x: 0, y: 0 });
+      return next;
+    });
+  };
+
+  const handleZoomReset = (e) => {
+    e?.stopPropagation();
+    setZoomScale(1);
+    setPanOffset({ x: 0, y: 0 });
+  };
+
+  useEffect(() => {
+    const contentEl = document.getElementById('post-content');
+    const handleImgClick = (e) => {
+      const target = e.target;
+      if (target && target.tagName === 'IMG' && target.src) {
+        openLightbox(target.src, target.alt || '');
+      }
+    };
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    };
+    contentEl?.addEventListener('click', handleImgClick);
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      contentEl?.removeEventListener('click', handleImgClick);
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, [id]);
+
+  useEffect(() => {
+    if (!lightboxImg) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [lightboxImg]);
 
   useEffect(() => {
     // 1. Wrap any remaining tables into isolated scroll containers
@@ -548,6 +617,91 @@ export default function PostPageLayout({
         {/* Floating Table of Contents */}
         <TOC contentSelector="#post-content" id={id} />
       </div>
+
+      {lightboxImg && typeof document !== 'undefined' && createPortal(
+        <div
+          className={styles.lightboxOverlay}
+          role="dialog"
+          aria-modal="true"
+          aria-label="이미지 크게 보기"
+          onClick={closeLightbox}
+          onWheel={(e) => {
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 0.25 : -0.25;
+            setZoomScale((prev) => {
+              const next = clampZoom(prev + delta);
+              if (next <= 1) setPanOffset({ x: 0, y: 0 });
+              return next;
+            });
+          }}
+        >
+          <button
+            type="button"
+            className={styles.lightboxCloseBtn}
+            aria-label="이미지 확대 닫기"
+            onClick={closeLightbox}
+          >
+            ✕
+          </button>
+          <div className={styles.lightboxStage} onClick={(e) => e.stopPropagation()}>
+            <img
+              src={lightboxImg.src}
+              alt={lightboxImg.alt}
+              draggable={false}
+              className={styles.lightboxImage}
+              style={{
+                transform: `translate3d(${panOffset.x}px, ${panOffset.y}px, 0) scale(${zoomScale})`,
+                cursor: zoomScale > 1 ? (isDragging ? 'grabbing' : 'grab') : 'zoom-in',
+                transition: isDragging ? 'none' : 'transform 0.16s ease-out',
+              }}
+              onDoubleClick={(e) => {
+                e.stopPropagation();
+                if (zoomScale > 1) {
+                  handleZoomReset();
+                } else {
+                  setZoomScale(2);
+                }
+              }}
+              onPointerDown={(e) => {
+                if (zoomScale <= 1) return;
+                e.preventDefault();
+                setIsDragging(true);
+                dragStartRef.current = {
+                  x: e.clientX,
+                  y: e.clientY,
+                  ox: panOffset.x,
+                  oy: panOffset.y,
+                };
+              }}
+              onPointerMove={(e) => {
+                if (!isDragging) return;
+                setPanOffset({
+                  x: dragStartRef.current.ox + (e.clientX - dragStartRef.current.x),
+                  y: dragStartRef.current.oy + (e.clientY - dragStartRef.current.y),
+                });
+              }}
+              onPointerUp={() => setIsDragging(false)}
+              onPointerCancel={() => setIsDragging(false)}
+            />
+          </div>
+          <div className={styles.lightboxControls} onClick={(e) => e.stopPropagation()}>
+            <button type="button" className={styles.lightboxCtrlBtn} onClick={handleZoomOut} aria-label="축소">
+              －
+            </button>
+            <span className={styles.lightboxZoomLabel}>{Math.round(zoomScale * 100)}%</span>
+            <button type="button" className={styles.lightboxCtrlBtn} onClick={handleZoomIn} aria-label="확대">
+              ＋
+            </button>
+            <button type="button" className={styles.lightboxCtrlBtn} onClick={handleZoomReset} aria-label="원래 크기로">
+              맞춤
+            </button>
+          </div>
+          {lightboxImg.alt && (
+            <p className={styles.lightboxCaption}>{lightboxImg.alt}</p>
+          )}
+        </div>,
+        document.body
+      )}
     </>
   );
 }

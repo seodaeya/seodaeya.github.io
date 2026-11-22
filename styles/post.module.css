@@ -137,6 +137,12 @@
   max-width: 100%;
   height: auto;
   border-radius: 12px;
+  cursor: zoom-in;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.content img:hover {
+  transform: scale(1.01);
 }
 
 .content p {
@@ -781,5 +787,119 @@
 .content :global(.mermaid .cluster-label) {
   color: #0f172a !important;
   font-weight: 600;
+}
+
+/* 본문 이미지 확대 보기(Lightbox) 모달 */
+.lightboxOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(2, 6, 23, 0.92);
+  backdrop-filter: blur(6px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+.lightboxCloseBtn {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lightboxCloseBtn:hover {
+  background: rgba(30, 41, 59, 0.95);
+  transform: scale(1.06);
+}
+
+.lightboxStage {
+  max-width: 92vw;
+  max-height: 76vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.lightboxImage {
+  max-width: 92vw;
+  max-height: 76vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  user-select: none;
+  touch-action: none;
+}
+
+.lightboxControls {
+  position: relative;
+  z-index: 2;
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.lightboxCtrlBtn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(30, 41, 59, 0.85);
+  color: #f8fafc;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.lightboxCtrlBtn:hover {
+  background: rgba(56, 189, 248, 0.25);
+}
+
+.lightboxZoomLabel {
+  min-width: 50px;
+  text-align: center;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.lightboxCaption {
+  position: relative;
+  z-index: 2;
+  margin-top: 10px;
+  max-width: 90vw;
+  color: #cbd5e1;
+  font-size: 0.88rem;
+  text-align: center;
+  line-height: 1.5;
 }
 
