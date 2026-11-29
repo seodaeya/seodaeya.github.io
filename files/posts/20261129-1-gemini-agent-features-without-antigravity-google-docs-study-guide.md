@@ -35,7 +35,7 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
 
 ### ① Deep Research (딥 리서치): 자율 웹·문서 심층 조사 에이전트
 
-단순 검색 답변이 아니라, 주제를 던지면 제미나이가 <strong>스스로 리서치 계획(Research Plan)을 세우고 수십\~수백 개의 웹 출처와 내 Google Drive 문서를 반복 탐색·교차 검증</strong>해 출처가 달린 장문의 보고서를 만들어 줍니다.
+단순 검색 답변이 아니라, 주제를 던지면 제미나이가 <strong>스스로 리서치 계획(Research Plan)을 세우고 여러 웹 출처와 내 Google Drive 문서를 반복 탐색·교차 검증</strong>해 출처가 달린 장문의 보고서를 만들어 줍니다.
 
 - <strong>어떻게 쓰나</strong>:
   1. 제미나이 채팅창 하단 도구에서 <strong>Deep Research</strong>를 선택합니다.
@@ -59,10 +59,10 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
 
 매번 "나는 개념과 큰 그림 위주로 배우고 싶으니, 코드 문법보다는 동작 원리와 트레이드오프 중심으로 설명해 줘"라고 프롬프트를 반복 입력할 필요 없이, <strong>고정 지침과 참고 파일을 저장해 두고 채팅에서 불러 쓰는 맞춤형 기능</strong>입니다. 기존의 <strong>Gems(젬스)</strong>가 이 <strong>Skills</strong>로 전환되고 있습니다.
 
-> <strong>Gems 전환 일정</strong>: 2026년 11월 17일부터 개인 Google 계정의 Gems는 <strong>읽기 전용</strong>이 되었고, 2026년 12월 17일에 Gemini Apps에서 제거됩니다. 기존 Gem은 자동으로 Skill로 전환되며, 새로 만들려면 <strong>Gemini 사이드바 → Customize → Skills → Create → Create manually</strong> 순서로 들어가면 됩니다. 채팅에서는 `/스킬명`(곧 `@스킬명`)으로 호출합니다.
+> <strong>Gems 전환 일정</strong>: 2026년 11월 17일부터 개인 Google 계정의 Gems는 <strong>읽기 전용</strong>이 되었고, 2026년 12월 17일에 Gemini Apps에서 제거됩니다. 기존 Gem은 자동으로 Skill로 전환되며, 새로 만들려면 <strong>Gemini 사이드바 → Customize → Skills → Create → Create manually</strong> 순서로 들어가면 됩니다. 채팅에서는 `/스킬명`(곧 `@스킬명`)으로 직접 호출하거나, 여러 Skill을 조합하고 Gemini가 관련성을 판단해 자동 적용할 수도 있습니다.
 
 - <strong>지원 범위</strong>: 만 18세 이상 개인 Google 계정에서 사용할 수 있고, 활성 스킬은 최대 100개, 첨부 파일은 스킬당 100MB까지 지원합니다.
-- <strong>주의</strong>: Skills는 아직 <strong>Canvas·Deep Research와 함께 동작하지 않습니다.</strong> 개념 정리는 일반 채팅에서 Skill로 하고, 심층 조사는 Deep Research를 별도로 실행하는 식으로 나눠 쓰세요.
+- <strong>주의</strong>: Skills는 일반 채팅과 <strong>Workspace 연결 앱</strong>에서는 사용할 수 있지만, 아직 <strong>Canvas·Deep Research와는 함께 동작하지 않습니다.</strong> 개념 정리는 일반 채팅에서 Skill로 하고, 심층 조사는 Deep Research를 별도로 실행하는 식으로 나눠 쓰세요.
 - <strong>추천 Skill 세팅 예시 (실무형 기술 개념 튜터)</strong>:
   - <strong>역할</strong>: 15년 차 시니어 시스템 아키텍트 겸 친절한 기술 멘토
   - <strong>출력 규칙</strong>:
@@ -77,16 +77,16 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
 - <strong>어떻게 쓰나</strong>:
   - Gemini 입력창 아래의 <strong>`Task`</strong> 버튼을 누르고, 원하는 작업을 자연어로 설명합니다. 예: *"매주 월요일 오전 7시에 지난주 주요 클라우드·보안·AI 아키텍처 이슈 3가지를 골라, 핵심 배경과 실무 체크포인트 위주로 요약해 줘"*
   - 만든 일정은 사이드바의 <strong>`Scheduled`</strong> 페이지에서 확인·수정·일시정지할 수 있습니다.
-- <strong>무료 한도</strong>: 무료·Google AI Plus는 활성 스케줄 10개까지, 하루 1회 실행이 기본입니다. Pro·Ultra는 50개까지 만들 수 있고 시간 단위·이벤트 기반 예약도 지원합니다. (계정·국가에 따라 달라질 수 있습니다.)
-- <strong>주의</strong>: Tasks는 현재 <strong>개인 Google 계정 전용</strong>이라 회사·학교 계정에서는 사용할 수 없습니다.
+- <strong>플랜별 한도</strong>: 무료·Google AI Plus는 활성 스케줄 10개까지 <strong>시간 기반 일정을 하루 최대 1회</strong> 실행할 수 있으며, 실행 시각은 정확한 정시가 아닌 대략적인 시간대로 동작합니다. Pro·Ultra는 50개까지 만들 수 있고 시간 기반 일정 외에 <strong>Gmail·주제 모니터</strong>도 지원합니다. (계정·국가에 따라 달라질 수 있습니다.)
+- <strong>주의</strong>: Tasks는 현재 <strong>만 18세 이상 개인 Google 계정 전용</strong>이며 <strong>Gemini 활동 기록(History)이 켜져 있어야</strong> 동작합니다. 회사·학교 계정에서는 사용할 수 없습니다.
 
-### ⑤ Google Docs 네이티브 연동 & NotebookLM 조합
+### ⑤ 공부 자료를 쌓는 Google Docs · NotebookLM 조합
 
 공부의 최종 종착지를 <strong>Google Docs</strong>로 잡았다면 두 가지 도구가 가장 강력합니다.
 
 1. <strong>Google Docs 내보내기 & 사이드패널 (`Gemini에게 물어보기`)</strong>:
    - 무료 플랜에서도 제미나이 웹에서 만든 Deep Research 보고서나 Canvas 노트를 클릭 한 번으로 <strong>Google Docs로 내보내</strong> 정리할 수 있습니다.
-   - <strong>Google AI Pro 이상 또는 Workspace</strong>를 사용 중이라면 Docs 문서 안에서 우측 상단 Gemini 사이드패널을 열어, 현재 문서를 문맥 삼아 <strong>핵심 요약, 용어 사전 추가, 관련 개념 비교표 삽입</strong>이나 <strong>`@파일명`</strong> 기반 교차 정리까지 바로 실행할 수 있습니다. 무료 플랜에는 Docs 내 Gemini 사이드패널이 포함되지 않습니다.
+   - <strong>Google AI Pro 이상</strong> 또는 <strong>Gemini가 포함된 Google Workspace 유료 계정</strong>을 사용 중이라면 Docs 문서 안에서 우측 상단 Gemini 사이드패널을 열어, 현재 문서를 문맥 삼아 <strong>핵심 요약, 용어 사전 추가, 관련 개념 비교표 삽입</strong>이나 <strong>`@파일명`</strong> 기반 교차 정리까지 바로 실행할 수 있습니다. 무료 플랜에는 Docs 내 Gemini 사이드패널이 포함되지 않습니다.
 2. <strong>NotebookLM + Google Docs 내보내기</strong>:
    - 공식 기술 문서 PDF, 유튜브 강연, 아티클 URL을 NotebookLM 노트북에 넣어 두면 <strong>내가 올린 자료만을 근거로(환각을 최소화해)</strong> 질의응답과 스터디 가이드를 만들어 줍니다.
    - 정리된 노트는 무료 사용자도 클릭 한 번으로 Google Docs로 내보내 나만의 학습 아카이브로 합칠 수 있습니다.
@@ -138,13 +138,13 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
 </tr>
 <tr>
 <td><strong>Tasks</strong></td>
-<td>10개·1일 1회</td>
-<td>10개·1일 1회</td>
+<td>10개·시간 기반 1일 1회</td>
+<td>10개·시간 기반 1일 1회</td>
 </tr>
 <tr>
 <td><strong>Docs 연동</strong></td>
 <td>내보내기만</td>
-<td>Docs·Gmail·Sheets</td>
+<td>내보내기 + 일부 앱 보조</td>
 </tr>
 <tr>
 <td><strong>스토리지</strong></td>
@@ -194,8 +194,8 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
 </tr>
 <tr>
 <td><strong>Tasks</strong></td>
-<td>50개·시간 단위</td>
-<td>50개·시간 단위</td>
+<td>50개·모니터 포함</td>
+<td>50개·모니터 포함</td>
 </tr>
 <tr>
 <td><strong>Docs 연동</strong></td>
@@ -238,7 +238,7 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
    - 내보낸 Docs 문서의 맨 위에 <strong>`[핵심 메모 & 질문 키워드]`</strong> 섹션을 직접 2\~3줄 덧붙입니다.
    - 유료 사용자라면 Docs 우측 사이드패널 Gemini에게, 무료 사용자라면 제미나이 채팅창에 핵심 내용을 붙여 넣어 *"이 주제와 관련해 실제로 문제를 풀거나 AI에게 다시 질문할 때 꼭 기억해야 할 체크리스트 5가지를 뽑아줘"*라고 시켜 문서 상단에 정리합니다.
 4. <strong>Tasks로 감각 유지 (주 1회)</strong>
-   - 매주 1회 예약 브리핑으로 관심 분야의 최신 변화만 가볍게 받아보고, 중요한 내용만 기존 Google Docs에 덧붙입니다. *(무료·Plus는 1일 1회 실행 한도가 있으므로 주 1회면 충분합니다. 회사·학교 계정에서는 사용할 수 없습니다.)*
+   - 매주 1회 예약 브리핑으로 관심 분야의 최신 변화만 가볍게 받아보고, 중요한 내용만 기존 Google Docs에 덧붙입니다. *(무료·Plus는 시간 기반 일정이 하루 최대 1회까지 가능하므로 주 1회면 충분합니다. 개인 계정의 활동 기록이 켜져 있어야 하며, 회사·학교 계정에서는 사용할 수 없습니다.)*
 
 ---
 
@@ -246,7 +246,7 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
 
 ### 무료 플랜으로도 Tasks를 쓸 수 있나요?
 
-한국에서는 2026년 11월 17일부터 무료로 사용할 수 있습니다. 다만 <strong>개인 Google 계정 전용</strong>이고, 무료·Plus는 활성 스케줄 10개·1일 1회 실행이 기본입니다. 회사·학교 계정에서는 사용할 수 없습니다.
+한국에서는 2026년 11월 17일부터 무료로 사용할 수 있습니다. 다만 <strong>만 18세 이상 개인 Google 계정 전용</strong>이며 <strong>활동 기록(History)이 활성화</strong>되어 있어야 합니다. 무료·Plus는 활성 스케줄 10개·시간 기반 일정 1일 최대 1회가 기본이고, 회사·학교 계정에서는 사용할 수 없습니다.
 
 ### Gems가 사라지나요?
 
@@ -254,11 +254,11 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
 
 ### Google Docs로 내보내기는 무료인가요?
 
-Deep Research·Canvas 결과를 Docs로 <strong>내보내는 것</strong>은 무료 플랜에서도 가능합니다. 다만 Docs 문서 안에서 Gemini 사이드패널을 쓰는 기능은 Google AI Pro 이상 또는 Workspace 플랜이 필요합니다.
+Deep Research·Canvas 결과를 Docs로 <strong>내보내는 것</strong>은 무료 플랜에서도 가능합니다. 다만 Docs 문서 안에서 Gemini 사이드패널을 본격적으로 쓰려면 Google AI Pro 이상 또는 Gemini가 포함된 Google Workspace 유료 플랜이 필요합니다.
 
 ### Skills를 Deep Research나 Canvas에서도 쓸 수 있나요?
 
-아직 안 됩니다. Skills는 일반 채팅에서 호출하는 방식이며, Canvas·Deep Research와는 함께 동작하지 않습니다. 개념 정리는 Skill, 심층 조사는 Deep Research로 나눠 쓰세요.
+아직 안 됩니다. Skills는 일반 채팅과 Workspace 연결 앱에서 호출하거나 자동 적용할 수 있지만, 아직 Canvas·Deep Research와는 함께 동작하지 않습니다. 개념 정리는 Skill, 심층 조사는 Deep Research로 나눠 쓰세요.
 
 ---
 
