@@ -325,6 +325,29 @@
   .content table {
     min-width: 580px;
   }
+
+  /* 플랜 비교 표: 모바일에서도 3개 열이 한 화면에 들어오도록 압축 */
+  .content :global(.plan-compare) table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .content :global(.plan-compare) th,
+  .content :global(.plan-compare) td {
+    padding: 10px 8px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    min-width: 0;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .content :global(.plan-compare) th:first-child,
+  .content :global(.plan-compare) td:first-child {
+    width: 84px;
+    min-width: 0;
+  }
 }
 
 @media (max-width: 600px) {

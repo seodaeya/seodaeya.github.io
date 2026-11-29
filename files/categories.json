@@ -1,6 +1,20 @@
 {
   "AI & Intelligence": [
     {
+      "title": "안티그래비티 없이 쓰는 제미나이 에이전트 기능과 Google Docs 공부법",
+      "file": "posts/20261129-1-gemini-agent-features-without-antigravity-google-docs-study-guide.md",
+      "tags": [
+        "Gemini",
+        "GoogleDocs",
+        "AIAgent",
+        "DeepResearch",
+        "Canvas",
+        "Skills",
+        "GeminiTasks",
+        "공부법"
+      ]
+    },
+    {
       "title": "AI 에이전트 브라우저 비교: ChatGPT · Claude · Gemini",
       "file": "posts/20261117-3-ai-agent-browser-comparison-chatgpt-claude-gemini.md",
       "tags": [
