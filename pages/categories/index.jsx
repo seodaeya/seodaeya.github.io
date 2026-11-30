@@ -2,6 +2,7 @@ import Link from 'next/link';
 import fs from 'fs';
 import path from 'path';
 import SEO from '@/components/SEO';
+import { toCategorySlug } from '@/lib/site';
 import { useReadPostsSet, isContentRead } from '@/lib/readingHistory';
 import styles from '@/styles/categories.module.css';
 
@@ -62,7 +63,7 @@ export default function Categories({ categories }) {
             {Object.keys(categories).map(category => (
               <a 
                 key={category} 
-                href={`#category-${category}`}
+                href={`#category-${toCategorySlug(category)}`}
                 className="category-badge"
               >
                 {category} ({categories[category].length})
@@ -76,7 +77,7 @@ export default function Categories({ categories }) {
           {Object.keys(categories).map(category => (
             <section 
               key={category} 
-              id={`category-${category}`}
+              id={`category-${toCategorySlug(category)}`}
               className={styles.categorySection}
             >
               <div className={styles.sectionHeader}>

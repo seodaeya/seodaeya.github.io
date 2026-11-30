@@ -1,12 +1,16 @@
 import Header from './Header';
 import Footer from './Footer';
 import CoupangSideBanner from './CoupangSideBanner';
+import { COUPANG_AFFILIATE_PAUSED } from '@/lib/coupangWidget';
 import styles from '@/styles/layout.module.css';
 
 export default function Layout({ children }) {
   return (
     <>
-      <div className={styles.layout}>
+      <div
+        className={styles.layout}
+        data-adsense-review={COUPANG_AFFILIATE_PAUSED ? 'true' : undefined}
+      >
         <Header />
         <main className={styles.main}>{children}</main>
         <Footer />

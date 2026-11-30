@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { SITE_URL } from '@/lib/site';
+import { SITE_URL, toCategorySlug } from '@/lib/site';
 import SEO from '@/components/SEO';
 import Comments from '@/components/Comments';
 import Sponsor from '@/components/Sponsor';
@@ -68,6 +68,7 @@ export default function PostPageLayout({
   views,
   canonicalId,
   dateModified,
+  faqItems,
 }) {
   const postId = canonicalId || id;
   const [copiedUrl, setCopiedUrl] = useState(false);
@@ -372,6 +373,7 @@ export default function PostPageLayout({
         date={frontmatter.date}
         dateModified={dateModified}
         noindex={frontmatter.noindex === true}
+        faqItems={faqItems}
       />
 
       {/* Reading Progress Bar (Fixed Top) */}
@@ -393,7 +395,7 @@ export default function PostPageLayout({
           <header className={styles.postHeader}>
             {frontmatter.category && (
               <Link
-                href={`/categories/#category-${frontmatter.category}`}
+                href={`/categories/#category-${toCategorySlug(frontmatter.category)}`}
                 className="category-badge"
                 style={{ marginBottom: '16px' }}
               >

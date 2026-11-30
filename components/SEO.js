@@ -16,6 +16,7 @@ export default function SEO({
   noindex = false,
   excerpt,
   category,
+  faqItems = [],
 }) {
   const siteSuffix = ' | 여전히, 나는 사람이다.';
   let pageTitle = (!title.includes('여전히, 나는 사람이다.') && title.length + siteSuffix.length <= 60)
@@ -133,6 +134,14 @@ export default function SEO({
       'author': {
         '@type': 'Person',
         'name': 'NaRD',
+        'jobTitle': 'Software Engineer',
+        'knowsAbout': [
+          'Software Engineering',
+          'AI Agents',
+          'Backend Architecture',
+          'Web Performance',
+          'SEO & GEO'
+        ],
         'url': `${SITE_URL}/about/`,
         'sameAs': [
           'https://github.com/seodaeya',
@@ -314,6 +323,25 @@ export default function SEO({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(specificSchema) }}
+        />
+      )}
+      {!noindex && Array.isArray(faqItems) && faqItems.length >= 2 && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              'mainEntity': faqItems.map(({ question, answer }) => ({
+                '@type': 'Question',
+                'name': question,
+                'acceptedAnswer': {
+                  '@type': 'Answer',
+                  'text': answer,
+                },
+              })),
+            }),
+          }}
         />
       )}
     </Head>

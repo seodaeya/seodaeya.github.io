@@ -8,11 +8,8 @@ import SmartRandomWidget from '@/components/SmartRandomWidget';
 export default function Header() {
   const router = useRouter();
   const [theme, setTheme] = useState('dark');
-  const [isEduOpen, setIsEduOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const eduDropdownRef = useRef(null);
-  const eduCloseTimeoutRef = useRef(null);
   const dropdownRef = useRef(null);
   const closeTimeoutRef = useRef(null);
   const mobileNavRef = useRef(null);
@@ -23,9 +20,6 @@ export default function Header() {
     setTheme(isLight ? 'light' : 'dark');
 
     const handleClickOutside = (event) => {
-      if (eduDropdownRef.current && !eduDropdownRef.current.contains(event.target)) {
-        setIsEduOpen(false);
-      }
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsServicesOpen(false);
       }
@@ -40,7 +34,6 @@ export default function Header() {
 
     const handleRouteChange = () => {
       setIsMobileMenuOpen(false);
-      setIsEduOpen(false);
       setIsServicesOpen(false);
     };
 
@@ -50,7 +43,6 @@ export default function Header() {
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       router.events?.off('routeChangeStart', handleRouteChange);
-      if (eduCloseTimeoutRef.current) clearTimeout(eduCloseTimeoutRef.current);
       if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     };
   }, [router]);
@@ -67,27 +59,11 @@ export default function Header() {
     };
   }, [isMobileMenuOpen]);
 
-  const handleEduMouseEnter = () => {
-    if (eduCloseTimeoutRef.current) {
-      clearTimeout(eduCloseTimeoutRef.current);
-      eduCloseTimeoutRef.current = null;
-    }
-    setIsServicesOpen(false);
-    setIsEduOpen(true);
-  };
-
-  const handleEduMouseLeave = () => {
-    eduCloseTimeoutRef.current = setTimeout(() => {
-      setIsEduOpen(false);
-    }, 200);
-  };
-
   const handleMouseEnter = () => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current);
       closeTimeoutRef.current = null;
     }
-    setIsEduOpen(false);
     setIsServicesOpen(true);
   };
 
@@ -141,11 +117,27 @@ export default function Header() {
           </Link>
 
           <Link 
+            href="/categories/#category-ai-intelligence" 
+            prefetch={false}
+            className={styles.navLink}
+          >
+            AI &amp; 기술
+          </Link>
+
+          <Link 
+            href="/categories/#category-dev-software" 
+            prefetch={false}
+            className={styles.navLink}
+          >
+            개발 &amp; 보안
+          </Link>
+
+          <Link 
             href="/categories/" 
             prefetch={false}
             className={`${styles.navLink} ${router.pathname === '/categories' || router.pathname.startsWith('/categories') ? styles.activeNavLink : ''}`}
           >
-            카테고리
+            전체 글
           </Link>
 
           <Link 
@@ -156,113 +148,7 @@ export default function Header() {
             랭킹 🏆
           </Link>
 
-          {/* 교육 (생활 속 배움) 드롭다운 */}
-          <div
-            className={styles.navDropdownWrapper}
-            ref={eduDropdownRef}
-            onMouseEnter={handleEduMouseEnter}
-            onMouseLeave={handleEduMouseLeave}
-          >
-            <button
-              type="button"
-              className={`${styles.navDropdownTrigger} ${isAnyEduActive ? styles.navDropdownTriggerActive : ''}`}
-              onClick={() => setIsEduOpen(!isEduOpen)}
-              aria-expanded={isEduOpen}
-            >
-              교육 🎒
-              <svg className={styles.dropdownArrow} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-
-            {isEduOpen && (
-              <div
-                className={styles.navDropdownMenu}
-                onMouseEnter={handleEduMouseEnter}
-                onMouseLeave={handleEduMouseLeave}
-              >
-                <Link
-                  href="/edu/"
-                  className={styles.dropdownItem}
-                  onClick={() => setIsEduOpen(false)}
-                >
-                  <div className={styles.dropdownItemTitle}>
-                    <span>🎒</span> 생활 속 배움 놀이터 (전체)
-                  </div>
-                  <div className={styles.dropdownItemDesc}>
-                    유치원·초등 생활 밀착형 학습 통합 홈
-                  </div>
-                </Link>
-
-                <Link
-                  href="/time-train/"
-                  className={styles.dropdownItem}
-                  onClick={() => setIsEduOpen(false)}
-                >
-                  <div className={styles.dropdownItemTitle}>
-                    <span>⏰</span> 시계 여행 (12시·24시)
-                  </div>
-                  <div className={styles.dropdownItemDesc}>
-                    분침을 움직이며 걸린 시간과 12시·24시 표기 익히기
-                  </div>
-                </Link>
-
-                <Link
-                  href="/edu/?tab=calendar"
-                  className={styles.dropdownItem}
-                  onClick={() => setIsEduOpen(false)}
-                >
-                  <div className={styles.dropdownItemTitle}>
-                    <span>🗓️</span> 달력과 날짜·요일 박사
-                  </div>
-                  <div className={styles.dropdownItemDesc}>
-                    어제·오늘·내일·모레와 일주일 뒤 날짜 찾기
-                  </div>
-                </Link>
-
-                <Link
-                  href="/edu/?tab=money"
-                  className={styles.dropdownItem}
-                  onClick={() => setIsEduOpen(false)}
-                >
-                  <div className={styles.dropdownItemTitle}>
-                    <span>🪙</span> 용돈과 가게 놀이
-                  </div>
-                  <div className={styles.dropdownItemDesc}>
-                    동전·지폐 세기, 물건 사기와 거스름돈 계산
-                  </div>
-                </Link>
-
-                <Link
-                  href="/edu/?tab=unit"
-                  className={styles.dropdownItem}
-                  onClick={() => setIsEduOpen(false)}
-                >
-                  <div className={styles.dropdownItemTitle}>
-                    <span>📏</span> 단위와 온도 박사
-                  </div>
-                  <div className={styles.dropdownItemDesc}>
-                    길이(cm·m), 들이(mL·L), 온도계(°C)와 옷차림
-                  </div>
-                </Link>
-
-                <Link
-                  href="/word-train/"
-                  className={styles.dropdownItem}
-                  onClick={() => setIsEduOpen(false)}
-                >
-                  <div className={styles.dropdownItemTitle}>
-                    <span>🚂</span> 단어기차
-                  </div>
-                  <div className={styles.dropdownItemDesc}>
-                    유아부터 초등까지 한글·영어 단어 맞추기 게임
-                  </div>
-                </Link>
-              </div>
-            )}
-          </div>
-
-          {/* 실험 서비스 드롭다운 */}
+          {/* 웹 도구 통합 드롭다운 (실험 서비스 + 생활 배움 놀이터 통합으로 상단 GNB의 아티클 중심 정체성 강화) */}
           <div 
             className={styles.navDropdownWrapper}
             ref={dropdownRef}
@@ -271,11 +157,11 @@ export default function Header() {
           >
             <button 
               type="button"
-              className={`${styles.navDropdownTrigger} ${isCartActive || isPlannerActive || isBookmarksActive ? styles.navDropdownTriggerActive : ''}`}
+              className={`${styles.navDropdownTrigger} ${isCartActive || isPlannerActive || isBookmarksActive || isAnyEduActive ? styles.navDropdownTriggerActive : ''}`}
               onClick={() => setIsServicesOpen(!isServicesOpen)}
               aria-expanded={isServicesOpen}
             >
-              실험 서비스 🧪
+              웹 도구 🧩
               <svg className={styles.dropdownArrow} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <polyline points="6 9 12 15 18 9"></polyline>
               </svg>
@@ -287,16 +173,16 @@ export default function Header() {
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
               >
-                <Link 
-                  href="/cart/" 
+                <Link
+                  href="/bookmarks/"
                   className={styles.dropdownItem}
                   onClick={() => setIsServicesOpen(false)}
                 >
                   <div className={styles.dropdownItemTitle}>
-                    <span>🛒</span> 모두모아 장바구니
+                    <span>🔖</span> 북마크 서재
                   </div>
                   <div className={styles.dropdownItemDesc}>
-                    여러 쇼핑몰 링크를 한곳에 모아 관리하는 위시리스트
+                    읽은 글과 저장한 글을 브라우저에 모아보기
                   </div>
                 </Link>
 
@@ -313,16 +199,55 @@ export default function Header() {
                   </div>
                 </Link>
 
-                <Link
-                  href="/bookmarks/"
+                <Link 
+                  href="/cart/" 
                   className={styles.dropdownItem}
                   onClick={() => setIsServicesOpen(false)}
                 >
                   <div className={styles.dropdownItemTitle}>
-                    <span>🔖</span> 북마크
+                    <span>🛒</span> 모두모아 장바구니
                   </div>
                   <div className={styles.dropdownItemDesc}>
-                    읽은 글과 저장한 글을 브라우저에 모아보기
+                    여러 쇼핑몰 링크를 한곳에 모아 관리하는 위시리스트
+                  </div>
+                </Link>
+
+                <Link
+                  href="/edu/"
+                  className={styles.dropdownItem}
+                  onClick={() => setIsServicesOpen(false)}
+                >
+                  <div className={styles.dropdownItemTitle}>
+                    <span>🎒</span> 생활 속 배움 놀이터
+                  </div>
+                  <div className={styles.dropdownItemDesc}>
+                    시계·달력·용돈·단위를 직접 만지며 배우는 학습 홈
+                  </div>
+                </Link>
+
+                <Link
+                  href="/time-train/"
+                  className={styles.dropdownItem}
+                  onClick={() => setIsServicesOpen(false)}
+                >
+                  <div className={styles.dropdownItemTitle}>
+                    <span>⏰</span> 시계 여행 (12시·24시)
+                  </div>
+                  <div className={styles.dropdownItemDesc}>
+                    분침을 움직이며 걸린 시간과 12시·24시 표기 익히기
+                  </div>
+                </Link>
+
+                <Link
+                  href="/word-train/"
+                  className={styles.dropdownItem}
+                  onClick={() => setIsServicesOpen(false)}
+                >
+                  <div className={styles.dropdownItemTitle}>
+                    <span>🚂</span> 단어기차
+                  </div>
+                  <div className={styles.dropdownItemDesc}>
+                    유아부터 성인까지 한글·영어 단어 맞추기 게임
                   </div>
                 </Link>
               </div>

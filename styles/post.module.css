@@ -350,6 +350,70 @@
   }
 }
 
+/* 평가 지표 카드: 넓은 4열 표 대신 모바일에서도 읽히는 카드형 레이아웃 */
+.content :global(.metric-cards) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 28px 0 36px;
+}
+
+.content :global(.metric-card) {
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border-glass);
+  border-radius: 14px;
+  background-color: var(--bg-secondary);
+}
+
+.content :global(.metric-card__name) {
+  margin: 0 0 12px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.content :global(.metric-card__name span) {
+  margin-left: 6px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.content :global(.metric-card dl) {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.content :global(.metric-card dl > div) {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.content :global(.metric-card dt) {
+  font-weight: 600;
+  color: var(--accent-light);
+}
+
+.content :global(.metric-card dd) {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 700px) {
+  .content :global(.metric-cards) {
+    grid-template-columns: 1fr;
+  }
+
+  .content :global(.metric-card) {
+    padding: 16px;
+  }
+}
+
 @media (max-width: 600px) {
   .postContainer {
     padding: 0;

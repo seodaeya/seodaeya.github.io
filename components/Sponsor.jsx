@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { COUPANG_AFFILIATE_PAUSED } from '@/lib/coupangWidget';
 import styles from '@/styles/sponsor.module.css';
 
 const KAKAOPAY_DIRECT_URL = "https://qr.kakaopay.com/281006011116104911007615";
@@ -6,6 +7,8 @@ const KAKAOPAY_DIRECT_URL = "https://qr.kakaopay.com/281006011116104911007615";
 export default function Sponsor({ title = "따뜻한 커피 한 잔으로 응원하기", desc }) {
   const [isQrOpen, setIsQrOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  if (COUPANG_AFFILIATE_PAUSED) return null;
 
   const handleCopyLink = () => {
     if (navigator.clipboard) {

@@ -1,5 +1,11 @@
 [
   {
+    "title": "Heretic이란? 재학습 없이 LLM 거부 반응을 제어하는 원리와 한계",
+    "category": "AI & Intelligence",
+    "file": "posts/20261130-1-heretic-llm-abliteration-optuna-kl-divergence-guide.md",
+    "date": "20261130"
+  },
+  {
     "title": "안티그래비티 없이 쓰는 제미나이 에이전트 기능과 Google Docs 공부법",
     "category": "AI & Intelligence",
     "file": "posts/20261129-1-gemini-agent-features-without-antigravity-google-docs-study-guide.md",
@@ -51,12 +57,6 @@
     "title": "AI 에이전트 브라우저 비교: ChatGPT · Claude · Gemini",
     "category": "AI & Intelligence",
     "file": "posts/20261117-3-ai-agent-browser-comparison-chatgpt-claude-gemini.md",
-    "date": "20261117"
-  },
-  {
-    "title": "아동수당 2026·2027 총정리: 지역별 지급액·확대 논의",
-    "category": "Lifestyle & Tech",
-    "file": "posts/20261117-2-child-allowance-2026-2027-expansion-guide.md",
     "date": "20261117"
   }
 ]

@@ -84,7 +84,7 @@ export default function TOC({ contentSelector, id }) {
       if (scrollHideTimer) clearTimeout(scrollHideTimer);
       scrollHideTimer = setTimeout(() => {
         setIsPillVisible(true);
-      }, 2000);
+      }, 650);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });

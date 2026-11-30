@@ -1,6 +1,21 @@
 {
   "AI & Intelligence": [
     {
+      "title": "Heretic이란? 재학습 없이 LLM 거부 반응을 제어하는 원리와 한계",
+      "file": "posts/20261130-1-heretic-llm-abliteration-optuna-kl-divergence-guide.md",
+      "tags": [
+        "Heretic",
+        "LLM",
+        "Abliteration",
+        "ARA",
+        "Optuna",
+        "KLDivergence",
+        "오픈웨이트",
+        "AI보안",
+        "모델정렬"
+      ]
+    },
+    {
       "title": "안티그래비티 없이 쓰는 제미나이 에이전트 기능과 Google Docs 공부법",
       "file": "posts/20261129-1-gemini-agent-features-without-antigravity-google-docs-study-guide.md",
       "tags": [

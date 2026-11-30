@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { SITE_URL } from '@/lib/site';
+import { SITE_URL, toCategorySlug } from '@/lib/site';
 import styles from '@/styles/breadcrumbs.module.css';
 
 export default function Breadcrumbs({ category, title }) {
   const siteUrl = SITE_URL;
-  const categoryAnchorUrl = category
-    ? `${siteUrl}/categories/#category-${encodeURIComponent(category)}`
+  const catSlug = category ? toCategorySlug(category) : '';
+  const categoryAnchorUrl = catSlug
+    ? `${siteUrl}/categories/#category-${catSlug}`
     : `${siteUrl}/categories/`;
 
   const breadcrumbSchema = {
@@ -49,7 +50,7 @@ export default function Breadcrumbs({ category, title }) {
       {category && (
         <>
           <Link 
-            href={`/categories/#category-${category}`} 
+            href={`/categories/#category-${catSlug}`} 
             className={styles.crumbLink}
           >
             {category}

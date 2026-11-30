@@ -112,6 +112,8 @@ export default function App({ Component, pageProps }) {
                 function activateFonts() {
                   var fl = document.getElementById('google-fonts-css');
                   if (fl && fl.media !== 'all') fl.media = 'all';
+                  var pl = document.getElementById('pretendard-fonts-css');
+                  if (pl && pl.media !== 'all') pl.media = 'all';
                 }
                 if (document.readyState === 'complete') {
                   if ('requestIdleCallback' in window) {

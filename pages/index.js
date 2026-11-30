@@ -27,6 +27,7 @@ export async function getStaticProps() {
       return {
         title: data.title || filename.replace('.md', ''),
         category: data.category || 'Tech',
+        tags: Array.isArray(data.tags) ? data.tags : [],
         date: data.date || '',
         file: `posts/${filename}`,
         excerpt: createPlainExcerpt(content, 120) || '글 내용을 확인해보세요.',
@@ -48,6 +49,7 @@ export async function getStaticProps() {
       return {
         title: data.title || filename.replace('.md', ''),
         category: data.category || 'Vlog',
+        tags: Array.isArray(data.tags) ? data.tags : [],
         date: data.date || '',
         file: `videos/${filename}`,
         videoId: data.videoId || null,
@@ -93,6 +95,7 @@ export async function getStaticProps() {
 
 export default function Home({ allPosts = [], allVideos = [], trendingData = { updatedAt: '', posts: [] } }) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('ALL');
   const [visiblePostCount, setVisiblePostCount] = useState(6);
   const [visibleVideoCount, setVisibleVideoCount] = useState(6);
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
@@ -143,21 +146,34 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
   };
 
   const cleanQuery = searchQuery.trim().toLowerCase();
+  const isFiltering = Boolean(cleanQuery) || selectedCategory !== 'ALL';
 
-  // 검색어가 있을 때는 전체 검색 결과, 없을 때는 정적 HTML 내 전체 크롤링 링크 보장을 위해 전체 목록을 DOM에 유지하고 CSS로 단계별 노출 제어
-  const displayedPosts = cleanQuery
-    ? allPosts.filter(post => 
-        post.title.toLowerCase().includes(cleanQuery) || 
-        post.excerpt.toLowerCase().includes(cleanQuery) ||
-        post.category.toLowerCase().includes(cleanQuery)
+  const categoryOrder = ['AI & Intelligence', 'Dev & Software', 'Lifestyle & Tech', 'Hardware & DIY'];
+  const availableCategories = categoryOrder.filter((cat) =>
+    allPosts.some((p) => p.category === cat)
+  );
+
+  // 검색어·카테고리 필터가 없을 때는 정적 HTML 내 전체 크롤링 링크 보장을 위해 전체 목록을 DOM에 유지하고 CSS로 단계별 노출 제어
+  const matchesQuery = (item) =>
+    !cleanQuery ||
+    item.title.toLowerCase().includes(cleanQuery) ||
+    item.excerpt.toLowerCase().includes(cleanQuery) ||
+    item.category.toLowerCase().includes(cleanQuery) ||
+    (Array.isArray(item.tags) && item.tags.some((t) => String(t).toLowerCase().includes(cleanQuery)));
+
+  const displayedPosts = isFiltering
+    ? allPosts.filter(
+        (post) =>
+          (selectedCategory === 'ALL' || post.category === selectedCategory) &&
+          matchesQuery(post)
       )
     : allPosts;
 
-  const displayedVideos = cleanQuery
-    ? allVideos.filter(video => 
-        video.title.toLowerCase().includes(cleanQuery) || 
-        video.excerpt.toLowerCase().includes(cleanQuery) ||
-        video.category.toLowerCase().includes(cleanQuery)
+  const displayedVideos = isFiltering
+    ? allVideos.filter(
+        (video) =>
+          (selectedCategory === 'ALL' || video.category === selectedCategory) &&
+          matchesQuery(video)
       )
     : allVideos;
 
@@ -195,10 +211,11 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
           <div className={styles.searchInputWrapper}>
             <input 
               type="text" 
-              placeholder="검색어를 입력해 주세요 (예: 맥 미니, AI, 크레스티드 게코, DIY)..." 
+              placeholder="제목, 내용, 태그로 검색해 보세요 (예: Gemini, 보안, 모션데스크, DIY)..." 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className={styles.searchInput}
+              aria-label="블로그 콘텐츠 검색"
             />
             {searchQuery ? (
               <button 
@@ -235,6 +252,34 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
               </svg>
             )}
           </div>
+          {availableCategories.length > 0 && (
+            <div className={styles.categoryFilterRow} role="group" aria-label="카테고리 빠른 필터">
+              <button
+                type="button"
+                className={styles.filterChip}
+                aria-pressed={selectedCategory === 'ALL'}
+                onClick={() => setSelectedCategory('ALL')}
+              >
+                전체 ({allPosts.length})
+              </button>
+              {availableCategories.map((cat) => {
+                const count = allPosts.filter((p) => p.category === cat).length;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    className={styles.filterChip}
+                    aria-pressed={selectedCategory === cat}
+                    onClick={() =>
+                      setSelectedCategory((prev) => (prev === cat ? 'ALL' : cat))
+                    }
+                  >
+                    {cat} ({count})
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </section>
 
         {/* 2.5. Bulletproof Live Leaderboard (헤더 + 1위 카드 + 2~5위 서랍) */}
@@ -413,7 +458,10 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
               <div>
                 <div className={styles.columnHeader}>
                   <h2 className={styles.columnTitle}>
-                    <span className={styles.columnIcon}>📝</span> {cleanQuery ? `검색된 블로그 글 (${displayedPosts.length})` : '최근 블로그 글'}
+                    <span className={styles.columnIcon}>📝</span>{' '}
+                    {isFiltering
+                      ? `${selectedCategory === 'ALL' ? '검색된 블로그 글' : selectedCategory} (${displayedPosts.length})`
+                      : '최근 블로그 글'}
                   </h2>
                   <Link href="/categories/" prefetch={false} className={styles.viewAllLink}>
                     카테고리 전체보기 →
@@ -426,7 +474,7 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
                       href={`/${post.file.replace('.md', '')}`} 
                       prefetch={false}
                       className={styles.miniCard}
-                      style={!cleanQuery && idx >= visiblePostCount ? { display: 'none' } : undefined}
+                      style={!isFiltering && idx >= visiblePostCount ? { display: 'none' } : undefined}
                     >
                       <div className={styles.miniCardHeader}>
                         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', minWidth: 0 }}>
@@ -445,7 +493,7 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
                     </Link>
                   ))}
                 </div>
-                {!cleanQuery && visiblePostCount < allPosts.length && (
+                {!isFiltering && visiblePostCount < allPosts.length && (
                   <button
                     type="button"
                     className={styles.loadMoreBtn}
