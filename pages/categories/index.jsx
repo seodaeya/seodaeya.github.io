@@ -3,20 +3,9 @@ import fs from 'fs';
 import path from 'path';
 import SEO from '@/components/SEO';
 import { toCategorySlug } from '@/lib/site';
+import { CATEGORY_INTROS, getCategoryUrl } from '@/lib/categoryMeta';
 import { useReadPostsSet, isContentRead } from '@/lib/readingHistory';
 import styles from '@/styles/categories.module.css';
-
-// 카테고리별 해설 — 목록만 있는 허브 페이지가 되지 않도록 주제 범위와 읽는 순서를 안내한다.
-const CATEGORY_INTROS = {
-  'AI & Intelligence':
-    '생성형 AI 모델의 버전 변화, 에이전트 아키텍처, 프롬프트 설계, 그리고 AI를 실제 업무에 붙이는 과정에서 겪은 문제를 다룹니다. 특정 모델을 띄우는 글이 아니라, 릴리스 노트와 공식 문서를 확인한 뒤 직접 설치·측정한 결과를 기록합니다. AI를 처음 쓰는 분은 모델 비교 글부터, 이미 쓰고 있는 분은 에이전트·컨텍스트 설계 글로 이어서 읽으시면 좋습니다.',
-  'Dev & Software':
-    '웹 성능, 정적 사이트 배포, 검색 최적화(SEO/GEO), 데이터베이스 병목처럼 실제 서비스를 운영하며 부딪힌 문제를 정리합니다. PageSpeed 수치나 빌드 로그처럼 재현 가능한 근거를 함께 남기고, 적용 전후를 비교할 수 있게 측정 조건을 명시합니다. 설정 한 줄이 왜 점수를 바꾸는지 궁금한 분께 적합합니다.',
-  'Hardware & DIY':
-    '키보드·주변기기 설정, 기기 분해와 수리, 운영체제 간 파일 전송처럼 손으로 직접 해봐야 알 수 있는 작업을 다룹니다. 제조사 문서에 없는 동작은 실패한 시도까지 함께 적습니다. 같은 기기를 쓰는 분이 시행착오를 줄일 수 있도록 단계와 주의사항을 순서대로 정리했습니다.',
-  'Lifestyle & Tech':
-    '기술이 일상과 만나는 지점 — 교육, 독서, 가계 관리처럼 숫자로만 설명되지 않는 주제를 다룹니다. 전문가의 1차 자료를 확인하고, 가족과 함께 살아보며 실제로 통했던 방법만 남깁니다. 기술 블로그지만 결국 사람이 중심이라는 관점의 글들입니다.',
-};
 
 export async function getStaticProps() {
   const categoriesFile = path.join(process.cwd(), 'files/categories.json');
@@ -61,13 +50,14 @@ export default function Categories({ categories }) {
           {/* Quick tags navigation bar */}
           <div className={styles.quickNav}>
             {Object.keys(categories).map(category => (
-              <a 
+              <Link 
                 key={category} 
-                href={`#category-${toCategorySlug(category)}`}
+                href={getCategoryUrl(category)}
+                prefetch={false}
                 className="category-badge"
               >
                 {category} ({categories[category].length})
-              </a>
+              </Link>
             ))}
           </div>
         </section>

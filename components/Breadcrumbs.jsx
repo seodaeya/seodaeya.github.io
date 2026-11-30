@@ -5,9 +5,8 @@ import styles from '@/styles/breadcrumbs.module.css';
 export default function Breadcrumbs({ category, title }) {
   const siteUrl = SITE_URL;
   const catSlug = category ? toCategorySlug(category) : '';
-  const categoryAnchorUrl = catSlug
-    ? `${siteUrl}/categories/#category-${catSlug}`
-    : `${siteUrl}/categories/`;
+  const categoryPath = catSlug ? `/categories/${catSlug}/` : '/categories/';
+  const categoryAnchorUrl = `${siteUrl}${categoryPath}`;
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -50,7 +49,7 @@ export default function Breadcrumbs({ category, title }) {
       {category && (
         <>
           <Link 
-            href={`/categories/#category-${catSlug}`} 
+            href={categoryPath} 
             className={styles.crumbLink}
           >
             {category}

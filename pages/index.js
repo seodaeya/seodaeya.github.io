@@ -260,21 +260,24 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
                 aria-pressed={selectedCategory === 'ALL'}
                 onClick={() => setSelectedCategory('ALL')}
               >
-                전체 ({allPosts.length})
+                {selectedCategory === 'ALL' && <span aria-hidden="true">✓</span>}
+                <span>전체 ({allPosts.length})</span>
               </button>
               {availableCategories.map((cat) => {
                 const count = allPosts.filter((p) => p.category === cat).length;
+                const isSelected = selectedCategory === cat;
                 return (
                   <button
                     key={cat}
                     type="button"
                     className={styles.filterChip}
-                    aria-pressed={selectedCategory === cat}
+                    aria-pressed={isSelected}
                     onClick={() =>
                       setSelectedCategory((prev) => (prev === cat ? 'ALL' : cat))
                     }
                   >
-                    {cat} ({count})
+                    {isSelected && <span aria-hidden="true">✓</span>}
+                    <span>{cat} ({count})</span>
                   </button>
                 );
               })}

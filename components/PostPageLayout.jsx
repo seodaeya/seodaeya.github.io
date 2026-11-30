@@ -395,7 +395,7 @@ export default function PostPageLayout({
           <header className={styles.postHeader}>
             {frontmatter.category && (
               <Link
-                href={`/categories/#category-${toCategorySlug(frontmatter.category)}`}
+                href={`/categories/${toCategorySlug(frontmatter.category)}/`}
                 className="category-badge"
                 style={{ marginBottom: '16px' }}
               >

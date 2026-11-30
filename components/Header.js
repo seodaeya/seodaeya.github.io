@@ -117,17 +117,17 @@ export default function Header() {
           </Link>
 
           <Link 
-            href="/categories/#category-ai-intelligence" 
+            href="/categories/ai-intelligence/" 
             prefetch={false}
-            className={styles.navLink}
+            className={`${styles.navLink} ${router.query?.slug === 'ai-intelligence' ? styles.activeNavLink : ''}`}
           >
             AI &amp; 기술
           </Link>
 
           <Link 
-            href="/categories/#category-dev-software" 
+            href="/categories/dev-software/" 
             prefetch={false}
-            className={styles.navLink}
+            className={`${styles.navLink} ${router.query?.slug === 'dev-software' ? styles.activeNavLink : ''}`}
           >
             개발 &amp; 보안
           </Link>
@@ -135,7 +135,7 @@ export default function Header() {
           <Link 
             href="/categories/" 
             prefetch={false}
-            className={`${styles.navLink} ${router.pathname === '/categories' || router.pathname.startsWith('/categories') ? styles.activeNavLink : ''}`}
+            className={`${styles.navLink} ${router.pathname === '/categories' ? styles.activeNavLink : ''}`}
           >
             전체 글
           </Link>

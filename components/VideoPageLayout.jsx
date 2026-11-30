@@ -69,7 +69,7 @@ export default function VideoPageLayout({
           <header className={styles.videoHeader}>
             {frontmatter.category && (
               <Link
-                href={`/categories/#category-${frontmatter.category.toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-+|-+$/g, '')}`}
+                href={`/categories/${frontmatter.category.toLowerCase().replace(/[^a-z0-9가-힣]+/g, '-').replace(/^-+|-+$/g, '')}/`}
                 className="category-badge"
                 style={{ marginBottom: '16px' }}
               >

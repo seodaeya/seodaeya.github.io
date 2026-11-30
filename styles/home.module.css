@@ -165,7 +165,7 @@
 
 /* Search Area */
 .searchSection {
-  max-width: 720px;
+  max-width: 920px;
   margin: -10px auto 10px auto;
   width: 100%;
   padding: 0 16px;
@@ -173,31 +173,17 @@
 
 .categoryFilterRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  overflow-x: auto;
-  scroll-snap-type: inline proximity;
-  padding: 14px 2px 4px;
-  scrollbar-width: none;
-}
-
-.categoryFilterRow::-webkit-scrollbar {
-  display: none;
-}
-
-@media (max-width: 700px) {
-  .categoryFilterRow {
-    justify-content: flex-start;
-  }
+  padding: 14px 0 4px;
 }
 
 .filterChip {
-  flex: none;
-  scroll-snap-align: start;
-  position: relative;
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   min-block-size: var(--target-size, 32px);
   padding: 6px 14px;
   border-radius: 999px;
@@ -223,17 +209,12 @@
   background: hsla(263, 85%, 65%, 0.14);
 }
 
-.filterChip[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  inset: auto 14px 3px;
-  border-block-end: 2px solid currentColor;
-}
-
 .searchInputWrapper {
   position: relative;
   display: flex;
   align-items: center;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
 .searchInput {
