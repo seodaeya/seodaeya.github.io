@@ -1,5 +1,11 @@
 [
   {
+    "title": "모두의 AI란? 12월 15일 출시, SKT·카카오·KT 에이전트 비교",
+    "category": "AI & Intelligence",
+    "file": "posts/20261201-1-everyone-ai-korea-national-agent-skt-kakao-kt-guide.md",
+    "date": "20261201"
+  },
+  {
     "title": "Heretic이란? 재학습 없이 LLM 거부 반응을 제어하는 원리와 한계",
     "category": "AI & Intelligence",
     "file": "posts/20261130-1-heretic-llm-abliteration-optuna-kl-divergence-guide.md",
@@ -52,11 +58,5 @@
     "category": "Dev & Software",
     "file": "posts/20261118-1-java4shell-cve-2026-114938-security-advisory-guide.md",
     "date": "20261118"
-  },
-  {
-    "title": "AI 에이전트 브라우저 비교: ChatGPT · Claude · Gemini",
-    "category": "AI & Intelligence",
-    "file": "posts/20261117-3-ai-agent-browser-comparison-chatgpt-claude-gemini.md",
-    "date": "20261117"
   }
 ]

@@ -5,8 +5,15 @@
   <link>https://nardlog.com</link>
   <description>AI 시대에 남기는 지극히 인간적인 기록들</description>
   <language>ko</language>
-  <lastBuildDate>Mon, 30 Nov 2026 13:47:40 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 01 Dec 2026 13:13:18 GMT</lastBuildDate>
   <atom:link href="https://nardlog.com/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title><![CDATA[모두의 AI란? 12월 15일 출시, SKT·카카오·KT 에이전트 비교]]></title>
+    <link>https://nardlog.com/posts/20261201-1-everyone-ai-korea-national-agent-skt-kakao-kt-guide/</link>
+    <guid>https://nardlog.com/posts/20261201-1-everyone-ai-korea-national-agent-skt-kakao-kt-guide/</guid>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[2026년 12월 15일 출시되는 국가 AI '모두의 AI'의 핵심 팩트와 SKT 에이닷올·카카오·KT 이음큐브 3사 비교, 46개 공공 서비스 연계 계획, 글로벌 AI와의 역할 분담, 출시 후 확인할 체크리스트까지 정리합니다.]]></description>
+  </item>
   <item>
     <title><![CDATA[Heretic이란? 재학습 없이 LLM 거부 반응을 제어하는 원리와 한계]]></title>
     <link>https://nardlog.com/posts/20261130-1-heretic-llm-abliteration-optuna-kl-divergence-guide/</link>

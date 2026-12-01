@@ -1,6 +1,20 @@
 {
   "AI & Intelligence": [
     {
+      "title": "모두의 AI란? 12월 15일 출시, SKT·카카오·KT 에이전트 비교",
+      "file": "posts/20261201-1-everyone-ai-korea-national-agent-skt-kakao-kt-guide.md",
+      "tags": [
+        "모두의AI",
+        "에이닷올",
+        "톡톡박사",
+        "이음큐브",
+        "국가AI",
+        "AI에이전트",
+        "에이전틱AI",
+        "데이터배당"
+      ]
+    },
+    {
       "title": "Heretic이란? 재학습 없이 LLM 거부 반응을 제어하는 원리와 한계",
       "file": "posts/20261130-1-heretic-llm-abliteration-optuna-kl-divergence-guide.md",
       "tags": [
