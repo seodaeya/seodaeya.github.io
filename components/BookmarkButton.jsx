@@ -14,6 +14,22 @@ export function readBookmarks() {
   }
 }
 
+/**
+ * 북마크 목록에 항목을 추가하거나 제거하고 전역 동기화 이벤트를 발행한다.
+ */
+export function toggleBookmarkItem(id, title) {
+  if (!id || typeof window === 'undefined') return { saved: false };
+  const list = readBookmarks();
+  const exists = list.some((b) => b.id === id);
+  const nextList = exists
+    ? list.filter((b) => b.id !== id)
+    : [{ id, title, savedAt: new Date().toISOString() }, ...list].slice(0, 100);
+
+  localStorage.setItem(BOOKMARK_KEY, JSON.stringify(nextList));
+  window.dispatchEvent(new Event(BOOKMARK_UPDATED_EVENT));
+  return { saved: !exists };
+}
+
 // 글 상세 상단의 북마크 토글 버튼 + 북마크 저장 시 즉시 연관 글 추천 배너 노출
 export default function BookmarkButton({ id, title }) {
   const [saved, setSaved] = useState(false);
@@ -21,29 +37,31 @@ export default function BookmarkButton({ id, title }) {
   const [relatedPost, setRelatedPost] = useState(null);
 
   useEffect(() => {
-    const isSaved = readBookmarks().some((b) => b.id === id);
-    setSaved(isSaved);
+    const syncSaved = () => {
+      setSaved(readBookmarks().some((b) => b.id === id));
+    };
+    syncSaved();
     setShowInstantRec(false);
     const matches = getRelatedToPost(id, 1);
     setRelatedPost(matches[0] || null);
+
+    window.addEventListener(BOOKMARK_UPDATED_EVENT, syncSaved);
+    window.addEventListener('storage', syncSaved);
+    return () => {
+      window.removeEventListener(BOOKMARK_UPDATED_EVENT, syncSaved);
+      window.removeEventListener('storage', syncSaved);
+    };
   }, [id]);
 
   const toggle = () => {
-    const list = readBookmarks();
-    if (list.some((b) => b.id === id)) {
-      localStorage.setItem(BOOKMARK_KEY, JSON.stringify(list.filter((b) => b.id !== id)));
-      setSaved(false);
-      setShowInstantRec(false);
-    } else {
-      list.unshift({ id, title, savedAt: new Date().toISOString() });
-      localStorage.setItem(BOOKMARK_KEY, JSON.stringify(list.slice(0, 100)));
-      setSaved(true);
+    const { saved: nextSaved } = toggleBookmarkItem(id, title);
+    setSaved(nextSaved);
+    if (nextSaved) {
       const matches = getRelatedToPost(id, 1);
       setRelatedPost(matches[0] || null);
       setShowInstantRec(true);
-    }
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new Event(BOOKMARK_UPDATED_EVENT));
+    } else {
+      setShowInstantRec(false);
     }
   };
 
