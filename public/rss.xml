@@ -5,8 +5,15 @@
   <link>https://nardlog.com</link>
   <description>AI 시대에 남기는 지극히 인간적인 기록들</description>
   <language>ko</language>
-  <lastBuildDate>Wed, 02 Dec 2026 12:42:49 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 02 Dec 2026 14:07:48 GMT</lastBuildDate>
   <atom:link href="https://nardlog.com/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title><![CDATA[피클(Pickle) AI 비서란? 전화·예약 실행 원리부터 보안 논란까지]]></title>
+    <link>https://nardlog.com/posts/20261202-1-pickle-ai-agent-features-security-enclave-controversy-guide/</link>
+    <guid>https://nardlog.com/posts/20261202-1-pickle-ai-agent-features-security-enclave-controversy-guide/</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[전화 대행·예매·쇼핑까지 대신 처리하며 국내에서 돌풍을 일으킨 실행형 AI 비서 피클(Pickle)의 핵심 기능, 하네스 엔지니어링·CUA 동작 원리, 엔클레이브(TEE) 보안 구조와 세션 쿠키 논란, 플랫폼 차단 갈등까지 한 번에 정리합니다.]]></description>
+  </item>
   <item>
     <title><![CDATA[모두의 AI란? 12월 15일 출시, SKT·카카오·KT 에이전트 비교]]></title>
     <link>https://nardlog.com/posts/20261201-1-everyone-ai-korea-national-agent-skt-kakao-kt-guide/</link>

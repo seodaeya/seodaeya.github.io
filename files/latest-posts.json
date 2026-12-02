@@ -1,5 +1,11 @@
 [
   {
+    "title": "피클(Pickle) AI 비서란? 전화·예약 실행 원리부터 보안 논란까지",
+    "category": "AI & Intelligence",
+    "file": "posts/20261202-1-pickle-ai-agent-features-security-enclave-controversy-guide.md",
+    "date": "20261202"
+  },
+  {
     "title": "모두의 AI란? 12월 15일 출시, SKT·카카오·KT 에이전트 비교",
     "category": "AI & Intelligence",
     "file": "posts/20261201-1-everyone-ai-korea-national-agent-skt-kakao-kt-guide.md",
@@ -51,12 +57,6 @@
     "title": "GTA 6 출시 당일 체크리스트: 0시 해금·가격·212GB",
     "category": "Lifestyle & Tech",
     "file": "posts/20261118-2-gta6-launch-day-checklist-price-preload-guide.md",
-    "date": "20261118"
-  },
-  {
-    "title": "자바 취약점 Java4Shell, 영향 확인과 해결 방법",
-    "category": "Dev & Software",
-    "file": "posts/20261118-1-java4shell-cve-2026-114938-security-advisory-guide.md",
     "date": "20261118"
   }
 ]
