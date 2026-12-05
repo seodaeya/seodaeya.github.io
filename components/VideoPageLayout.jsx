@@ -112,8 +112,8 @@ export default function VideoPageLayout({
             dangerouslySetInnerHTML={{ __html: contentHtml }}
           />
 
-          {/* 쿠팡 파트너스 캐러셀 (본문 하단) */}
-          <CoupangCarousel />
+          {/* 쿠팡 파트너스 캐러셀 (본문 종료 직후 하단) */}
+          <CoupangCarousel ariaLabel="쿠팡 파트너스 추천 상품 (영상 하단)" />
 
           {/* Prev/Next Navigation Section */}
           <div className={styles.prevNextSection}>

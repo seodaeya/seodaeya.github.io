@@ -100,7 +100,7 @@ export default function CoupangCarousel({
 
     const onScroll = () => {
       const rect = wrap.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 400 && rect.bottom > -400) start();
+      if (rect.top < window.innerHeight + 200 && rect.bottom > -200) start();
     };
 
     // 뷰포트에 가까워질 때만 스크립트를 내려받는다(초기 로딩·LCP 영향 차단).
@@ -111,7 +111,7 @@ export default function CoupangCarousel({
             (entries) => {
               if (entries.some((entry) => entry.isIntersecting)) start();
             },
-            { rootMargin: '300px 0px', threshold: 0 }
+            { rootMargin: '150px 0px', threshold: 0 }
           );
 
     if (observer) observer.observe(wrap);
@@ -157,6 +157,7 @@ export default function CoupangCarousel({
       ref={wrapRef}
       className={`${styles.wrap} ${className}`.trim()}
       aria-label={ariaLabel}
+      data-nosnippet=""
     >
       {/* 차단·무응답일 때도 높이를 유지한다. 언마운트하면 아래 콘텐츠가 위로 튀며 CLS 가 발생한다. */}
       <div ref={slotRef} className={styles.slot} />

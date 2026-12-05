@@ -264,6 +264,7 @@ export default function CoupangSideBanner() {
       className={styles.banner}
       aria-label="쿠팡 파트너스 추천 상품 세로 배너"
       data-coupang-side="true"
+      data-nosnippet=""
     >
       <div
         ref={slotRef}

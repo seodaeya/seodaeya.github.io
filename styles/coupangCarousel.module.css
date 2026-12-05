@@ -4,7 +4,7 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-  margin: 34px 0 6px;
+  margin: 28px 0;
 }
 
 /* 위젯 높이는 140px 고정(iframe 이 자체 리사이즈) → 공간을 미리 확보해 CLS 를 막는다. */
@@ -36,7 +36,7 @@
 
 @media (max-width: 640px) {
   .wrap {
-    margin: 26px 0 4px;
+    margin: 22px 0;
   }
 
   .disclosure {

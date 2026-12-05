@@ -16,13 +16,59 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import styles from '@/styles/post.module.css';
 
+/**
+ * SEO·GEO(첫 화면·도입부 보호)와 클릭률의 균형을 맞추기 위해
+ * 본문 <h2> 개수에 따라 자연스러운 섹션 경계로 HTML을 분할한다.
+ * - <h2> 5개 이상(긴 글): 1번 섹션 직후(2번째 <h2> 앞) + 후반부(~70% <h2> 앞) 2개 슬롯
+ * - <h2> 3~4개(중간 글): 중앙 <h2> 앞 1개 슬롯
+ * - <h2> 2개 이하(짧은 글): 본문 내 삽입 없음 (하단 슬롯만 노출)
+ */
+function splitContentForInArticleBanners(html) {
+  if (!html || typeof html !== 'string') return [{ html: html || '', bannerLabel: null }];
+  const matches = Array.from(html.matchAll(/<h2(?:\s|>)/gi));
+  if (matches.length < 3) return [{ html, bannerLabel: null }];
+
+  const splitPoints = [];
+  if (matches.length >= 5) {
+    const firstIdx = matches[1].index;
+    const secondHeadingOrder = Math.max(3, Math.floor(matches.length * 0.7));
+    const secondIdx = matches[Math.min(secondHeadingOrder, matches.length - 1)].index;
+    splitPoints.push({ index: firstIdx, label: '쿠팡 파트너스 추천 상품 (본문 초반)' });
+    if (secondIdx > firstIdx) {
+      splitPoints.push({ index: secondIdx, label: '쿠팡 파트너스 추천 상품 (본문 후반)' });
+    }
+  } else {
+    splitPoints.push({
+      index: matches[Math.floor(matches.length / 2)].index,
+      label: '쿠팡 파트너스 추천 상품 (본문 중간)',
+    });
+  }
+
+  const segments = [];
+  let cursor = 0;
+  splitPoints.forEach((pt) => {
+    segments.push({ html: html.slice(cursor, pt.index), bannerLabel: pt.label });
+    cursor = pt.index;
+  });
+  segments.push({ html: html.slice(cursor), bannerLabel: null });
+  return segments;
+}
+
 const PostContent = React.memo(function PostContent({ content }) {
+  const segments = React.useMemo(
+    () => splitContentForInArticleBanners(content),
+    [content]
+  );
+
   return (
-    <div
-      id="post-content"
-      className={styles.content}
-      dangerouslySetInnerHTML={{ __html: content }}
-    />
+    <div id="post-content" className={styles.content}>
+      {segments.map((seg, idx) => (
+        <React.Fragment key={idx}>
+          <div dangerouslySetInnerHTML={{ __html: seg.html }} />
+          {seg.bannerLabel && <CoupangCarousel ariaLabel={seg.bannerLabel} />}
+        </React.Fragment>
+      ))}
+    </div>
   );
 });
 
@@ -446,13 +492,16 @@ export default function PostPageLayout({
             </aside>
           )}
 
-          {/* Post Content */}
+          {/* Post Content (첫 화면·도입부 보호 후 글 길이에 맞춰 본문 내 배너 자동 배치) */}
           <PostContent content={contentHtml} />
 
           {/* 시리즈 연재 네비게이션 */}
           {seriesNav && (
             <SeriesNav title={seriesNav.title} posts={seriesNav.posts} currentId={postId} />
           )}
+
+          {/* 쿠팡 파트너스 캐러셀 (본문 종료 직후 하단) */}
+          <CoupangCarousel ariaLabel="쿠팡 파트너스 추천 상품 (본문 하단)" />
 
           {/* Social Share Bar: 100% Official Brand Vector SVGs */}
           <section className={styles.shareSection} aria-label="이 아티클 공유하기">
@@ -545,9 +594,6 @@ export default function PostPageLayout({
 
           {/* Sponsor KakaoPay Support Box */}
           <Sponsor />
-
-          {/* 쿠팡 파트너스 캐러셀 (본문 하단) */}
-          <CoupangCarousel />
 
           {/* Prev/Next Navigation Section */}
           <div className={styles.prevNextSection}>
