@@ -1,16 +1,25 @@
+import { useEffect, useState } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import CoupangSideBanner from './CoupangSideBanner';
 import FloatingBookmarkBanner from './FloatingBookmarkBanner';
+import { isAdminNoAds } from '@/lib/adPolicy';
 import { COUPANG_AFFILIATE_PAUSED } from '@/lib/coupangWidget';
 import styles from '@/styles/layout.module.css';
 
 export default function Layout({ children }) {
+  const [adminNoAds, setAdminNoAds] = useState(false);
+
+  useEffect(() => {
+    if (isAdminNoAds()) setAdminNoAds(true);
+  }, []);
+
   return (
     <>
       <div
         className={styles.layout}
         data-adsense-review={COUPANG_AFFILIATE_PAUSED ? 'true' : undefined}
+        data-admin-noads={adminNoAds ? 'true' : undefined}
       >
         <Header />
         <main className={styles.main}>{children}</main>

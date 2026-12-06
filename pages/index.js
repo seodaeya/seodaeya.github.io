@@ -4,6 +4,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import { useState, useEffect, useRef } from 'react';
 import SEO from '@/components/SEO';
+import SeasonalEffect from '@/components/SeasonalEffect';
 import contentUtils from '@/lib/content';
 import { useReadPostsSet, isContentRead } from '@/lib/readingHistory';
 import styles from '@/styles/home.module.css';
@@ -184,6 +185,8 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
         description="인공지능 트렌드부터 손끝의 일상까지, 직접 겪고 기록하는 이야기. IT 기기 리뷰, 개발 경험, 일상의 팁을 나눕니다."
         url="/"
       />
+
+      <SeasonalEffect />
 
       <div className={styles.homeContainer}>
         {/* 1. Hero Section */}

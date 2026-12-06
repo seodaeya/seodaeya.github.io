@@ -1,5 +1,6 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import styles from '@/styles/coupangCarousel.module.css';
+import { isAdminNoAds } from '@/lib/adPolicy';
 import {
   COUPANG_AFFILIATE_PAUSED,
   COUPANG_DISCLOSURE,
@@ -39,6 +40,7 @@ export default function CoupangCarousel({
   const wrapRef = useRef(null);
   const slotRef = useRef(null);
   const usedWidthRef = useRef(0);
+  const [adminHidden, setAdminHidden] = useState(false);
 
   const build = useCallback(
     (width, slot) => {
@@ -68,6 +70,10 @@ export default function CoupangCarousel({
 
   useEffect(() => {
     if (COUPANG_AFFILIATE_PAUSED) return undefined;
+    if (isAdminNoAds()) {
+      setAdminHidden(true);
+      return undefined;
+    }
     const wrap = wrapRef.current;
     const slot = slotRef.current;
     if (!wrap || !slot) return undefined;
@@ -150,7 +156,7 @@ export default function CoupangCarousel({
     };
   }, [build]);
 
-  if (COUPANG_AFFILIATE_PAUSED) return null;
+  if (COUPANG_AFFILIATE_PAUSED || adminHidden) return null;
 
   return (
     <aside

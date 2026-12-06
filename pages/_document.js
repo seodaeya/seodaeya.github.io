@@ -7,12 +7,11 @@ export default function Document() {
         {/* Google AdSense Account Verification Meta (Script is conditionally loaded in SEO.js only on indexable pages) */}
         <meta name="google-adsense-account" content="ca-pub-9646087317436086" />
 
-        {/* Monetag Multitag */}
+        {/* Monetag Multitag (운영자 모드 ?isAdmin=true 일 때는 로드 차단, 대소문자 무관) */}
         <script
-          src="https://quge5.com/88/tag.min.js"
-          data-zone="321533"
-          async
-          data-cfasync="false"
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var k='nard-admin-noads';var u=new URL(window.location.href);var found=null;u.searchParams.forEach(function(v,key){if(key.toLowerCase()==='isadmin'){found={key:key,val:String(v).toLowerCase()};}});if(found){if(found.val==='true'||found.val==='1'){localStorage.setItem(k,'true');}else if(found.val==='false'||found.val==='0'){localStorage.removeItem(k);}u.searchParams.delete(found.key);window.history.replaceState(null,'',u.pathname+(u.search||'')+(u.hash||''));}if(localStorage.getItem(k)==='true')return;}catch(e){}var s=document.createElement('script');s.src='https://quge5.com/88/tag.min.js';s.setAttribute('data-zone','321533');s.async=true;s.setAttribute('data-cfasync','false');document.head.appendChild(s);})();`,
+          }}
         />
 
         {/* Static Hosting Security Meta Directives */}

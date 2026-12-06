@@ -250,7 +250,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Unified Coupang Partners Box Styling */
-[data-adsense-review="true"] .coupang-box {
+[data-adsense-review="true"] .coupang-box,
+[data-admin-noads="true"] .coupang-box {
   display: none;
 }
 
