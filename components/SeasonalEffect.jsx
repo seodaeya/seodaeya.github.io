@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import styles from '@/styles/seasonalEffect.module.css';
 
 const STORAGE_KEY = 'nard-seasonal-effect';
@@ -236,7 +237,7 @@ export default function SeasonalEffect() {
     };
   }, [enabled, season]);
 
-  if (!season) return null;
+  if (!season || typeof document === 'undefined') return null;
 
   const meta = SEASONS[season];
 
@@ -252,7 +253,7 @@ export default function SeasonalEffect() {
     });
   };
 
-  return (
+  return createPortal(
     <>
       {enabled && <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />}
       <button
@@ -269,6 +270,7 @@ export default function SeasonalEffect() {
           aria-hidden="true"
         />
       </button>
-    </>
+    </>,
+    document.body
   );
 }
