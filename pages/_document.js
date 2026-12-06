@@ -7,6 +7,14 @@ export default function Document() {
         {/* Google AdSense Account Verification Meta (Script is conditionally loaded in SEO.js only on indexable pages) */}
         <meta name="google-adsense-account" content="ca-pub-9646087317436086" />
 
+        {/* Monetag Multitag */}
+        <script
+          src="https://quge5.com/88/tag.min.js"
+          data-zone="321533"
+          async
+          data-cfasync="false"
+        />
+
         {/* Static Hosting Security Meta Directives */}
         <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
