@@ -5,8 +5,15 @@
   <link>https://nardlog.com</link>
   <description>AI 시대에 남기는 지극히 인간적인 기록들</description>
   <language>ko</language>
-  <lastBuildDate>Wed, 02 Dec 2026 14:07:48 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 06 Dec 2026 17:37:09 GMT</lastBuildDate>
   <atom:link href="https://nardlog.com/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title><![CDATA[Cloudflare 도메인 이메일 무료 설정: 수신·Gmail 발신 가이드]]></title>
+    <link>https://nardlog.com/posts/20261207-1-cloudflare-email-routing-gmail-smtp-setup-guide/</link>
+    <guid>https://nardlog.com/posts/20261207-1-cloudflare-email-routing-gmail-smtp-setup-guide/</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[Cloudflare Email Routing으로 도메인 이메일을 무료로 수신하고 Gmail SMTP로 발신하는 방법, 2027년 1월 Gmail Send as 종료 대안과 SPF·Catch-all·앱 비밀번호 보안 수칙을 정리합니다.]]></description>
+  </item>
   <item>
     <title><![CDATA[피클(Pickle) AI 비서란? 전화·예약 실행 원리부터 보안 논란까지]]></title>
     <link>https://nardlog.com/posts/20261202-1-pickle-ai-agent-features-security-enclave-controversy-guide/</link>

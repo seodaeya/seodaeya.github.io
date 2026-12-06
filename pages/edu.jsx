@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import SEO from '@/components/SEO';
+import CoupangCarousel from '@/components/CoupangCarousel';
 import {
   CALENDAR_MONTH,
   CALENDAR_START_DOW,
@@ -570,6 +571,8 @@ export default function EduHubPage() {
             )}
           </>
         )}
+
+        <CoupangCarousel ariaLabel="쿠팡 파트너스 추천 상품" />
 
         <p className={styles.footNote}>
           유치원 누리과정 및 초등학교 1~3학년 수학·통합교과(달력과 요일, 화폐와 거스름돈, 길이·들이·온도 단위) 과정을 바탕으로 설계되었습니다. 학습 기록은 이 브라우저에만 저장됩니다.

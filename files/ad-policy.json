@@ -19,6 +19,10 @@
     "/404/"
   ],
   "affiliateAllowedPaths": [
-    "/edu/"
+    "/edu/",
+    "/time-train/",
+    "/word-train/",
+    "/cart/",
+    "/planner/"
   ]
 }

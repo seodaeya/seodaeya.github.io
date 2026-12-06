@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import SEO from '@/components/SEO';
 import TimeTrainClock from '@/components/TimeTrainClock';
+import CoupangCarousel from '@/components/CoupangCarousel';
 import {
   LEVELS,
   NOTATIONS,
@@ -357,6 +358,8 @@ export default function TimeTrain() {
 
           </>
         )}
+
+        <CoupangCarousel ariaLabel="쿠팡 파트너스 추천 상품" />
 
         <p className={styles.footNote}>
           유치원·초등 1~3학년 ‘시간과 시각’ 단원의 걸린 시간 및 12시간제(오전·오후)·24시간제 표기법을 다룹니다. 점수는 이 브라우저에만 저장돼요.

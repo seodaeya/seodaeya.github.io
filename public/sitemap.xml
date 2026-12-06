@@ -3,15 +3,15 @@
   <!-- Core Pages -->
   <url>
     <loc>https://nardlog.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://nardlog.com/categories/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://nardlog.com/ranking/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://nardlog.com/about/</loc>
@@ -26,6 +26,10 @@
     <lastmod>2026-11-20</lastmod>
   </url>
   <url>
+    <loc>https://nardlog.com/categories/dev-software/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
     <loc>https://nardlog.com/categories/ai-intelligence/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
@@ -34,8 +38,8 @@
     <lastmod>2026-11-22</lastmod>
   </url>
   <url>
-    <loc>https://nardlog.com/categories/dev-software/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <loc>https://nardlog.com/posts/20261207-1-cloudflare-email-routing-gmail-smtp-setup-guide/</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://nardlog.com/posts/20261202-1-pickle-ai-agent-features-security-enclave-controversy-guide/</loc>

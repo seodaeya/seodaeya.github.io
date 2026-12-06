@@ -1,5 +1,11 @@
 [
   {
+    "title": "Cloudflare 도메인 이메일 무료 설정: 수신·Gmail 발신 가이드",
+    "category": "Dev & Software",
+    "file": "posts/20261207-1-cloudflare-email-routing-gmail-smtp-setup-guide.md",
+    "date": "20261207"
+  },
+  {
     "title": "피클(Pickle) AI 비서란? 전화·예약 실행 원리부터 보안 논란까지",
     "category": "AI & Intelligence",
     "file": "posts/20261202-1-pickle-ai-agent-features-security-enclave-controversy-guide.md",
@@ -52,11 +58,5 @@
     "category": "Lifestyle & Tech",
     "file": "posts/20261119-1-us-cybersecurity-anxiety-outages-breaches-2026.md",
     "date": "20261119"
-  },
-  {
-    "title": "GTA 6 출시 당일 체크리스트: 0시 해금·가격·212GB",
-    "category": "Lifestyle & Tech",
-    "file": "posts/20261118-2-gta6-launch-day-checklist-price-preload-guide.md",
-    "date": "20261118"
   }
 ]

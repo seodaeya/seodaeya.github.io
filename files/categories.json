@@ -333,6 +333,19 @@
   ],
   "Dev & Software": [
     {
+      "title": "Cloudflare 도메인 이메일 무료 설정: 수신·Gmail 발신 가이드",
+      "file": "posts/20261207-1-cloudflare-email-routing-gmail-smtp-setup-guide.md",
+      "tags": [
+        "Cloudflare",
+        "이메일라우팅",
+        "도메인이메일",
+        "GmailSMTP",
+        "SPF",
+        "DMARC",
+        "보안"
+      ]
+    },
+    {
       "title": "NGINX 취약점 NGINX2Root, 영향 확인과 패치 방법",
       "file": "posts/20261120-2-nginx2root-cve-2026-123007-security-advisory-guide.md",
       "tags": [

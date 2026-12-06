@@ -6,7 +6,7 @@ export default function Privacy() {
     <>
       <SEO 
         title="개인정보처리방침 | 여전히, 나는 사람이다."
-        description="'여전히, 나는 사람이다.' 블로그의 개인정보처리방침, 제3자 서비스(구글 애드센스, MS Clarity) 쿠키 및 구글 캘린더 연동 안내입니다."
+        description="'여전히, 나는 사람이다.' 블로그의 개인정보처리방침, 제3자 서비스(Google AdSense, Monetag, MS Clarity) 쿠키 및 구글 캘린더 연동 안내입니다."
         url="/privacy/"
       />
       <div style={{ maxWidth: '800px', margin: '0 auto', padding: '2rem 1rem', color: 'var(--text-primary)', lineHeight: '1.75' }}>
@@ -22,6 +22,7 @@ export default function Privacy() {
         </p>
         <ul style={{ marginLeft: '1.5rem', marginBottom: '1rem' }}>
           <li><strong>Google AdSense (애드센스):</strong> Google을 포함한 타사 판매자는 쿠키를 사용하여 방문자의 이전 방문 기록(웹사이트 행태정보)을 바탕으로 맞춤형 광고를 게재합니다. 방문자는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-light)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Google 광고 설정</a>이나 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-light)', textDecoration: 'underline', textUnderlineOffset: '3px' }}>Digital Advertising Alliance</a>에서 맞춤설정 광고 수신을 거부할 수 있습니다.</li>
+          <li><strong>Monetag (광고 네트워크):</strong> 광고 노출 빈도 제어, 성과 측정 및 맞춤형 광고 제공을 위해 비식별 쿠키·기기 메타데이터를 처리할 수 있으며, 방문자가 브라우저 알림 권한을 명시적으로 허용한 경우에 한해 서비스 워커(<code>sw.js</code>) 기반 웹 푸시 알림이 발송될 수 있습니다. 알림 및 쿠키 권한은 브라우저 주소창 좌측 사이트 설정에서 언제든지 차단·해제할 수 있습니다.</li>
           <li><strong>Microsoft Clarity / Google Analytics:</strong> 웹사이트 이용 패턴 분석 및 사용자 경험 개선을 위해 익명의 사용 행태 로그를 자동 수집합니다.</li>
           <li><strong>Cloudflare (네트워크 프록시 · 보안):</strong> 전송 보안(TLS) 및 DDoS·봇 방어, 캐싱 처리를 위해 요청 헤더·접속 IP 등 최소한의 네트워크 메타데이터가 Cloudflare 에지 서버를 거쳐 일시 처리될 수 있습니다.</li>
           <li><strong>Giscus (댓글 기능):</strong> GitHub API 기반으로 운영되며, 댓글 작성 시 사용자의 GitHub 로그인 세션이 이용됩니다. 본 블로그는 별도의 댓글 데이터베이스를 운영하지 않습니다.</li>
@@ -51,7 +52,7 @@ export default function Privacy() {
           본 블로그는 회원 DB를 운영하지 않으므로 운영자 서버에 방문자 개인정보를 보유하지 않습니다. 북마크·플래너·글꼴 설정 등은 방문자 브라우저(<code>localStorage</code>)에만 저장되며, 방문자는 브라우저 저장소 삭제 또는 서비스 내 초기화 버튼으로 언제든지 직접 삭제할 수 있습니다.
         </p>
         <p style={{ marginBottom: '1rem' }}>
-          방문자는 웹브라우저 옵션 설정을 통해 쿠키 허용 수준을 직접 제어하거나 거부할 수 있으며(Chrome 기준: 설정 &gt; 개인정보 보호 및 보안 &gt; 서드파티 쿠키 차단 설정), 제3자 분석·광고 쿠키의 열람·정정·삭제·처리정지는 각 서비스 제공자(Google·Microsoft·GitHub)의 계정 및 개인정보 설정을 통해 행사할 수 있습니다.
+          방문자는 웹브라우저 옵션 설정을 통해 쿠키 및 알림 허용 수준을 직접 제어하거나 거부할 수 있으며(Chrome 기준: 설정 &gt; 개인정보 보호 및 보안 &gt; 서드파티 쿠키 및 사이트 설정), 제3자 분석·광고 쿠키의 열람·정정·삭제·처리정지는 각 서비스 제공자(Google·Monetag·Microsoft·GitHub)의 계정 및 개인정보 설정을 통해 행사할 수 있습니다.
         </p>
 
         <h2 style={{ fontSize: '1.3rem', fontWeight: '700', marginTop: '2rem', marginBottom: '0.75rem' }}>4. 제휴(어필리에이트) 링크 및 콘텐츠 고지</h2>
@@ -76,7 +77,7 @@ export default function Privacy() {
         </ul>
 
         <p style={{ marginTop: '2.5rem', fontSize: '0.9rem', opacity: 0.7 }}>
-          공고 일자: 2026년 8월 3일 | 최종 개정일: 2026년 11월 20일 | 시행 일자: 2026년 11월 20일
+          공고 일자: 2026년 8월 3일 | 최종 개정일: 2026년 12월 7일 | 시행 일자: 2026년 12월 7일
         </p>
       </div>
     </>

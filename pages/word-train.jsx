@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { SITE_URL } from '@/lib/site';
 import SEO from '@/components/SEO';
+import CoupangCarousel from '@/components/CoupangCarousel';
 import { LEVELS, GOAL_OPTIONS, DEFAULT_TIME, TIME_MIN, TIME_MAX, pickLocalWord, fetchAIWords, decomposeHangul, getStrokeCount } from '@/lib/word-train-words';
 import styles from '@/styles/game.module.css';
 
@@ -727,6 +728,10 @@ export default function WordTrain() {
               </button>
             </div>
           </div>
+        )}
+
+        {screen !== 'playing' && (
+          <CoupangCarousel ariaLabel="쿠팡 파트너스 추천 상품" />
         )}
       </div>
     </>

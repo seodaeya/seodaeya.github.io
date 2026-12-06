@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { SITE_URL } from '@/lib/site';
 import SEO from '@/components/SEO';
+import CoupangCarousel from '@/components/CoupangCarousel';
 import {
   GEMINI_PROMPT,
   LIST_TYPES,
@@ -2627,6 +2628,8 @@ export default function Planner() {
             </section>
           </section>
         ) : null}
+
+        <CoupangCarousel ariaLabel="쿠팡 파트너스 추천 상품" />
 
         <div className={styles.footer}>
           <p>우리집 AI · 일정 기능만 가볍게 · 서버 없이 브라우저에서 동작</p>
