@@ -1,33 +1,5 @@
 import React, { useEffect, useRef, useState, useId } from 'react';
-
-function initMermaid(mermaid) {
-  mermaid.initialize({
-    startOnLoad: false,
-    theme: 'base',
-    themeVariables: {
-      background: '#ffffff',
-      primaryColor: '#fef3c7',
-      primaryTextColor: '#1e293b',
-      primaryBorderColor: '#f59e0b',
-      lineColor: '#64748b',
-      secondaryColor: '#fce7e7',
-      tertiaryColor: '#d1fae5',
-      edgeLabelBackground: '#ffffff',
-      clusterBkg: '#f8fafc',
-      clusterBorder: '#cbd5e1',
-      fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-      fontSize: '13px'
-    },
-    flowchart: {
-      curve: 'linear',
-      padding: 16,
-      nodeSpacing: 40,
-      rankSpacing: 40,
-      htmlLabels: true
-    },
-    securityLevel: 'loose'
-  });
-}
+import { loadMermaid, isLightTheme, getMermaidConfig, adaptMermaidSourceForTheme } from '@/lib/mermaidClient';
 
 export default function MermaidRenderer({ chart, className = '' }) {
   const containerRef = useRef(null);
@@ -35,6 +7,21 @@ export default function MermaidRenderer({ chart, className = '' }) {
   const uid = rawId.replace(/[^a-zA-Z0-9]/g, '');
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [lightMode, setLightMode] = useState(false);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    setLightMode(isLightTheme());
+
+    const observer = new MutationObserver(() => {
+      setLightMode(isLightTheme());
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -44,19 +31,14 @@ export default function MermaidRenderer({ chart, className = '' }) {
       setIsLoading(true);
 
       try {
-        const mermaidModule = await import('mermaid');
-        const mermaid = mermaidModule.default || mermaidModule;
+        const mermaid = await loadMermaid();
+        mermaid.initialize({
+          ...getMermaidConfig(lightMode),
+          securityLevel: 'loose',
+        });
 
-        initMermaid(mermaid);
-
-        // Mermaid %%{init}%% directives take precedence over initialize(), so this
-        // fallback must match the global curve. 'step' produces duplicated final
-        // coordinates that break marker (arrowhead) orientation.
-        const formattedChart = chart.trim().startsWith('%%{init:')
-          ? chart
-          : `%%{init: {'flowchart': {'curve': 'linear'}}}%%\n${chart}`;
-
-        const containerId = `mermaid-container-${uid}`;
+        const formattedChart = adaptMermaidSourceForTheme(chart, lightMode);
+        const containerId = `mermaid-container-${uid}-${lightMode ? 'l' : 'd'}`;
         const { svg } = await mermaid.render(containerId, formattedChart);
 
         if (!cancelled && containerRef.current) {
@@ -64,7 +46,6 @@ export default function MermaidRenderer({ chart, className = '' }) {
           setError(null);
           setIsLoading(false);
 
-          // Custom polish on generated SVG
           const svgEl = containerRef.current.querySelector('svg');
           if (svgEl) {
             svgEl.style.maxWidth = '100%';
@@ -87,7 +68,7 @@ export default function MermaidRenderer({ chart, className = '' }) {
     return () => {
       cancelled = true;
     };
-  }, [chart, uid]);
+  }, [chart, uid, lightMode]);
 
   if (error) {
     return <div style={{ color: '#ef4444', fontSize: '0.875rem', padding: '12px' }}>{error}</div>;
@@ -103,13 +84,15 @@ export default function MermaidRenderer({ chart, className = '' }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        transition: 'opacity 0.2s',
+        transition: 'opacity 0.2s, background-color 0.25s ease, border-color 0.25s ease',
         opacity: isLoading ? 0.6 : 1,
-        background: '#ffffff',
+        background: lightMode ? '#ffffff' : 'var(--bg-secondary, #131722)',
         borderRadius: '16px',
         padding: '24px 16px',
-        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.06)',
-        border: '1px solid #e2e8f0'
+        boxShadow: lightMode
+          ? '0 4px 20px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08)'
+          : '0 8px 28px rgba(0, 0, 0, 0.35)',
+        border: lightMode ? '1px solid #e2e8f0' : '1px solid var(--border-glass-active)',
       }}
     />
   );

@@ -11,7 +11,7 @@ import BookmarkButton from '@/components/BookmarkButton';
 import FontSizeControl from '@/components/FontSizeControl';
 import SmartRandomWidget from '@/components/SmartRandomWidget';
 import { useTrackReading, useReadPostsSet, isContentRead } from '@/lib/readingHistory';
-import { loadMermaid } from '@/lib/mermaidClient';
+import { loadMermaid, isLightTheme, getMermaidConfig, adaptMermaidSourceForTheme } from '@/lib/mermaidClient';
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import styles from '@/styles/post.module.css';
@@ -254,6 +254,20 @@ export default function PostPageLayout({
       let started = false;
       let cancelled = false;
       let observer = null;
+      let themeObserver = null;
+      let renderedNodes = [];
+      let lastIsLight = isLightTheme();
+
+      const runMermaidNodes = async (mermaid, nodes, isLight) => {
+        mermaid.initialize(getMermaidConfig(isLight));
+        nodes.forEach((div) => {
+          const rawCode = div.dataset.mermaidSrc || '';
+          div.removeAttribute('data-processed');
+          div.innerHTML = '';
+          div.textContent = adaptMermaidSourceForTheme(rawCode, isLight);
+        });
+        await mermaid.run({ nodes });
+      };
 
       const renderMermaid = async () => {
         if (started || cancelled) return;
@@ -263,54 +277,41 @@ export default function PostPageLayout({
           const mermaid = await loadMermaid();
           if (cancelled) return;
 
-          mermaid.initialize({
-            startOnLoad: false,
-            theme: 'base',
-            themeVariables: {
-              background: '#ffffff',
-              primaryColor: '#fef3c7',
-              primaryTextColor: '#1e293b',
-              primaryBorderColor: '#f59e0b',
-              lineColor: '#64748b',
-              secondaryColor: '#fce7e7',
-              tertiaryColor: '#d1fae5',
-              edgeLabelBackground: '#ffffff',
-              clusterBkg: '#f8fafc',
-              clusterBorder: '#cbd5e1',
-              fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-              fontSize: '13px',
-            },
-            flowchart: {
-              curve: 'linear',
-              padding: 16,
-              nodeSpacing: 40,
-              rankSpacing: 40,
-              htmlLabels: true,
-            },
-          });
+          const currentIsLight = isLightTheme();
+          lastIsLight = currentIsLight;
 
           const nodes = [];
           document
             .querySelectorAll('pre code.language-mermaid, pre code.lang-mermaid')
             .forEach((block) => {
               const pre = block.parentElement;
-              let codeText = block.textContent.trim();
-              // 다이어그램별 init 지시문이 없을 때만 명시적으로 곡선을 주입한다.
-              // 주의: Mermaid에서 %%{init}%% 지시문은 initialize() 설정보다 우선하므로
-              // 여기 값을 'step'으로 두면 전역 curve: 'linear'가 무시된다.
-              if (!codeText.startsWith('%%{init:')) {
-                codeText = `%%{init: {'flowchart': {'curve': 'linear'}}}%%\n${codeText}`;
-              }
+              const rawCode = block.textContent.trim();
               const div = document.createElement('div');
               div.className = 'mermaid';
+              div.dataset.mermaidSrc = rawCode;
               div.style.textAlign = 'center';
               div.style.margin = '20px 0';
-              div.textContent = codeText;
               pre.parentNode.replaceChild(div, pre);
               nodes.push(div);
             });
 
-          await mermaid.run({ nodes });
+          renderedNodes = nodes;
+          await runMermaidNodes(mermaid, nodes, currentIsLight);
+
+          if (!cancelled && typeof MutationObserver !== 'undefined') {
+            themeObserver = new MutationObserver(() => {
+              const nextIsLight = isLightTheme();
+              if (nextIsLight === lastIsLight || cancelled || renderedNodes.length === 0) return;
+              lastIsLight = nextIsLight;
+              runMermaidNodes(mermaid, renderedNodes, nextIsLight).catch((err) => {
+                console.warn('[mermaid] 테마 전환 재렌더링 실패:', err);
+              });
+            });
+            themeObserver.observe(document.documentElement, {
+              attributes: true,
+              attributeFilter: ['class'],
+            });
+          }
         } catch (err) {
           console.warn('[mermaid] 다이어그램 렌더링을 건너뜁니다:', err);
         }
@@ -337,6 +338,7 @@ export default function PostPageLayout({
       mermaidCleanup = () => {
         cancelled = true;
         observer?.disconnect();
+        themeObserver?.disconnect();
       };
     }
 

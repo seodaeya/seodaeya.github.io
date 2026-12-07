@@ -161,12 +161,17 @@
 }
 
 .qrImageFrame {
-  background: #ffffff;
+  background: #e2e8f0;
   padding: 12px;
   border-radius: 14px;
   display: inline-block;
   margin-bottom: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+:global(html.light) .qrImageFrame {
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
 }
 
 .qrImage {

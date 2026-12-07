@@ -906,19 +906,30 @@
   scroll-margin-top: 100px;
 }
 
-/* Mermaid Diagram Styling with high contrast and responsive card container */
+/* Mermaid Diagram Styling with theme-aware dark/light surfaces */
 .content :global(.mermaid) {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-glass-active);
   border-radius: 16px;
   padding: 24px;
   margin: 32px 0;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
   overflow-x: auto;
   text-align: center;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .content :global(.mermaid) * {
+  color: #e2e8f0;
+}
+
+:global(html.light) .content :global(.mermaid) {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+}
+
+:global(html.light) .content :global(.mermaid) * {
   color: #0f172a;
 }
 
@@ -942,8 +953,27 @@
 .content :global(.mermaid .nodeLabel),
 .content :global(.mermaid .edgeLabel),
 .content :global(.mermaid .cluster-label) {
-  color: #0f172a !important;
+  color: #f1f5f9 !important;
   font-weight: 600;
+}
+
+.content :global(.mermaid .edgeLabel .labelBkg),
+.content :global(.mermaid .edgeLabel p) {
+  background-color: #181e2c !important;
+}
+
+:global(html.light) .content :global(.mermaid span),
+:global(html.light) .content :global(.mermaid p),
+:global(html.light) .content :global(.mermaid div),
+:global(html.light) .content :global(.mermaid .nodeLabel),
+:global(html.light) .content :global(.mermaid .edgeLabel),
+:global(html.light) .content :global(.mermaid .cluster-label) {
+  color: #0f172a !important;
+}
+
+:global(html.light) .content :global(.mermaid .edgeLabel .labelBkg),
+:global(html.light) .content :global(.mermaid .edgeLabel p) {
+  background-color: #ffffff !important;
 }
 
 /* 본문 이미지 확대 보기(Lightbox) 모달 */
