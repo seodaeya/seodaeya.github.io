@@ -28,7 +28,7 @@
     "@types/react-dom": "^19.3.0",
     "gray-matter": "^4.0.3",
     "lightningcss": "^1.33.0",
-    "marked": "^15.0.12",
+    "marked": "^18.4.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5"
   }
