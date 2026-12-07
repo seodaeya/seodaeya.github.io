@@ -24,19 +24,71 @@ function getKstInfo() {
   const baselineDateStr = `${year}년 ${monthNum}월 1일 기준`;
   const updatedAtStr = `${year}년 ${monthNum}월 ${day}일 ${hours}:${minutes} KST`;
 
+  // 전월 말일(이번 달 1일 00:00 직전 시점) 계산 — GA4 월초 기준 스냅샷 조회용
+  const prevMonthLastDate = new Date(Date.UTC(year, monthNum - 1, 0));
+  const fmtYmd = (d) =>
+    `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+  const baselineEndDateYmd = fmtYmd(prevMonthLastDate);
+  const baselineStartDate = new Date(prevMonthLastDate.getTime() - 365 * 24 * 60 * 60 * 1000);
+  const baselineStartDateYmd = fmtYmd(baselineStartDate);
+  // 해당 월 1일 00:00 KST 타임스탬프 (월초 이후 발행된 신규 글 판별용)
+  const monthStartMs = Date.UTC(year, monthNum - 1, 1, -9, 0, 0);
+
   return {
     year,
     monthNum,
     month: monthKey,
     day,
     baselineDateStr,
+    baselineStartDateYmd,
+    baselineEndDateYmd,
+    monthStartMs,
     updatedAtStr,
     kstTime
   };
 }
 
-// 1. GA4 실시간 / 누적 페이지뷰 조회 (GitHub Actions 환경 등)
-async function fetchRealGA4RankingsWithRetry(maxRetries = 3) {
+// 1. GA4 실시간 / 누적 페이지뷰 조회 (현재 + 전월 말일 기준 스냅샷 동시 조회)
+async function queryGA4Range(analyticsDataClient, propertyId, startDate, endDate) {
+  const [response] = await analyticsDataClient.runReport({
+    property: `properties/${propertyId}`,
+    dateRanges: [{ startDate, endDate }],
+    dimensions: [{ name: 'pagePath' }],
+    metrics: [{ name: 'screenPageViews' }],
+    dimensionFilter: {
+      filter: {
+        fieldName: 'pagePath',
+        stringFilter: {
+          matchType: 'CONTAINS',
+          value: '/posts/',
+        },
+      },
+    },
+    limit: 250,
+  });
+
+  if (!response.rows || response.rows.length === 0) {
+    return [];
+  }
+
+  // trailing slash 유무(`/posts/slug` vs `/posts/slug/`)가 별도 행으로 내려올 수 있으므로 슬러그 단위로 합산
+  const viewsBySlug = new Map();
+  response.rows.forEach((row) => {
+    const pagePath = row.dimensionValues[0].value;
+    const views = parseInt(row.metricValues[0].value, 10) || 0;
+    const match = pagePath.match(/\/posts\/([^\/\?#]+)/);
+    if (match && match[1]) {
+      const slug = match[1];
+      viewsBySlug.set(slug, (viewsBySlug.get(slug) || 0) + views);
+    }
+  });
+
+  return Array.from(viewsBySlug.entries())
+    .map(([slug, views]) => ({ slug, views }))
+    .sort((a, b) => b.views - a.views);
+}
+
+async function fetchRealGA4RankingsWithRetry(kstInfo, maxRetries = 3) {
   const propertyId = process.env.GA_PROPERTY_ID;
   const serviceAccountKey = process.env.GA_SERVICE_ACCOUNT_KEY;
 
@@ -60,55 +112,31 @@ async function fetchRealGA4RankingsWithRetry(maxRetries = 3) {
     try {
       console.log(`
 ======================================================================`);
-      console.log(`📊 [GA4 API] Fetching real-time pageviews (Attempt ${attempt}/${maxRetries}) for Property ID: ${propertyId}...`);
+      console.log(`📊 [GA4 API] Fetching real-time + baseline (${kstInfo.baselineEndDateYmd}) pageviews (Attempt ${attempt}/${maxRetries})...`);
       console.log(`======================================================================`);
 
-      const [response] = await analyticsDataClient.runReport({
-        property: `properties/${propertyId}`,
-        dateRanges: [{ startDate: '365daysAgo', endDate: 'today' }],
-        dimensions: [{ name: 'pagePath' }],
-        metrics: [{ name: 'screenPageViews' }],
-        dimensionFilter: {
-          filter: {
-            fieldName: 'pagePath',
-            stringFilter: {
-              matchType: 'CONTAINS',
-              value: '/posts/',
-            },
-          },
-        },
-        limit: 100,
-      });
+      const [currentPosts, baselinePosts] = await Promise.all([
+        queryGA4Range(analyticsDataClient, propertyId, '365daysAgo', 'today'),
+        queryGA4Range(analyticsDataClient, propertyId, kstInfo.baselineStartDateYmd, kstInfo.baselineEndDateYmd),
+      ]);
 
-      if (!response.rows || response.rows.length === 0) {
+      if (currentPosts.length === 0) {
         console.log('ℹ️ [GA4] Returned 0 rows for /posts/ in last 365 days. Using fallback.');
         return null;
       }
 
-      const gaPosts = [];
       console.log(`----------------------------------------------------------------------`);
       console.log(`[#]   Views       Slug / Path`);
       console.log(`----------------------------------------------------------------------`);
-
-      response.rows.forEach((row) => {
-        const pagePath = row.dimensionValues[0].value;
-        const views = parseInt(row.metricValues[0].value, 10);
-        const match = pagePath.match(/\/posts\/([^\/\?#]+)/);
-        if (match && match[1]) {
-          const slug = match[1];
-          if (!gaPosts.find(p => p.slug === slug)) {
-            gaPosts.push({ slug, views });
-            const numStr = String(gaPosts.length).padStart(2, '0');
-            const viewsStr = `${views} views`.padEnd(11, ' ');
-            console.log(`[${numStr}]  ${viewsStr}  ${slug}`);
-          }
-        }
+      currentPosts.slice(0, 20).forEach((item, idx) => {
+        const numStr = String(idx + 1).padStart(2, '0');
+        const viewsStr = `${item.views} views`.padEnd(11, ' ');
+        console.log(`[${numStr}]  ${viewsStr}  ${item.slug}`);
       });
 
       console.log(`======================================================================`);
-      console.log(`✅ [GA4 API] Successfully fetched and aggregated ${gaPosts.length} article pageviews!
-`);
-      return gaPosts;
+      console.log(`✅ [GA4 API] Aggregated ${currentPosts.length} current posts and ${baselinePosts.length} baseline (${kstInfo.baselineEndDateYmd}) posts!\n`);
+      return { current: currentPosts, baseline: baselinePosts };
     } catch (e) {
       console.error(`⚠️ [GA4 API] Attempt ${attempt} failed:`, e.message);
       if (attempt < maxRetries) {
@@ -198,26 +226,9 @@ function getPreservedViewsMap() {
   return viewsMap;
 }
 
-async function main() {
-  const kstInfo = getKstInfo();
-  const realGA = await fetchRealGA4RankingsWithRetry();
-  const allCandidatePosts = getAllPostsWithScores();
-  const isRealGA = Boolean(realGA && realGA.length > 0);
-
-  // GA4 실측 조회수가 있으면 최우선 적용, 없으면 기존 보존된 실측 조회수 유지
-  const gaViewsMap = {};
-  if (realGA) {
-    realGA.forEach(item => {
-      gaViewsMap[item.slug] = item.views;
-    });
-  } else {
-    const preserved = getPreservedViewsMap();
-    Object.assign(gaViewsMap, preserved);
-  }
-
-  // 전체 아티클 정렬: 조회수 절대 우선(100,000점) + 발행일 최신순(postDate) + baseScore
-  const scoredPosts = allCandidatePosts.map(post => {
-    const views = gaViewsMap[post.slug] || 0;
+function rankPostsByViews(candidates, viewsMap) {
+  return candidates.map(post => {
+    const views = viewsMap[post.slug] || 0;
     // 결정론적 스코어: 조회수가 1회라도 있으면 100,000점 단위로 최우선 정렬
     const totalScore = (views * 100000) + post.baseScore;
     return {
@@ -232,39 +243,48 @@ async function main() {
     // 동점 시 최신 발행일 우선
     return b.postDate - a.postDate;
   });
+}
 
-  // 4. 월간 기준 순위표(Monthly Baseline) 로드 및 자동 갱신 로직
-  // 매월 1일이거나 기준 파일이 없거나, 기준 파일의 월이 현재 월과 다를 경우 새로운 월간 기준 생성
-  let monthlyBaselineMap = {};
-  let baselineDateStr = kstInfo.baselineDateStr;
-  let isNewBaselineCreated = false;
+async function main() {
+  const kstInfo = getKstInfo();
+  const realGA = await fetchRealGA4RankingsWithRetry(kstInfo);
+  const allCandidatePosts = getAllPostsWithScores();
+  const isRealGA = Boolean(realGA && realGA.current && realGA.current.length > 0);
 
-  if (fs.existsSync(baselineFile)) {
-    try {
-      const existingBaseline = JSON.parse(fs.readFileSync(baselineFile, 'utf8'));
-      // 동일한 월의 기준표가 유효한 경우 기존 기준 맵 사용 (매월 1일 당일이 아닌 경우)
-      if (existingBaseline.month === kstInfo.month && kstInfo.day !== 1) {
-        monthlyBaselineMap = existingBaseline.rankings || {};
-        if (existingBaseline.baselineDate) {
-          baselineDateStr = existingBaseline.baselineDate.includes('기준') 
-            ? existingBaseline.baselineDate 
-            : `${existingBaseline.baselineDate} 기준`;
-        }
-      } else {
-        // 매월 1일이 되었거나 월이 바뀐 경우: 새로운 월간 기준 생성
-        isNewBaselineCreated = true;
-      }
-    } catch (e) {
-      isNewBaselineCreated = true;
-    }
+  // GA4 실측 조회수가 있으면 최우선 적용, 없으면 기존 보존된 실측 조회수 유지
+  const gaViewsMap = {};
+  if (isRealGA) {
+    realGA.current.forEach(item => {
+      gaViewsMap[item.slug] = item.views;
+    });
   } else {
-    isNewBaselineCreated = true;
+    const preserved = getPreservedViewsMap();
+    Object.assign(gaViewsMap, preserved);
   }
 
-  // 새로운 월간 기준 생성 및 파일 기록
-  if (isNewBaselineCreated) {
+  // 전체 아티클 정렬: 조회수 절대 우선(100,000점) + 발행일 최신순(postDate) + baseScore
+  const scoredPosts = rankPostsByViews(allCandidatePosts, gaViewsMap);
+
+  // 4. 월간 기준 순위표(Monthly Baseline) 산출
+  // - 실측 GA4 환경(CI): 전월 말일 시점의 GA4 실측 스냅샷으로 월초 기준 순위를 직접 재구성 (로컬 JSON 오염 원천 차단)
+  // - 로컬 환경(GA 키 없음): 기존 보존 파일만 읽기 전용으로 사용 (가짜 폴백 데이터로 기준표 덮어쓰기 금지)
+  let monthlyBaselineMap = {};
+  let baselineDateStr = kstInfo.baselineDateStr;
+
+  if (isRealGA && realGA.baseline && realGA.baseline.length > 0) {
+    const baselineViewsMap = {};
+    realGA.baseline.forEach(item => {
+      baselineViewsMap[item.slug] = item.views;
+    });
+
+    // 월초(1일 00:00 KST) 이전에 발행된 글만 기준 순위에 포함 → 이번 달 신규 글은 자연스럽게 NEW 처리
+    const baselineCandidates = allCandidatePosts.filter(
+      post => post.postDate > 0 && post.postDate < kstInfo.monthStartMs
+    );
+    const rankedBaseline = rankPostsByViews(baselineCandidates, baselineViewsMap);
+
     const newBaselineMap = {};
-    const baselinePosts = scoredPosts.map((item, idx) => {
+    const baselinePosts = rankedBaseline.map((item, idx) => {
       const rank = idx + 1;
       const url = `/posts/${item.slug}`;
       newBaselineMap[url] = rank;
@@ -277,19 +297,30 @@ async function main() {
       };
     });
 
+    monthlyBaselineMap = newBaselineMap;
+    baselineDateStr = `${kstInfo.year}년 ${kstInfo.monthNum}월 1일 기준`;
+
     const newBaselineData = {
       month: kstInfo.month,
       baselineDate: `${kstInfo.year}년 ${kstInfo.monthNum}월 1일`,
-      description: `${kstInfo.year}년 ${kstInfo.monthNum}월 월간 기준 순위표 (매월 1일 기준)`,
+      description: `${kstInfo.year}년 ${kstInfo.monthNum}월 월간 기준 순위표 (GA4 ${kstInfo.baselineEndDateYmd} 누적 실측 기준)`,
       createdAt: new Date().toISOString(),
       rankings: newBaselineMap,
       posts: baselinePosts
     };
-
     fs.writeFileSync(baselineFile, JSON.stringify(newBaselineData, null, 2), 'utf8');
-    monthlyBaselineMap = newBaselineMap;
-    baselineDateStr = `${kstInfo.year}년 ${kstInfo.monthNum}월 1일 기준`;
-    console.log(`📌 [Monthly Baseline] Established new baseline ranking for ${kstInfo.month} (Total: ${baselinePosts.length} posts).`);
+    console.log(`📌 [Monthly Baseline] Built real GA4 baseline as of ${kstInfo.baselineEndDateYmd} (${baselinePosts.length} posts).`);
+  } else if (fs.existsSync(baselineFile)) {
+    try {
+      const existingBaseline = JSON.parse(fs.readFileSync(baselineFile, 'utf8'));
+      monthlyBaselineMap = existingBaseline.rankings || {};
+      if (existingBaseline.baselineDate) {
+        baselineDateStr = existingBaseline.baselineDate.includes('기준')
+          ? existingBaseline.baselineDate
+          : `${existingBaseline.baselineDate} 기준`;
+      }
+      console.log(`ℹ️ [Monthly Baseline] Preserved existing baseline file (${existingBaseline.month}) without overwriting in offline mode.`);
+    } catch (e) {}
   }
 
   // 5. 월간 기준 순위 대비 일일 변동폭(▲, ▼, -, NEW) 계산
