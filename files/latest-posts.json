@@ -1,5 +1,11 @@
 [
   {
+    "title": "애드센스 대안 Monetag(모네태그) 가이드: 가입·설치·정산 총정리",
+    "category": "Dev & Software",
+    "file": "posts/20261207-2-monetag-adsense-alternative-setup-payout-guide.md",
+    "date": "20261207"
+  },
+  {
     "title": "Cloudflare 도메인 이메일 무료 설정: 수신·Gmail 발신 가이드",
     "category": "Dev & Software",
     "file": "posts/20261207-1-cloudflare-email-routing-gmail-smtp-setup-guide.md",
@@ -52,11 +58,5 @@
     "category": "Dev & Software",
     "file": "posts/20261120-1-custom-domain-migration-gsc-indexing-breadcrumbs-guide.md",
     "date": "20261120"
-  },
-  {
-    "title": "미국 사이버 공격 공포의 진실: 11월 연쇄 장애와 실제 보안 이슈 4가지",
-    "category": "Lifestyle & Tech",
-    "file": "posts/20261119-1-us-cybersecurity-anxiety-outages-breaches-2026.md",
-    "date": "20261119"
   }
 ]

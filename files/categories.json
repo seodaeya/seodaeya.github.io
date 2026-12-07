@@ -333,6 +333,19 @@
   ],
   "Dev & Software": [
     {
+      "title": "애드센스 대안 Monetag(모네태그) 가이드: 가입·설치·정산 총정리",
+      "file": "posts/20261207-2-monetag-adsense-alternative-setup-payout-guide.md",
+      "tags": [
+        "Monetag",
+        "모네태그",
+        "애드센스대안",
+        "블로그수익화",
+        "MultiTag",
+        "정적블로그",
+        "Next.js"
+      ]
+    },
+    {
       "title": "Cloudflare 도메인 이메일 무료 설정: 수신·Gmail 발신 가이드",
       "file": "posts/20261207-1-cloudflare-email-routing-gmail-smtp-setup-guide.md",
       "tags": [

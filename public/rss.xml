@@ -5,8 +5,15 @@
   <link>https://nardlog.com</link>
   <description>AI 시대에 남기는 지극히 인간적인 기록들</description>
   <language>ko</language>
-  <lastBuildDate>Sun, 06 Dec 2026 17:37:09 GMT</lastBuildDate>
+  <lastBuildDate>Mon, 07 Dec 2026 03:15:43 GMT</lastBuildDate>
   <atom:link href="https://nardlog.com/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title><![CDATA[애드센스 대안 Monetag(모네태그) 가이드: 가입·설치·정산 총정리]]></title>
+    <link>https://nardlog.com/posts/20261207-2-monetag-adsense-alternative-setup-payout-guide/</link>
+    <guid>https://nardlog.com/posts/20261207-2-monetag-adsense-alternative-setup-payout-guide/</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[구글 애드센스 승인이 막힌 개인 블로그·웹앱을 위한 대안 광고 플랫폼 Monetag(모네태그)의 특징, 도메인 인증(sw.js) 및 MultiTag 설치 방법, Priority Program 등급별 정산 기준, SEO·UX 주의사항을 정리합니다.]]></description>
+  </item>
   <item>
     <title><![CDATA[Cloudflare 도메인 이메일 무료 설정: 수신·Gmail 발신 가이드]]></title>
     <link>https://nardlog.com/posts/20261207-1-cloudflare-email-routing-gmail-smtp-setup-guide/</link>
