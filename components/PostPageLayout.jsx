@@ -243,9 +243,23 @@ export default function PostPageLayout({
         }
       };
 
+      const codeEl = pre.querySelector('code');
+      const langMatch = codeEl?.className?.match(/(?:language|lang)-([a-zA-Z0-9_+#-]+)/);
+      const langLabel = langMatch ? langMatch[1].toUpperCase() : 'CODE';
+
+      const header = document.createElement('div');
+      header.className = styles.codeBlockHeader;
+
+      const langSpan = document.createElement('span');
+      langSpan.className = styles.codeBlockLang;
+      langSpan.textContent = langLabel;
+
+      header.appendChild(langSpan);
+      header.appendChild(copyBtn);
+
       pre.parentNode.insertBefore(wrapper, pre);
+      wrapper.appendChild(header);
       wrapper.appendChild(pre);
-      wrapper.appendChild(copyBtn);
     });
 
     // 3. Auto-render Mermaid diagrams if present
