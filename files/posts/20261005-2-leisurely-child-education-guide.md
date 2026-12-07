@@ -7,7 +7,7 @@ tags: ["Parenting", "Education", "SlowLiving", "Play", "SelfDirected"]
 excerpt: "밤낮없이 공부해도 쫓기며 사는 아이들. 스케줄을 더 채우는 대신 비워내는 여유로운 교육 5원칙과 부모의 실천 체크리스트를 정리합니다."
 ---
 
-## 📚 왜 열심히 시킬수록 아이는 더 쫓길까?
+## 왜 열심히 시킬수록 아이는 더 쫓길까?
 
 하루 3개의 학원, 주말에도 빈틈없는 스케줄. 부모는 "지금 고생해야 나중에 편하다"고 믿으며 달립니다. 하지만 몇 년 뒤 아이에게 남는 건 "나는 왜 이렇게 살아야 하지?"라는 허탈함뿐인 경우가 많습니다.
 
@@ -17,7 +17,7 @@ excerpt: "밤낮없이 공부해도 쫓기며 사는 아이들. 스케줄을 더
 
 ---
 
-## 🧭 1. 쫓기는 아이와 여유로운 아이의 결정적 차이
+## 1. 쫓기는 아이와 여유로운 아이의 결정적 차이
 
 두 아이가 똑같이 하루 3시간을 공부한다고 가정해 보겠습니다. 한 아이는 학원 셔틀 시간에 쫓겨 단어를 외우고, 다른 아이는 좋아하는 과학책에 빠져 3시간을 씁니다. 투입 시간은 같지만 남는 것은 전혀 다릅니다.
 
@@ -30,8 +30,8 @@ excerpt: "밤낮없이 공부해도 쫓기며 사는 아이들. 스케줄을 더
 
 핵심은 공부량이 아니라 <strong>주도권</strong>입니다. 같은 3시간이라도 누가 핸들을 잡느냐가 아이의 삶을 가릅니다.
 
-> 🧠 <strong>뇌신경과학이 밝힌 여백의 가치: DMN(디폴트 모드 네트워크)</strong><br />
-> 뇌가 아무런 외적 과제에 쫓기지 않고 멍하니 쉴 때 활성화되는 <strong>디폴트 모드 네트워크(Default Mode Network, DMN)</strong>는 낮 동안 배운 지식을 장기 기억으로 통합하고, 창의적인 영감을 도출하며, '나는 누구인가'를 성찰하는 핵심 신경망입니다. 1분 1초도 쉬지 않고 스케줄로 뇌를 채우면 DMN이 차단되어 지식을 소화할 시간을 영영 잃게 됩니다.
+> <strong>뇌신경과학이 밝힌 여백의 가치: DMN(디폴트 모드 네트워크)</strong><br />
+>뇌가 아무런 외적 과제에 쫓기지 않고 멍하니 쉴 때 활성화되는 <strong>디폴트 모드 네트워크(Default Mode Network, DMN)</strong>는 낮 동안 배운 지식을 장기 기억으로 통합하고, 창의적인 영감을 도출하며, '나는 누구인가'를 성찰하는 핵심 신경망입니다. 1분 1초도 쉬지 않고 스케줄로 뇌를 채우면 DMN이 차단되어 지식을 소화할 시간을 영영 잃게 됩니다.
 
 <div class="diagram-container" style="margin: 36px 0; display: flex; justify-content: center; width: 100%;">
 <svg viewBox="0 0 840 450" style="width: 100%; max-width: 840px; height: auto; font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;" xmlns="http://www.w3.org/2000/svg">
@@ -109,7 +109,7 @@ excerpt: "밤낮없이 공부해도 쫓기며 사는 아이들. 스케줄을 더
 
 ---
 
-## 🌱 2. 여유로운 교육 5원칙
+## 2. 여유로운 교육 5원칙
 
 심리학의 <strong>자기결정성 이론(Self-Determination Theory)</strong>에 따르면, 인간은 <strong>자율성(Autonomy)</strong>과 <strong>유능감(Competence)</strong>을 느낄 때 비로소 외부 보상 없이도 스스로 몰입하는 내적 동기(Intrinsic Motivation)를 발휘합니다. 아래 5원칙은 이 자율성을 일상에 뿌리내리게 하는 실천 프레임워크입니다.
 
@@ -130,7 +130,7 @@ excerpt: "밤낮없이 공부해도 쫓기며 사는 아이들. 스케줄을 더
 
 ---
 
-## 🧸 3. 놀이는 사치가 아니라 발달의 본업이다
+## 3. 놀이는 사치가 아니라 발달의 본업이다
 
 2007년 미국소아과학회(AAP) 보고서는 <strong>놀이가 아이의 창의성·문제해결력·사회성 발달에 핵심적</strong>이라는 점을 강조하며, 과도한 구조화된 스케줄이 아이의 발달 기회를 빼앗을 수 있다고 지적했습니다. 하버드 대학교 아동발달센터(Center on the Developing Child) 연구 역시 아동 뇌 신경망 구축의 핵심으로 탁구공을 주고받듯 교감하는 <strong>'서브 앤 리턴(Serve and Return)' 상호작용</strong>을 꼽습니다. 꽉 짜인 학원 스케줄 속에서는 아이의 호기심(서브)에 부모가 여유롭게 맞받아칠(리턴) 틈새가 완전히 사라집니다. <strong>빈둥거림이 아니라 설계된 여백이 필요한 이유</strong>입니다.
 
@@ -142,7 +142,7 @@ excerpt: "밤낮없이 공부해도 쫓기며 사는 아이들. 스케줄을 더
 
 ---
 
-## ✅ 4. 우리 집 여유 지수 자가진단 7문항
+## 4. 우리 집 여유 지수 자가진단 7문항
 
 아래 중 5개 이상에 "예"라고 답하면 이미 잘하고 계신 겁니다.
 
@@ -158,7 +158,7 @@ excerpt: "밤낮없이 공부해도 쫓기며 사는 아이들. 스케줄을 더
 
 ---
 
-## 🗣️ 5. 오늘부터 바꾸는 부모의 말 6가지
+## 5. 오늘부터 바꾸는 부모의 말 6가지
 
 원칙보다 빠른 것은 말투입니다. 같은 상황에서도 말이 바뀌면 아이가 느끼는 공기가 바뀝니다.
 
@@ -175,7 +175,7 @@ excerpt: "밤낮없이 공부해도 쫓기며 사는 아이들. 스케줄을 더
 
 ---
 
-## ❓ 6. 자주 묻는 질문
+## 6. 자주 묻는 질문
 
 <strong>Q1. 그래도 남들 다 학원 가는데 우리만 빼면 뒤처지지 않나요?</strong><br />
 A. 뒤처짐의 기준을 성적표 한 장으로만 보면 불안합니다. 기준을 <strong>'스스로 공부하는 힘'</strong>으로 바꾸면, 여유로운 아이가 장기전에서 유리합니다. 당장 이번 학기 1등이 목표라면 학원이 맞지만, 10년 뒤 주도적 삶이 목표라면 여백이 맞습니다.
@@ -191,7 +191,7 @@ A. 빈 시간을 주되 <strong>디지털 환경의 물리적 경계(거실 충�
 
 ---
 
-## 💡 7. 맺음말: 아둥바둥의 반대말은 나태가 아니라 주도다
+## 7. 맺음말: 아둥바둥의 반대말은 나태가 아니라 주도다
 
 여유롭게 키운다는 말을 나태하게 키운다는 뜻으로 오해하면 안 됩니다. 진짜 반대말은 <strong>주도적인 삶</strong>입니다. 스스로 정하고, 몰입하고, 실패하고, 복기하는 아이는 바쁘게 살아도 쫓기지 않습니다.
 
@@ -199,7 +199,7 @@ A. 빈 시간을 주되 <strong>디지털 환경의 물리적 경계(거실 충�
 
 ---
 
-### 🔗 연관 아티클 & 함께 해볼 수 있는 무료 웹 도구
-* <strong>관련 글:</strong> <a href="/posts/20260911-1-na-min-ae-reading-method-literacy-guide/" style="color: #38bdf8; font-weight: 600;">책 한 권을 읽어도 제대로 남기려면: 서울대 나민애 교수가 밝히는 진짜 문해력 독서법 (↗)</a>
+### 연관 아티클 & 함께 해볼 수 있는 무료 웹 도구
+* <strong>관련 글:</strong> <a href="/posts/20260911-1-na-min-ae-reading-method-literacy-guide/" style="color: #38bdf8; font-weight: 600;">책 한 권을 읽어도 제대로 남기려면: 서울대 나민애 교수가 밝히는 진짜 문해력 독서법 ()</a>
 * <strong>직접 체험 도구:</strong> <a href="/edu/" style="color: #38bdf8; font-weight: 600;">어린이 생활 교육 놀이터 (/edu/)</a> · <a href="/word-train/" style="color: #38bdf8; font-weight: 600;">기차 여행 단어 게임 (/word-train/)</a> — 아이가 지시 없이 스스로 만지며 시계·달력·어휘를 익히는 무료 인터랙티브 웹 도구
-* <strong>AAP 놀이 보고서:</strong> <a href="https://publications.aap.org/pediatrics/article/119/1/182/70699/The-Importance-of-Play-in-Promoting-Healthy-Child" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">The Importance of Play (Pediatrics, 공식 ↗)</a>
+* <strong>AAP 놀이 보고서:</strong> <a href="https://publications.aap.org/pediatrics/article/119/1/182/70699/The-Importance-of-Play-in-Promoting-Healthy-Child" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">The Importance of Play (Pediatrics, 공식 )</a>

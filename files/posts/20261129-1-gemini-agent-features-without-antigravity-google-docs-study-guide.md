@@ -7,19 +7,19 @@ tags: ["Gemini", "GoogleDocs", "AIAgent", "DeepResearch", "Canvas", "Skills", "G
 excerpt: "안티그래비티 없이 제미나이의 Deep Research·Canvas·Skills·Tasks와 Google Docs로 공부 노트를 쌓는 4단계 루틴을 소개합니다. 무료·유료 플랜 차이와 개인 계정 제약, 2026년 11월 기준 기능 이름까지 정리했습니다."
 ---
 
-> <strong>이 글의 위치</strong>: 업무나 일상에서 AI를 활용해 문제를 해결하다 보면, <strong>내가 관련 분야의 큰 그림과 개념을 넓게 알고 있을수록 AI에게 훨씬 정확하고 빠른 질문을 던질 수 있다</strong>는 점을 체감하게 됩니다. 특히 회사와 개인 환경이 분리되어 있거나 새로운 분야를 체계적으로 익히고 싶을 때, <strong>안티그래비티(Antigravity, Google의 개발 에이전트 IDE/플랫폼)</strong>를 쓰지 않고 <strong>순수 제미나이(Gemini)와 Google Docs만으로 내용을 공부하고 정리하는 방법</strong>을 정리했습니다. *(참고: Google AI Pro 이상 구독 시 안티그래비티 입문 사용량도 함께 제공되지만, 일상 학습·정리 목적이라면 굳이 개발 도구를 열지 않아도 충분합니다.)*
+><strong>이 글의 위치</strong>: 업무나 일상에서 AI를 활용해 문제를 해결하다 보면, <strong>내가 관련 분야의 큰 그림과 개념을 넓게 알고 있을수록 AI에게 훨씬 정확하고 빠른 질문을 던질 수 있다</strong>는 점을 체감하게 됩니다. 특히 회사와 개인 환경이 분리되어 있거나 새로운 분야를 체계적으로 익히고 싶을 때, <strong>안티그래비티(Antigravity, Google의 개발 에이전트 IDE/플랫폼)</strong>를 쓰지 않고 <strong>순수 제미나이(Gemini)와 Google Docs만으로 내용을 공부하고 정리하는 방법</strong>을 정리했습니다. *(참고: Google AI Pro 이상 구독 시 안티그래비티 입문 사용량도 함께 제공되지만, 일상 학습·정리 목적이라면 굳이 개발 도구를 열지 않아도 충분합니다.)*
 >
-> <strong>기준</strong>: 이 글의 기능 설명은 만 18세 이상 <strong>개인 Google 계정</strong>을 기준으로 합니다. Skills·Tasks는 아직 회사·학교(Workspace) 계정에서 지원되지 않거나 전환 시점이 다르므로, 업무 계정에서는 일부 기능이 보이지 않을 수 있습니다.
+><strong>기준</strong>: 이 글의 기능 설명은 만 18세 이상 <strong>개인 Google 계정</strong>을 기준으로 합니다. Skills·Tasks는 아직 회사·학교(Workspace) 계정에서 지원되지 않거나 전환 시점이 다르므로, 업무 계정에서는 일부 기능이 보이지 않을 수 있습니다.
 
-> <strong>3줄 요약</strong>
+><strong>3줄 요약</strong>
 >
-> 1. <strong>질문의 넓이가 답변의 질을 결정한다</strong>: 세부 구현을 직접 다 하지 않더라도 아키텍처·인프라·데이터·도메인 개념을 넓게 알고 있어야 AI에게 맥락 있는 질문을 던져 문제를 빠르게 풀 수 있습니다.
-> 2. <strong>안티그래비티 없는 제미나이 4종 + 정리 조합</strong>: <strong>Deep Research</strong>(자율 리서치), <strong>Canvas</strong>(실시간 공동 편집), <strong>Skills</strong>(맞춤형 지침, 구 Gems), <strong>Tasks</strong>(예약 자동 브리핑)에 <strong>Google Docs·NotebookLM</strong>을 결합하면 충분한 학습 파이프라인을 만들 수 있습니다.
-> 3. <strong>무료로도 충분한 Google Docs 정리</strong>: 무료 플랜에서도 `Google Docs로 내보내기`로 노트를 충분히 쌓을 수 있으며, Docs 문서를 AI로 직접 연결해 읽고 싶다면 <strong>클로드(Claude) 무료 버전의 Google Docs 플러그인(커넥터)</strong>을 함께 쓰는 방법도 있습니다. 유료 플랜(Google AI Pro 등)은 `1M` 토큰 컨텍스트와 Docs 내 사이드패널 편의성이 필요할 때 선택하면 됩니다.
+>1. <strong>질문의 넓이가 답변의 질을 결정한다</strong>: 세부 구현을 직접 다 하지 않더라도 아키텍처·인프라·데이터·도메인 개념을 넓게 알고 있어야 AI에게 맥락 있는 질문을 던져 문제를 빠르게 풀 수 있습니다.
+>2. <strong>안티그래비티 없는 제미나이 4종 + 정리 조합</strong>: <strong>Deep Research</strong>(자율 리서치), <strong>Canvas</strong>(실시간 공동 편집), <strong>Skills</strong>(맞춤형 지침, 구 Gems), <strong>Tasks</strong>(예약 자동 브리핑)에 <strong>Google Docs·NotebookLM</strong>을 결합하면 충분한 학습 파이프라인을 만들 수 있습니다.
+>3. <strong>무료로도 충분한 Google Docs 정리</strong>: 무료 플랜에서도 `Google Docs로 내보내기`로 노트를 충분히 쌓을 수 있으며, Docs 문서를 AI로 직접 연결해 읽고 싶다면 <strong>클로드(Claude) 무료 버전의 Google Docs 플러그인(커넥터)</strong>을 함께 쓰는 방법도 있습니다. 유료 플랜(Google AI Pro 등)은 `1M` 토큰 컨텍스트와 Docs 내 사이드패널 편의성이 필요할 때 선택하면 됩니다.
 
 ---
 
-## 💡 1. 왜 '넓은 지식'과 제미나이 에이전트 정리가 필요한가
+## 1. 왜 '넓은 지식'과 제미나이 에이전트 정리가 필요한가
 
 AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역설적으로 <strong>질문하는 사람의 배경지식 범위</strong>가 결과물의 수준과 속도를 좌우합니다.
 
@@ -29,7 +29,7 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
 
 ---
 
-## 🤖 2. 안티그래비티 없이 쓰는 제미나이 에이전트 기능 4가지 + Docs 정리 조합
+## 2. 안티그래비티 없이 쓰는 제미나이 에이전트 기능 4가지 + Docs 정리 조합
 
 "에이전트"라고 하면 터미널이나 코딩 IDE를 떠올리기 쉽지만, 현재 제미나이 앱 안에도 <strong>스스로 계획을 세워 탐색하고 결과물을 만들어 주는 에이전트 기능 4가지</strong>가 있고, 여기에 <strong>Google Docs·NotebookLM</strong>을 결합해 학습 노트로 남길 수 있습니다.
 
@@ -59,7 +59,7 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
 
 매번 "나는 개념과 큰 그림 위주로 배우고 싶으니, 코드 문법보다는 동작 원리와 트레이드오프 중심으로 설명해 줘"라고 프롬프트를 반복 입력할 필요 없이, <strong>고정 지침과 참고 파일을 저장해 두고 채팅에서 불러 쓰는 맞춤형 기능</strong>입니다. 기존의 <strong>Gems(젬스)</strong>가 이 <strong>Skills</strong>로 전환되고 있습니다.
 
-> <strong>Gems 전환 일정 및 백업 주의</strong>: 2026년 11월 17일부터 개인 Google 계정의 Gems는 <strong>읽기 전용</strong>이 되었고, 2026년 12월 17일에 Gemini Apps에서 제거됩니다. 기존 Gem은 자동으로 Skill로 전환되지만, <strong>오디오·비디오·GitHub 파일·구형 Office(`.doc`, `.xls`, `.ppt`)·zip 파일은 전환 대상에서 제외</strong>됩니다. 중요한 Gem은 <strong>12월 17일 전에 지침과 지식 파일을 직접 백업하고 Skill로 다시 만들어 두세요.</strong> 새로 만들려면 <strong>Gemini 사이드바 → Customize → Skills → Create → Create manually</strong> 순서로 들어가면 되며, 채팅에서는 `/스킬명`으로 직접 호출하거나 여러 Skill을 조합하고 Gemini가 관련성을 판단해 자동 적용할 수도 있습니다.
+><strong>Gems 전환 일정 및 백업 주의</strong>: 2026년 11월 17일부터 개인 Google 계정의 Gems는 <strong>읽기 전용</strong>이 되었고, 2026년 12월 17일에 Gemini Apps에서 제거됩니다. 기존 Gem은 자동으로 Skill로 전환되지만, <strong>오디오·비디오·GitHub 파일·구형 Office(`.doc`, `.xls`, `.ppt`)·zip 파일은 전환 대상에서 제외</strong>됩니다. 중요한 Gem은 <strong>12월 17일 전에 지침과 지식 파일을 직접 백업하고 Skill로 다시 만들어 두세요.</strong> 새로 만들려면 <strong>Gemini 사이드바 → Customize → Skills → Create → Create manually</strong> 순서로 들어가면 되며, 채팅에서는 `/스킬명`으로 직접 호출하거나 여러 Skill을 조합하고 Gemini가 관련성을 판단해 자동 적용할 수도 있습니다.
 
 - <strong>지원 범위</strong>: 만 18세 이상 개인 Google 계정에서 사용할 수 있고, 활성 스킬은 최대 100개, 첨부 파일은 스킬당 100MB까지 지원합니다.
 - <strong>주의</strong>: Skills는 일반 채팅과 <strong>Gmail·Drive 등 Google 연결 앱</strong>에서는 사용할 수 있지만, 현재 기준으로는 <strong>Canvas·Deep Research와는 함께 동작하지 않습니다</strong>(업데이트에 따라 달라질 수 있음). 개념 정리는 일반 채팅에서 Skill로 하고, 심층 조사는 Deep Research를 별도로 실행하는 식으로 나눠 쓰세요.
@@ -104,11 +104,11 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
   <p style="margin-top: 10px; font-size: 13px; color: var(--text-secondary, #a1a1aa);">▲ ② 설치 완료 후 <strong>내 플러그인</strong> 목록에 Google 공식 인증 마크와 함께 연결된 모습.</p>
 </div>
 
-> <strong>참고</strong>: 기존 터미널 도구였던 <strong>Gemini CLI</strong>는 2026년 6월 지원 종료 후 <strong>Antigravity CLI(`agy`)</strong>로 통합·전환되었습니다. 따라서 터미널 에이전트까지 활용하려면 결국 안티그래비티 생태계를 쓰게 되며, 일상적인 지식 학습과 문서화 목적이라면 별도 CLI나 IDE 없이 위 웹/앱 기능과 Google Docs(및 클로드 무료 커넥터) 조합만으로 충분합니다.
+><strong>참고</strong>: 기존 터미널 도구였던 <strong>Gemini CLI</strong>는 2026년 6월 지원 종료 후 <strong>Antigravity CLI(`agy`)</strong>로 통합·전환되었습니다. 따라서 터미널 에이전트까지 활용하려면 결국 안티그래비티 생태계를 쓰게 되며, 일상적인 지식 학습과 문서화 목적이라면 별도 CLI나 IDE 없이 위 웹/앱 기능과 Google Docs(및 클로드 무료 커넥터) 조합만으로 충분합니다.
 
 ---
 
-## 💳 3. 무료 vs 유료(Google AI 구독) 차이: 무료로도 충분할까?
+## 3. 무료 vs 유료(Google AI 구독) 차이: 무료로도 충분할까?
 
 제미나이 구독 체계는 기존 'Gemini Advanced'에서 <strong>Google AI Plus / Pro / Ultra</strong> 단계로 개편되었으며, 단순 일일 횟수 제한이 아니라 <strong>5시간 단위 갱신 + 주간 상한(컴퓨팅 기반 쿼터)</strong> 방식으로 동작합니다. 아래 가격은 <strong>2026년 11월 29일 미국 목록가</strong> 기준이며, 결제 국가에 따라 통화·가격·스토리지 옵션이 달라질 수 있습니다.
 
@@ -224,7 +224,7 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
 </table>
 </div>
 
-> <strong>표 읽는 법 및 한국 요금 안내</strong>: Ultra는 5x `$99.99/월`, 20x `$199.99/월`이며, <strong>한국 원화(KRW) 결제 금액은 Google Play 또는 웹 가입 화면 기준</strong>으로 확인해야 합니다. Tasks의 스케줄 개수·실행 주기는 보도 기준이며, Google 공식 플랜 페이지에서는 플랜별로 `Limited / More / Expanded / Higher / Highest`로만 표기합니다.
+><strong>표 읽는 법 및 한국 요금 안내</strong>: Ultra는 5x `$99.99/월`, 20x `$199.99/월`이며, <strong>한국 원화(KRW) 결제 금액은 Google Play 또는 웹 가입 화면 기준</strong>으로 확인해야 합니다. Tasks의 스케줄 개수·실행 주기는 보도 기준이며, Google 공식 플랜 페이지에서는 플랜별로 `Limited / More / Expanded / Higher / Highest`로만 표기합니다.
 
 ### 무료 플랜 vs 유료 플랜, 어떻게 고르면 좋을까?
 
@@ -238,7 +238,7 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
 
 ---
 
-## 📚 4. 누구나 따라 하는 Google Docs 학습 루틴 (실전 4단계)
+## 4. 누구나 따라 하는 Google Docs 학습 루틴 (실전 4단계)
 
 도구가 많아도 루틴이 없으면 채팅창에 질문만 쌓이고 남는 것이 없습니다. 아래 4단계 루틴으로 굴리면 <strong>"질문 → 리서치 → 내 문서화 → 실무·일상 활용 무기 확보"</strong>가 한 사이클로 돌아갑니다.
 
@@ -255,7 +255,7 @@ AI가 실무와 학습의 많은 부분을 대신해 주는 시대일수록, 역
 
 ---
 
-## ❓ 5. 자주 묻는 질문(FAQ)
+## 5. 자주 묻는 질문(FAQ)
 
 ### 무료 플랜으로도 Tasks를 쓸 수 있나요?
 
@@ -275,20 +275,20 @@ Deep Research·Canvas 결과를 Docs로 <strong>내보내는 것</strong>은 무
 
 ---
 
-## 🧭 6. 정리
+## 6. 정리
 
 안티그래비티 같은 전문 개발 에이전트 도구가 없어도, <strong>제미나이의 Deep Research · Canvas · Skills · Tasks</strong>와 <strong>Google Docs(및 NotebookLM)</strong> 조합만으로 누구나 훌륭한 개인 학습 에이전트 환경을 구축할 수 있습니다.
 
 유료 구독이 필수는 아닙니다. <strong>무료 플랜으로도 제미나이에서 조사·정리한 내용을 Google Docs로 내보내 나만의 지식 노트를 차곡차곡 쌓을 수 있습니다.</strong> 먼저 무료 환경에서 4단계 루틴을 가볍게 시작해 보시고, 더 긴 문서 컨텍스트와 Docs 내부 사이드패널의 편의성이 필요해지는 시점에 <strong>Google AI Pro</strong> 구독을 검토해 보시는 것을 추천합니다.
 
-> <strong>이름이 바뀐 기능</strong>: Gems는 <strong>Skills</strong>로 전환되었습니다. Tasks는 채팅의 예약 작업(Scheduled actions)과 다른 기능이므로, 메뉴에서는 <strong>Tasks</strong>와 <strong>Scheduled</strong>를 구분해 확인하세요.
+><strong>이름이 바뀐 기능</strong>: Gems는 <strong>Skills</strong>로 전환되었습니다. Tasks는 채팅의 예약 작업(Scheduled actions)과 다른 기능이므로, 메뉴에서는 <strong>Tasks</strong>와 <strong>Scheduled</strong>를 구분해 확인하세요.
 
-> <strong>기준일</strong>: 2026년 11월 29일. 가격은 미국 목록가 기준이며, 기능·한도·지원 국가는 계정과 시점에 따라 달라질 수 있습니다.
+><strong>기준일</strong>: 2026년 11월 29일. 가격은 미국 목록가 기준이며, 기능·한도·지원 국가는 계정과 시점에 따라 달라질 수 있습니다.
 
-> <strong>참고 자료 및 함께 보면 좋은 글</strong>
+><strong>참고 자료 및 함께 보면 좋은 글</strong>
 >
-> - [AI 에이전트 브라우저 비교: ChatGPT · Claude · Gemini](/posts/20261117-3-ai-agent-browser-comparison-chatgpt-claude-gemini/)
-> - [Google Gemini Apps Help — Gems에서 Skills로 전환](https://support.google.com/gemini/answer/18560919)
-> - [Google Gemini Apps Help — Skills 만들기·관리](https://support.google.com/gemini/answer/17094296)
-> - [Google Gemini Apps Help — Tasks 예약 만들기](https://support.google.com/gemini/answer/17094710)
-> - [Google One — Google AI 요금제 비교](https://one.google.com/about)
+>- [AI 에이전트 브라우저 비교: ChatGPT · Claude · Gemini](/posts/20261117-3-ai-agent-browser-comparison-chatgpt-claude-gemini/)
+>- [Google Gemini Apps Help — Gems에서 Skills로 전환](https://support.google.com/gemini/answer/18560919)
+>- [Google Gemini Apps Help — Skills 만들기·관리](https://support.google.com/gemini/answer/17094296)
+>- [Google Gemini Apps Help — Tasks 예약 만들기](https://support.google.com/gemini/answer/17094710)
+>- [Google One — Google AI 요금제 비교](https://one.google.com/about)

@@ -7,7 +7,7 @@ image: "/images/nextjs_mobile_toc_troubleshooting_thumbnail.jpg"
 tags: ["Next.js", "React", "TOC", "Frontend", "Troubleshooting", "CSS", "createPortal", "requestAnimationFrame"]
 ---
 
-## 📑 1. 모던 블로그에서 반응형 목차(TOC)가 필수적인 이유
+## 1. 모던 블로그에서 반응형 목차(TOC)가 필수적인 이유
 
 긴 기술 <strong>아티클 (Article)</strong>을 읽을 때 독자가 가장 답답함을 느끼는 순간은 <strong>"내가 지금 전체 내용 중 어디를 읽고 있는지, 다음 주제는 무엇인지"</strong>를 놓쳤을 때입니다.
 
@@ -20,7 +20,7 @@ tags: ["Next.js", "React", "TOC", "Frontend", "Troubleshooting", "CSS", "createP
 
 ---
 
-## 🏗️ 2. 반응형 목차 아키텍처 및 요구사항 정의
+## 2. 반응형 목차 아키텍처 및 요구사항 정의
 
 구현하고자 한 반응형 목차의 핵심 요구사항은 다음과 같습니다:
 
@@ -40,7 +40,7 @@ tags: ["Next.js", "React", "TOC", "Frontend", "Troubleshooting", "CSS", "createP
 
 ---
 
-## ⚠️ 3. [트러블슈팅 1] 모바일 플로팅 버튼이 댓글창 밑에 갇히는 현상 (CSS 부모 트랩)
+## 3. [트러블슈팅 1] 모바일 플로팅 버튼이 댓글창 밑에 갇히는 현상 (CSS 부모 트랩)
 
 ### 1) 증상 (Symptom)
 * 모바일 화면에서 목차 버튼이 브라우저 화면(Viewport) 우측 하단에 항상 떠서 따라다녀야 하는데, 글을 읽는 내내 보이지 않다가 <strong>글 맨 끝 댓글창(Giscus) 영역까지 다 내려가서야 댓글창 위에 덩그러니 놓여 있는 현상</strong>이 발생했습니다.
@@ -91,7 +91,7 @@ const mobilePortalUI = mounted && createPortal(
 
 ---
 
-## ⚠️ 4. [트러블슈팅 2] 첫 화면부터 20/20으로 점프하는 버그 (Hydration 유령 노드)
+## 4. [트러블슈팅 2] 첫 화면부터 20/20으로 점프하는 버그 (Hydration 유령 노드)
 
 ### 1) 증상 (Symptom)
 * 글 맨 위에서 읽기 시작하는데도 목차 뱃지에 `1/20`이 아니라 <strong>처음부터 마지막 번호인 `20/20`이 노출</strong>되었습니다.
@@ -139,7 +139,7 @@ const updateActiveHeading = () => {
 
 ---
 
-## ⚡ 5. [트러블슈팅 3] 스크롤 부하 방지 (requestAnimationFrame 쓰로틀링)
+## 5. [트러블슈팅 3] 스크롤 부하 방지 (requestAnimationFrame 쓰로틀링)
 
 스크롤 이벤트는 사용자가 화면을 조금만 움직여도 1초에 수백 번씩 호출됩니다. 매 이벤트마다 `getBoundingClientRect()`를 호출하면 브라우저가 화면 레이아웃을 다시 계산(Reflow)하느라 모바일 기기에서 심한 버벅임(Jank)이 발생합니다.
 
@@ -162,7 +162,7 @@ window.addEventListener('scroll', scheduleActiveHeadingUpdate, { passive: true }
 
 ---
 
-## 📱 6. [트러블슈팅 4] 독서 몰입을 위한 '2초 스마트 자동 숨김' UX 구현
+## 6. [트러블슈팅 4] 독서 몰입을 위한 '2초 스마트 자동 숨김' UX 구현
 
 ### 1) 문제점
 * 모바일 화면은 가로 폭이 360\~400px 수준으로 매우 좁습니다.
@@ -206,7 +206,7 @@ const handleScroll = () => {
 
 ---
 
-## 📱 6-1. 실제 배포 화면과 재측정값 (2026-11-02)
+## 6-1. 실제 배포 화면과 재측정값 (2026-11-02)
 
 여기까지가 구현 당시의 기록이라면, 아래는 <strong>실제 운영 빌드에서 다시 측정한 값</strong>입니다. 측정 환경은 Chromium 모바일 에뮬레이션(390×844, DPR 2)이고, 대상은 이 글 자체입니다.
 
@@ -221,11 +221,11 @@ const handleScroll = () => {
 
 바텀시트는 화면 폭 390px 전체를 사용하고, 높이 633px(뷰포트의 약 75%)로 올라옵니다. 이 글 기준 H2·H3 16개가 한 화면에 들어오며, 항목을 누르면 해당 위치로 이동한 뒤 서랍이 닫힙니다.
 
-> 측정은 `getBoundingClientRect()`와 `getComputedStyle()`을 읽는 방식이라 기기·브라우저·글 길이에 따라 값은 달라집니다. 그래서 확인해야 할 본질은 숫자 자체가 아니라 <strong>"부모 노드가 BODY인가"</strong>와 <strong>"스크롤 중 opacity가 0이 되는가"</strong>라는 두 가지 상태 전이입니다.
+>측정은 `getBoundingClientRect()`와 `getComputedStyle()`을 읽는 방식이라 기기·브라우저·글 길이에 따라 값은 달라집니다. 그래서 확인해야 할 본질은 숫자 자체가 아니라 <strong>"부모 노드가 BODY인가"</strong>와 <strong>"스크롤 중 opacity가 0이 되는가"</strong>라는 두 가지 상태 전이입니다.
 
 ---
 
-## 🎯 7. 요약 및 프론트엔드 개발 체크리스트
+## 7. 요약 및 프론트엔드 개발 체크리스트
 
 | 점검 항목 | 문제 원인 | 적용한 해결책 |
 | :--- | :--- | :--- |
@@ -234,12 +234,12 @@ const handleScroll = () => {
 | <strong>스크롤 버벅임</strong> | 고빈도 스크롤 이벤트 내 레이아웃 리플로우 | `window.requestAnimationFrame` 쓰로틀링 |
 | <strong>모바일 가독성 저하</strong> | 플로팅 버튼이 본문 텍스트/코드 블록 가림 | 스크롤 중 즉시 숨김 & 멈춘 후 2초 뒤 재등장 UX |
 
-반응형 목차(TOC)는 작은 UI 컴포넌트처럼 보이지만, <strong>CSS 컨테인먼트, React 렌더링 라이프사이클(Hydration), 브라우저 렌더링 파이프라인(Reflow), 사용자 경험(UX)</strong>이 모두 집약된 고난도 엔지니어링 과제입니다. 
+반응형 목차(TOC)는 작은 UI 컴포넌트처럼 보이지만, <strong>CSS 컨테인먼트, React 렌더링 라이프사이클(Hydration), 브라우저 렌더링 파이프라인(Reflow), 사용자 경험(UX)</strong>이 모두 집약된 고난도 엔지니어링 과제입니다.
 
 위의 패턴들을 적용하면 어떤 복잡한 레이아웃과 긴 본문에서도 100% 안정적으로 동작하는 프리미엄 목차 시스템을 구축할 수 있습니다.
 
 ---
 
-## 🔗 관련 글
+## 관련 글
 - [PageSpeed 57점, LCP를 막던 웹폰트 @import와 서드파티 크리티컬 패스 해부](/posts/20261026-1-webfont-import-lcp-render-blocking/) — 같은 블로그에서 모바일 LCP를 9.4초에서 2.1초로 줄인 렌더링 최적화 기록
 - [Cloudflare 웹 성능 설정: 캐시·SSL·압축 실전 가이드](/posts/20261111-1-cloudflare-web-performance-cache-ssl-guide/) — 정적 자산(`/_next/static/*`) 1년 캐시와 Full (strict) SSL 설정 가이드

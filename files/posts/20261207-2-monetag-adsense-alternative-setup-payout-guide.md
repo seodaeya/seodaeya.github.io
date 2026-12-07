@@ -7,19 +7,19 @@ tags: ["Monetag", "모네태그", "애드센스대안", "블로그수익화", "M
 excerpt: "구글 애드센스 승인이 막힌 개인 블로그·웹앱을 위한 대안 광고 플랫폼 Monetag(모네태그)의 특징, 도메인 인증(sw.js) 및 MultiTag 설치 방법, Priority Program 등급별 정산 기준, SEO·UX 주의사항을 정리합니다."
 ---
 
-> <strong>이 글의 위치</strong>: 개인 블로그나 정적 웹앱(GitHub Pages·Next.js 등)을 운영하다가 구글 애드센스 심사가 반복 거절되거나, 트래픽이 아직 크지 않아 초기 수익화 수단을 찾고 있는 분들을 위한 <strong>Monetag(모네태그) 실전 가이드</strong>입니다. 가입·도메인 소유권 인증(`sw.js`)·MultiTag 설치부터 <strong>Priority Program 등급별 정산 조건과 SEO·UX 방어 전략</strong>까지 한 번에 정리했습니다.
+><strong>이 글의 위치</strong>: 개인 블로그나 정적 웹앱(GitHub Pages·Next.js 등)을 운영하다가 구글 애드센스 심사가 반복 거절되거나, 트래픽이 아직 크지 않아 초기 수익화 수단을 찾고 있는 분들을 위한 <strong>Monetag(모네태그) 실전 가이드</strong>입니다. 가입·도메인 소유권 인증(`sw.js`)·MultiTag 설치부터 <strong>Priority Program 등급별 정산 조건과 SEO·UX 방어 전략</strong>까지 한 번에 정리했습니다.
 
 Monetag 시작을 고려 중이시고 이 글이 도움이 되셨다면 <a href="https://monetag.com/?ref_id=vnaM" target="_blank" rel="nofollow sponsored noopener noreferrer">Monetag 추천인 링크</a>를 통해 가입해 주시면 블로그 운영에 큰 힘이 됩니다.
 
-> <strong>3줄 요약</strong>
+><strong>3줄 요약</strong>
 >
-> 1. <strong>낮은 진입 장벽</strong>: Monetag는 Propeller Ads Ltd 그룹이 운영하는 퍼블리셔 플랫폼으로, 공식 문서상 최소 트래픽 기준이 명시되어 있지 않습니다. 커스텀 도메인뿐 아니라 Blogger/Blogspot 무료 서브도메인도 사이트 소유권 인증을 통과하면 광고를 시작할 수 있습니다.
-> 2. <strong>초간편 설치와 소액 정산</strong>: 루트 경로에 `sw.js` 파일을 올리고 `<head>`에 <strong>MultiTag</strong> 스크립트 1줄만 추가하면 4가지 포맷이 자동 최적화되며, PayPal 기준 <strong>최소 `$5`</strong>부터 정산받을 수 있습니다.
-> 3. <strong>UX·정책 균형 필수</strong>: MultiTag에 포함된 `OnClick(Popunder)`은 단가가 높지만 방문자 이탈을 유발할 수 있으므로 체류시간을 모니터링해야 하며, <strong>인위적 클릭 유도(리워드 지급)는 계정 정지·미지급으로 이어질 수 있으므로</strong> 금지됩니다.
+>1. <strong>낮은 진입 장벽</strong>: Monetag는 Propeller Ads Ltd 그룹이 운영하는 퍼블리셔 플랫폼으로, 공식 문서상 최소 트래픽 기준이 명시되어 있지 않습니다. 커스텀 도메인뿐 아니라 Blogger/Blogspot 무료 서브도메인도 사이트 소유권 인증을 통과하면 광고를 시작할 수 있습니다.
+>2. <strong>초간편 설치와 소액 정산</strong>: 루트 경로에 `sw.js` 파일을 올리고 `<head>`에 <strong>MultiTag</strong> 스크립트 1줄만 추가하면 4가지 포맷이 자동 최적화되며, PayPal 기준 <strong>최소 `$5`</strong>부터 정산받을 수 있습니다.
+>3. <strong>UX·정책 균형 필수</strong>: MultiTag에 포함된 `OnClick(Popunder)`은 단가가 높지만 방문자 이탈을 유발할 수 있으므로 체류시간을 모니터링해야 하며, <strong>인위적 클릭 유도(리워드 지급)는 계정 정지·미지급으로 이어질 수 있으므로</strong> 금지됩니다.
 
 ---
 
-## 🔍 1. Monetag(모네태그)란? 애드센스와 무엇이 다른가
+## 1. Monetag(모네태그)란? 애드센스와 무엇이 다른가
 
 <strong>Monetag</strong>는 키프로스 법인 Propeller Ads Ltd 그룹이 운영하는 퍼블리셔 수익화 플랫폼입니다(공식 약관 기준). 구글 애드센스가 콘텐츠 심사 기준이 까다롭고 USD 기준 최소 정산액이 일반적으로 `$100`인 반면, Monetag는 <strong>사이트 소유권 인증만 통과하면</strong> 빠르게 광고를 시작할 수 있고 PayPal 기준 `$5`부터 소액 출금이 가능해 초기 블로그·웹 도구·HTML5 게임 운영자들이 대안으로 많이 활용합니다.
 
@@ -42,7 +42,7 @@ Monetag 시작을 고려 중이시고 이 글이 도움이 되셨다면 <a href=
 
 ---
 
-## 🧩 2. Monetag 주요 광고 포맷 5가지와 블로그 추천 조합
+## 2. Monetag 주요 광고 포맷 5가지와 블로그 추천 조합
 
 Monetag는 SmartLink(Direct Link)·배너·RTB 등 여러 포맷을 제공하며, 이 글에서는 블로그·정적 사이트에서 주로 쓰는 <strong>5가지(MultiTag·Vignette·In-Page Push·Push·OnClick)</strong>를 다룹니다. 포맷마다 노출당 단가(CPM)와 사용자 경험(UX) 영향이 크게 다르므로 성격을 알고 선택해야 합니다.
 
@@ -86,7 +86,7 @@ Monetag는 SmartLink(Direct Link)·배너·RTB 등 여러 포맷을 제공하며
 
 ---
 
-## 🛠️ 3. 가입부터 Next.js · 정적 블로그 설치까지 4단계
+## 3. 가입부터 Next.js · 정적 블로그 설치까지 4단계
 
 실제 `Next.js` 정적 사이트(GitHub Pages 등)에 Monetag를 연결하는 전체 절차는 아래 4단계로 끝납니다.
 
@@ -125,13 +125,13 @@ Monetag는 SmartLink(Direct Link)·배너·RTB 등 여러 포맷을 제공하며
 </script>
 ```
 
-> <strong>참고</strong>: 위 예시는 Vignette·In-Page Push 2종만 보여줍니다. Push Notifications까지 사용하려면 대시보드에서 발급한 push 전용 태그를 추가하고, Push/MultiTag 존의 `sw.js`를 루트에 배치해야 합니다.
+><strong>참고</strong>: 위 예시는 Vignette·In-Page Push 2종만 보여줍니다. Push Notifications까지 사용하려면 대시보드에서 발급한 push 전용 태그를 추가하고, Push/MultiTag 존의 `sw.js`를 루트에 배치해야 합니다.
 
-> <strong>💬 실제 적용해 본 운영자 경험담: MultiTag에서 개별 3종으로 바꾼 이유</strong>
+><strong>실제 적용해 본 운영자 경험담: MultiTag에서 개별 3종으로 바꾼 이유</strong>
 >
-> 처음에는 개별 세팅이 번거로워 원클릭으로 끝나는 <strong>MultiTag</strong>를 바로 적용해 보았습니다. 그런데 실제 사이트에 들어가 메뉴나 글을 눌러 보니, MultiTag에 기본 포함된 <strong>`OnClick(Popunder)`이 사이트 어느 영역을 클릭하더라도 새 탭을 열어 버려</strong> 방문자가 블로그를 둘러보기조차 매우 불편했습니다. 광고주 입장에서는 노출이 늘어나 좋을지 몰라도, 사이트 운영자 입장에서는 <strong>사이트 내 탐색과 체류 활동 자체를 방해하는 요소</strong>라는 판단이 들었습니다.
+>처음에는 개별 세팅이 번거로워 원클릭으로 끝나는 <strong>MultiTag</strong>를 바로 적용해 보았습니다. 그런데 실제 사이트에 들어가 메뉴나 글을 눌러 보니, MultiTag에 기본 포함된 <strong>`OnClick(Popunder)`이 사이트 어느 영역을 클릭하더라도 새 탭을 열어 버려</strong> 방문자가 블로그를 둘러보기조차 매우 불편했습니다. 광고주 입장에서는 노출이 늘어나 좋을지 몰라도, 사이트 운영자 입장에서는 <strong>사이트 내 탐색과 체류 활동 자체를 방해하는 요소</strong>라는 판단이 들었습니다.
 >
-> 문제는 MultiTag가 4개 포맷을 한 번에 생성하는 구조라, <strong>MultiTag 화면에서 `OnClick`만 개별 비활성화하는 옵션이 확인되지 않았다</strong>는 점입니다(2026-12 기준). 결국 기존 MultiTag 스크립트를 코드에서 완전히 제거하고, `+ Add zone`에서 `OnClick`을 제외한 <strong>Vignette Banner · In-Page Push · Push Notifications 3종만 개별 생성</strong>해 적용하는 세부 설정으로 전환했습니다. 블로그처럼 읽기와 탐색이 중요한 사이트라면 처음부터 개별 3종 조합으로 세팅하는 편이 훨씬 쾌적합니다.
+>문제는 MultiTag가 4개 포맷을 한 번에 생성하는 구조라, <strong>MultiTag 화면에서 `OnClick`만 개별 비활성화하는 옵션이 확인되지 않았다</strong>는 점입니다(2026-12 기준). 결국 기존 MultiTag 스크립트를 코드에서 완전히 제거하고, `+ Add zone`에서 `OnClick`을 제외한 <strong>Vignette Banner · In-Page Push · Push Notifications 3종만 개별 생성</strong>해 적용하는 세부 설정으로 전환했습니다. 블로그처럼 읽기와 탐색이 중요한 사이트라면 처음부터 개별 3종 조합으로 세팅하는 편이 훨씬 쾌적합니다.
 
 - <strong>중복 태그 주의</strong>: 대시보드에 실수로 MultiTag를 2세트 만들었거나 MultiTag와 개별 존을 함께 띄우면 광고가 중복 폭주하므로, 코드에는 반드시 <strong>선택한 구성 1세트만</strong> 유지해야 합니다.
 - <strong>테스트 팁</strong>: 새 존은 활성화까지 최대 1시간 걸릴 수 있고, Vignette·IPP는 광고 차단기에 숨겨질 수 있습니다. 시크릿 모드에서 광고 차단을 끄고 확인하세요.
@@ -144,7 +144,7 @@ Monetag는 SmartLink(Direct Link)·배너·RTB 등 여러 포맷을 제공하며
 
 ---
 
-## 💳 4. 정산 수단 및 Priority Program 등급별 혜택
+## 4. 정산 수단 및 Priority Program 등급별 혜택
 
 Monetag의 큰 장점 중 하나는 초기 퍼블리셔도 도달하기 쉬운 <strong>PayPal 기준 최소 출금 금액(`$5`)</strong>과 수익 규모에 따라 정산 주기가 빨라지는 <strong>Priority Program</strong>입니다.
 
@@ -165,7 +165,7 @@ Monetag의 큰 장점 중 하나는 초기 퍼블리셔도 도달하기 쉬운 <
 </table>
 </div>
 
-> <strong>수수료 주의</strong>: 결제 수단별 최소 금액과 제3자 결제사·은행 수수료는 국가·계정·정책에 따라 달라질 수 있으므로 출금 전 대시보드에서 최종 금액을 확인하세요.
+><strong>수수료 주의</strong>: 결제 수단별 최소 금액과 제3자 결제사·은행 수수료는 국가·계정·정책에 따라 달라질 수 있으므로 출금 전 대시보드에서 최종 금액을 확인하세요.
 
 ### Priority Program 4단계 등급 비교 (최근 14일 지급액 기준)
 
@@ -189,7 +189,7 @@ Monetag의 큰 장점 중 하나는 초기 퍼블리셔도 도달하기 쉬운 <
 
 ---
 
-## 🛡️ 5. 운영 시 반드시 지켜야 할 정책·SEO 주의사항 4가지
+## 5. 운영 시 반드시 지켜야 할 정책·SEO 주의사항 4가지
 
 1. <strong>인위적 클릭 유도(Incentivized clicks) 절대 금지</strong>
    - Monetag는 보상형 광고 플랫폼이 아닙니다. "광고를 클릭하면 포인트·이용권·다운로드를 제공합니다"처럼 대가를 걸고 클릭을 유도하면 약관 위반·무효 트래픽으로 판단되어 <strong>계정 정지 및 미지급</strong>될 수 있습니다. 반드시 자연 노출 형태로만 운영해야 합니다.
@@ -202,7 +202,7 @@ Monetag의 큰 장점 중 하나는 초기 퍼블리셔도 도달하기 쉬운 <
 
 ---
 
-## ✅ 6. Monetag 시작 전 최종 체크리스트
+## 6. Monetag 시작 전 최종 체크리스트
 
 - ☐&nbsp;<strong>사이트 루트 도메인 확인</strong>: `example.com` 같은 커스텀 도메인 또는 `yourblog.blogspot.com`이 HTTPS로 정상 접속되는지 확인
 - ☐&nbsp;<strong>하위 경로 여부 확인</strong>: `username.github.io/repo/`처럼 하위 경로에서만 열리지 않는지 확인
@@ -213,7 +213,7 @@ Monetag의 큰 장점 중 하나는 초기 퍼블리셔도 도달하기 쉬운 <
 
 ---
 
-## ❓ 7. 자주 묻는 질문(FAQ)
+## 7. 자주 묻는 질문(FAQ)
 
 ### Q1. 트래픽이 하루 수백 명 수준인 초기 블로그도 Monetag에 가입할 수 있나요?
 네, 가능합니다. Monetag 공식 문서에는 최소 트래픽 기준이 명시되어 있지 않으며, 사이트 소유권 인증만 통과하면 광고 태그를 발급받아 수익화 테스트를 시작할 수 있습니다. Blogger/Blogspot 무료 서브도메인도 공식 지원 대상입니다.
@@ -232,23 +232,23 @@ Monetag 공식 추천 프로그램은 추천인에게 추천 가입자 수익의
 
 ---
 
-## 🧭 8. 정리
+## 8. 정리
 
 구글 애드센스 승인이 지연되거나 반복 거절될 때, 트래픽을 놀리기보다 <strong>Monetag</strong>처럼 진입 장벽이 낮고 `$5` 소액 정산이 가능한 플랫폼으로 먼저 수익화 파이프라인을 검증해 보는 것은 충분히 실용적인 선택입니다. 다만 단기 CPM만 쫓기보다 <strong>GA4 이탈률 확인, Popunder 강도 조절, 인위적 클릭 유도 금지</strong>라는 기본 원칙을 지켜야 블로그의 검색 유입과 장기 수익을 함께 지킬 수 있습니다.
 
 이 글이 도움이 되셨다면 <a href="https://monetag.com/?ref_id=vnaM" target="_blank" rel="nofollow sponsored noopener noreferrer">Monetag 추천인 링크</a>를 통해 가입해 주시면 감사하겠습니다. (추천인 링크를 통한 가입 시 운영자에게 소정의 추천 수익이 발생할 수 있습니다.)
 
-> <strong>기준일</strong>: 2026년 12월 7일. Monetag 공식 대시보드(Priority Program·Zone 설치 안내) 및 공식 정산·추천 정책 문서를 기준으로 작성했으며, 정산 수단별 최소 금액과 수수료 정책은 지역 및 정책 변경에 따라 달라질 수 있습니다.
+><strong>기준일</strong>: 2026년 12월 7일. Monetag 공식 대시보드(Priority Program·Zone 설치 안내) 및 공식 정산·추천 정책 문서를 기준으로 작성했으며, 정산 수단별 최소 금액과 수수료 정책은 지역 및 정책 변경에 따라 달라질 수 있습니다.
 
-> <strong>참고 자료 및 함께 보면 좋은 글</strong>
+><strong>참고 자료 및 함께 보면 좋은 글</strong>
 >
-> - [Monetag 공식 사이트](https://monetag.com/)
-> - [Monetag 퍼블리셔 대시보드](https://publishers.monetag.com/)
-> - [Monetag 공식 케이스 스터디](https://monetag.com/blog/category/case-studies/)
-> - [Monetag 최소 정산 금액 안내](https://help.monetag.com/en/articles/6745946-what-is-the-minimum-payout-at-monetag)
-> - [Monetag Priority Program 안내](https://help.monetag.com/en/articles/9154493-monetag-priority-program)
-> - [Monetag-AdSense 동시 사용 안내](https://help.monetag.com/en/articles/6738501-can-i-use-monetag-with-adsense-on-the-same-page-is-it-safe)
-> - [Monetag 사이트 추가·인증 안내](https://help.monetag.com/en/articles/6726312-how-do-i-get-started-as-a-publisher-add-and-verify-your-website-s)
-> - [GitHub Pages 애드센스 거절 원인과 커스텀 도메인 승인 전략](/posts/20260807-1-github-pages-adsense-domain/)
-> - [Cloudflare 도메인 이메일 무료 설정: 수신·Gmail 발신 가이드](/posts/20261207-1-cloudflare-email-routing-gmail-smtp-setup-guide/)
-> - [커스텀 도메인 이전 후 GSC 색인·리다이렉트·브레드크럼 실전 가이드](/posts/20261120-1-custom-domain-migration-gsc-indexing-breadcrumbs-guide/)
+>- [Monetag 공식 사이트](https://monetag.com/)
+>- [Monetag 퍼블리셔 대시보드](https://publishers.monetag.com/)
+>- [Monetag 공식 케이스 스터디](https://monetag.com/blog/category/case-studies/)
+>- [Monetag 최소 정산 금액 안내](https://help.monetag.com/en/articles/6745946-what-is-the-minimum-payout-at-monetag)
+>- [Monetag Priority Program 안내](https://help.monetag.com/en/articles/9154493-monetag-priority-program)
+>- [Monetag-AdSense 동시 사용 안내](https://help.monetag.com/en/articles/6738501-can-i-use-monetag-with-adsense-on-the-same-page-is-it-safe)
+>- [Monetag 사이트 추가·인증 안내](https://help.monetag.com/en/articles/6726312-how-do-i-get-started-as-a-publisher-add-and-verify-your-website-s)
+>- [GitHub Pages 애드센스 거절 원인과 커스텀 도메인 승인 전략](/posts/20260807-1-github-pages-adsense-domain/)
+>- [Cloudflare 도메인 이메일 무료 설정: 수신·Gmail 발신 가이드](/posts/20261207-1-cloudflare-email-routing-gmail-smtp-setup-guide/)
+>- [커스텀 도메인 이전 후 GSC 색인·리다이렉트·브레드크럼 실전 가이드](/posts/20261120-1-custom-domain-migration-gsc-indexing-breadcrumbs-guide/)

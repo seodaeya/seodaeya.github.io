@@ -218,24 +218,28 @@ export default function PostPageLayout({
       const wrapper = document.createElement('div');
       wrapper.className = styles.codeBlockWrapper;
 
+      const COPY_ICON_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+      const CHECK_ICON_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+      const ERROR_ICON_SVG = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
       const copyBtn = document.createElement('button');
       copyBtn.type = 'button';
       copyBtn.className = styles.copyCodeBtn;
-      copyBtn.innerHTML = '<span>📋</span> 복사';
+      copyBtn.innerHTML = `${COPY_ICON_SVG}<span>복사</span>`;
       copyBtn.setAttribute('aria-label', '코드 복사');
 
       copyBtn.onclick = async () => {
         try {
           const codeText = pre.querySelector('code')?.innerText || pre.innerText;
           await navigator.clipboard.writeText(codeText);
-          copyBtn.innerHTML = '<span>✅</span> 복사됨';
+          copyBtn.innerHTML = `${CHECK_ICON_SVG}<span>복사됨</span>`;
           copyBtn.classList.add(styles.copyCodeBtnCopied);
           setTimeout(() => {
-            copyBtn.innerHTML = '<span>📋</span> 복사';
+            copyBtn.innerHTML = `${COPY_ICON_SVG}<span>복사</span>`;
             copyBtn.classList.remove(styles.copyCodeBtnCopied);
           }, 2000);
         } catch (err) {
-          copyBtn.innerHTML = '<span>❌</span> 실패';
+          copyBtn.innerHTML = `${ERROR_ICON_SVG}<span>실패</span>`;
         }
       };
 
@@ -466,11 +470,23 @@ export default function PostPageLayout({
               <span className={styles.metaSeparator}>|</span>
               <span className={styles.metaItem}>작성자: NaRD</span>
               <span className={styles.metaSeparator}>|</span>
-              <span className={styles.metaItem}>⏱️ 읽는 시간: 약 {readingTime}분</span>
+              <span className={styles.metaItem} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                읽는 시간: 약 {readingTime}분
+              </span>
               {views != null && (
                 <>
                   <span className={styles.metaSeparator}>|</span>
-                  <span className={styles.metaItem}>👁️ 조회수: 약 {views.toLocaleString()}회</span>
+                  <span className={styles.metaItem} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    조회수: 약 {views.toLocaleString()}회
+                  </span>
                 </>
               )}
             </div>
@@ -485,7 +501,14 @@ export default function PostPageLayout({
           {excerpt && (
             <aside className={styles.aiSummaryBox} aria-label="핵심 요약">
               <div className={styles.aiSummaryTitle}>
-                <span className={styles.aiIcon}>💡</span>
+                <svg className={styles.aiIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <line x1="3" y1="6" x2="3.01" y2="6" />
+                  <line x1="3" y1="12" x2="3.01" y2="12" />
+                  <line x1="3" y1="18" x2="3.01" y2="18" />
+                </svg>
                 <strong>핵심 요약 (Quick Summary)</strong>
               </div>
               <p className={styles.aiSummaryText} style={{ margin: 0 }}>
@@ -621,7 +644,11 @@ export default function PostPageLayout({
           {relatedPosts && relatedPosts.length > 0 && (
             <section className={styles.relatedPostsSection}>
               <h3 className={styles.sectionTitle}>
-                <span>💡</span> 카테고리 관련 글 추천
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                </svg>
+                카테고리 관련 글 추천
               </h3>
               <div className={styles.relatedPostsGrid}>
                 {relatedPosts.map((post) => (

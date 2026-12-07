@@ -7,13 +7,13 @@ image: "/images/crocell_cflip_retro_esc_mapping_karabiner_thumbnail.jpg"
 tags: ["Crocell", "CFlip", "KarabinerElements", "macOS", "KeyboardMapping", "EscKey", "Hardware", "Productivity"]
 ---
 
-> <strong>3줄 요약</strong>
+><strong>3줄 요약</strong>
 >
-> 1. <strong>원인 분석</strong>: 크로셀 C-Flip 등 미니 접이식 키보드는 상단 1열에 독립된 Esc 키와 Fn Lock 영구 메모리가 없어, macOS 한글 입력 상태에서 첫 키가 <code>₩</code>(원화) 기호로 입력됩니다.
-> 2. <strong>단순 매핑의 한계</strong>: Karabiner-Elements에서 단순 1:1 리매핑을 적용하면 Esc는 작동하지만 마크다운 백틱(<code>`</code>)과 홈 경로 물결표(<code>\~</code>)가 영구 소실됩니다.
-> 3. <strong>복합 규칙 해결</strong>: <strong>Complex Modifications</strong>를 구축해 단독 탭 시 <code>escape</code>, Shift 조합 시 <code>\~</code>, Option 조합 시 <code>`</code>로 분기하여 세 기능을 100% 공존시킵니다.
+>1. <strong>원인 분석</strong>: 크로셀 C-Flip 등 미니 접이식 키보드는 상단 1열에 독립된 Esc 키와 Fn Lock 영구 메모리가 없어, macOS 한글 입력 상태에서 첫 키가 <code>₩</code>(원화) 기호로 입력됩니다.
+>2. <strong>단순 매핑의 한계</strong>: Karabiner-Elements에서 단순 1:1 리매핑을 적용하면 Esc는 작동하지만 마크다운 백틱(<code>`</code>)과 홈 경로 물결표(<code>\~</code>)가 영구 소실됩니다.
+>3. <strong>복합 규칙 해결</strong>: <strong>Complex Modifications</strong>를 구축해 단독 탭 시 <code>escape</code>, Shift 조합 시 <code>\~</code>, Option 조합 시 <code>`</code>로 분기하여 세 기능을 100% 공존시킵니다.
 
-## ⌨️ 1. 휴대용 끝판왕의 유일한 치명타: 누를 때마다 찍히는 '₩'
+## 1. 휴대용 끝판왕의 유일한 치명타: 누를 때마다 찍히는 '₩'
 
 카페나 출장지에서 가볍게 코딩과 문서 작업을 하기 위해 한 번 접히는 반접이식(폴딩형) 블루투스 키보드인 <strong>크로셀 C-Flip Retro</strong>를 선택하는 맥(Mac) 사용자들이 많습니다. 레트로한 타자기 감성의 조약돌 키캡과 주머니에 들어가는 압도적인 휴대성까지, 외형만 보면 미니멀 워크스페이스의 완성작처럼 보입니다.
 
@@ -31,14 +31,14 @@ tags: ["Crocell", "CFlip", "KarabinerElements", "macOS", "KeyboardMapping", "Esc
 | <strong>하드웨어 펌웨어 지원</strong> | <strong>Fn Lock(고정) 영구 메모리 없음</strong> (전원 재연결 시 초기화) | 하드웨어 레벨 키 고정 전환 지원 |
 | <strong>체감 피로도</strong> | 터미널 명령 취소, 검색창 닫기마다 작업 흐름 중단 | 1초 미만 즉각 반응 및 몰입 유지 |
 
-> 💡 <strong>범용 적용 안내</strong><br />
-> 본 포스트는 크로셀 C-Flip Retro 접이식 키보드를 실전 트러블슈팅 사례로 다루지만, 상단 1열에 독립된 Esc 키가 없고 백틱/물결 키와 합쳐져 있는 <strong>미니 60% 키보드, HHKB 계열, 포커 배열, 타사 접이식 블루투스 키보드(B.O.W 등)</strong>를 macOS에서 사용하는 유저에게도 100% 동일하게 적용되는 범용 가이드입니다.
+> <strong>범용 적용 안내</strong><br />
+>본 포스트는 크로셀 C-Flip Retro 접이식 키보드를 실전 트러블슈팅 사례로 다루지만, 상단 1열에 독립된 Esc 키가 없고 백틱/물결 키와 합쳐져 있는 <strong>미니 60% 키보드, HHKB 계열, 포커 배열, 타사 접이식 블루투스 키보드(B.O.W 등)</strong>를 macOS에서 사용하는 유저에게도 100% 동일하게 적용되는 범용 가이드입니다.
 
 미니 배열 특성상 상단 1열에 별도의 독립된 Esc 행이 존재하지 않고 물결/백틱(`\~ / \``)과 한 키로 병합되어 있는데, 하드웨어 펌웨어에 이를 Esc로 영구 고정해 주는 <strong>Fn Lock 메모리 토글</strong>이 탑재되어 있지 않기 때문입니다. 결국 macOS 소프트웨어 레벨에서 키 신호를 가로채어 재배치(Remapping)해야만 이 문제를 근본적으로 해결할 수 있습니다.
 
 ---
 
-## 🔍 2. 1단계: EventViewer로 하드웨어 키코드 정체 파악하기
+## 2. 1단계: EventViewer로 하드웨어 키코드 정체 파악하기
 
 문제를 해결하기 위해 키 리매핑 도구의 표준인 <strong>Karabiner-Elements</strong>를 설치하고, 함께 제공되는 진단 도구인 <strong>Karabiner-EventViewer</strong>를 실행하여 물리 키를 눌렀을 때 맥으로 유입되는 원시 HID 신호를 측정합니다.
 
@@ -52,7 +52,7 @@ tags: ["Crocell", "CFlip", "KarabinerElements", "macOS", "KeyboardMapping", "Esc
 
 ---
 
-## 🛡️ 3. 2단계: macOS 필수 보안 권한 점검 (버전별 체크리스트)
+## 3. 2단계: macOS 필수 보안 권한 점검 (버전별 체크리스트)
 
 과거 macOS와 달리 최신 macOS(Ventura, Sonoma, Sequoia)는 키로깅과 악성 하드웨어 스푸핑을 방지하기 위해 엄격한 <strong>샌드박스 격리 정책</strong>을 강제합니다. Karabiner 앱을 설치한 뒤 키 입력을 가로채지 못한다면 아래 권한 설정 항목을 순서대로 점검해야 합니다.
 
@@ -67,8 +67,8 @@ tags: ["Crocell", "CFlip", "KarabinerElements", "macOS", "KeyboardMapping", "Esc
 
 </div>
 
-> 📌 <strong>중요 확인사항 (키보드 규격 설정)</strong><br />
-> <strong>드라이버 확장 프로그램(Driver Extension)</strong> 승인 직후, 맥 화면에 '키보드 설정 지원(Keyboard Setup Assistant)' 창이 나타납니다. 이때 C-Flip 키보드의 지시에 따라 시프트 옆 키를 누른 뒤 반드시 <strong>ANSI(미국 표준 101/104키)</strong>를 선택해야 키 배치가 꼬이지 않습니다.
+> <strong>중요 확인사항 (키보드 규격 설정)</strong><br />
+><strong>드라이버 확장 프로그램(Driver Extension)</strong> 승인 직후, 맥 화면에 '키보드 설정 지원(Keyboard Setup Assistant)' 창이 나타납니다. 이때 C-Flip 키보드의 지시에 따라 시프트 옆 키를 누른 뒤 반드시 <strong>ANSI(미국 표준 101/104키)</strong>를 선택해야 키 배치가 꼬이지 않습니다.
 
 <div style="margin: 28px 0; text-align: center;">
   <img src="/images/karabiner_ansi_keyboard_selection.jpg" alt="macOS 키보드 설정 지원에서 ANSI(미국 표준 101/104키) 선택" style="max-width: 540px; width: 100%; border-radius: 12px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);" />
@@ -77,7 +77,7 @@ tags: ["Crocell", "CFlip", "KarabinerElements", "macOS", "KeyboardMapping", "Esc
 
 ---
 
-## ⚙️ 4. 3단계: 가장 먼저 확인할 1순위 함정, 'Modify events' 토글
+## 4. 3단계: 가장 먼저 확인할 1순위 함정, 'Modify events' 토글
 
 보안 권한을 모두 승인하고 매핑 규칙을 추가했는데도 여전히 `₩` 기호가 찍히는 경우가 발생합니다. 이 경우 가장 먼저 점검해야 할 항목은 Karabiner 내부 장치 목록에서 해당 키보드의 <strong>이벤트 수정 권한</strong> 활성화 여부입니다.
 
@@ -89,11 +89,11 @@ tags: ["Crocell", "CFlip", "KarabinerElements", "macOS", "KeyboardMapping", "Esc
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 28px 0;">
   <div style="text-align: center; background: var(--bg-card, #27272a); padding: 12px; border-radius: 12px; border: 1px solid rgba(239, 68, 68, 0.4);">
     <img src="/images/karabiner_modify_events_disabled_bug.jpg" alt="Modify events 스위치가 비활성화된 문제 화면" style="width: 100%; height: auto; border-radius: 8px;" />
-    <p style="margin-top: 8px; font-size: 12.5px; font-weight: 600; color: #f87171;">❌ 문제 상황: Modify events 꺼짐 (키 매핑 무시됨)</p>
+    <p style="margin-top: 8px; font-size: 12.5px; font-weight: 600; color: #f87171;"> 문제 상황: Modify events 꺼짐 (키 매핑 무시됨)</p>
   </div>
   <div style="text-align: center; background: var(--bg-card, #27272a); padding: 12px; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.4);">
     <img src="/images/karabiner_modify_events_enabled_fix.jpg" alt="Modify events 스위치를 켠 해결 화면" style="width: 100%; height: auto; border-radius: 8px;" />
-    <p style="margin-top: 8px; font-size: 12.5px; font-weight: 600; color: #34d399;">✅ 해결 방법: C-Flip Retro의 Modify events 켬 (매핑 정상 적용)</p>
+    <p style="margin-top: 8px; font-size: 12.5px; font-weight: 600; color: #34d399;"> 해결 방법: C-Flip Retro의 Modify events 켬 (매핑 정상 적용)</p>
   </div>
 </div>
 
@@ -101,7 +101,7 @@ tags: ["Crocell", "CFlip", "KarabinerElements", "macOS", "KeyboardMapping", "Esc
 
 ---
 
-## ⚠️ 5. 4단계: 단순 매핑의 한계 — "Esc를 얻고 백틱(`)을 잃다"
+## 5. 4단계: 단순 매핑의 한계 — "Esc를 얻고 백틱(`)을 잃다"
 
 장치 인식을 끝내고 가장 직관적인 해결책인 <strong>Simple Modifications</strong>에서 아래와 같이 매핑을 적용해 봅니다.
 
@@ -111,7 +111,7 @@ From key: grave_accent_and_tilde (`)  -->  To key: escape
 
 이제 좌측 상단 키를 탭하면 그토록 원하던 <strong>Esc</strong>가 시원하게 동작합니다. 터미널 명령 취소도 잘 되고 브라우저 팝업도 단번에 닫힙니다.
 
-### 💥 또 다른 문제의 발생: 개발자의 비극
+### 또 다른 문제의 발생: 개발자의 비극
 하지만 기쁨도 잠시, 마크다운 문서를 작성하거나 자바스크립트/파이썬 코드를 작성하는 순간 거대한 벽에 부딪힙니다:
 - 인라인 코드 및 멀티라인 코드 블록을 만들 때 필수적인 <strong>백틱(`` ` ``)</strong>을 입력할 방법이 사라집니다.
 - 홈 디렉토리 경로(`\~/Documents`)나 범위를 나타내는 <strong>물결표(`\~`)</strong> 역시 완전히 봉쇄됩니다.
@@ -119,11 +119,11 @@ From key: grave_accent_and_tilde (`)  -->  To key: escape
 
 ---
 
-## 🚀 6. 5단계: 최종 종착지 — Complex Modifications 복합 매핑 구축
+## 6. 5단계: 최종 종착지 — Complex Modifications 복합 매핑 구축
 
 단독으로 누를 때는 <strong>Esc</strong>로 동작하면서, 보조키(Shift, Option)를 함께 누르면 원래의 <strong>물결(`\~`)</strong>과 <strong>백틱(`` ` ``)</strong>이 온전히 살아나도록 <strong>복합 규칙(Complex Modifications)</strong>을 적용합니다.
 
-### 💡 복합 조건 분기 원리: "어떻게 3가지 기능이 공존하는가?"
+### 복합 조건 분기 원리: "어떻게 3가지 기능이 공존하는가?"
 이 방식은 키 자체를 물리적으로 다른 키로 교체하는 것이 아니라, 키가 눌리는 <strong>'문맥(Context)과 조합 상태'</strong>를 감지하여 동적으로 분기합니다.
 
 | 입력 문맥 및 조합 상태 | Karabiner 내부 처리 로직 | 최종 출력 동작 및 주요 활용도 |
@@ -321,17 +321,17 @@ From key: grave_accent_and_tilde (`)  -->  To key: escape
 
 ---
 
-## 🔒 7. 보안 주의사항 (Security Best Practices)
+## 7. 보안 주의사항 (Security Best Practices)
 
 키보드 리매퍼는 시스템의 최하단에서 하드웨어 스캔코드를 가로채는 매우 높은 수준의 보안 권한을 요구합니다. 안전한 사용을 위해 아래 두 가지 원칙을 지켜야 합니다:
 
-> ⚠️ <strong>보안 베스트 프랙티스 (Security Best Practices)</strong><br />
-> 1. <strong>공식 배포처 검증</strong>: Karabiner-Elements는 반드시 개발사 공식 웹사이트([pqrs.org](https://pqrs.org/osx/karabiner/))나 공식 GitHub 저장소([pqrs-org/Karabiner-Elements](https://github.com/pqrs-org/Karabiner-Elements))에서만 다운로드해야 합니다.<br />
-> 2. <strong>출처 불명의 외부 JSON 주의</strong>: 온라인 커뮤니티나 신뢰할 수 없는 웹페이지에서 배포하는 정체불명의 `karabiner.json` 설정 파일은 키 신호 가로채기나 악성 단축키 매핑 위험이 있으므로, 본 가이드에서 제공하는 공식 저장소 검증 규칙 또는 표준 스니펫만 사용하시기 바랍니다.
+> <strong>보안 베스트 프랙티스 (Security Best Practices)</strong><br />
+>1. <strong>공식 배포처 검증</strong>: Karabiner-Elements는 반드시 개발사 공식 웹사이트([pqrs.org](https://pqrs.org/osx/karabiner/))나 공식 GitHub 저장소([pqrs-org/Karabiner-Elements](https://github.com/pqrs-org/Karabiner-Elements))에서만 다운로드해야 합니다.<br />
+>2. <strong>출처 불명의 외부 JSON 주의</strong>: 온라인 커뮤니티나 신뢰할 수 없는 웹페이지에서 배포하는 정체불명의 `karabiner.json` 설정 파일은 키 신호 가로채기나 악성 단축키 매핑 위험이 있으므로, 본 가이드에서 제공하는 공식 저장소 검증 규칙 또는 표준 스니펫만 사용하시기 바랍니다.
 
 ---
 
-## 🎯 8. 최종 검증 및 실전 입력 가이드
+## 8. 최종 검증 및 실전 입력 가이드
 
 설정이 완료된 후 메모장이나 터미널에서 C-Flip Retro 키보드로 3가지 동작을 즉시 테스트해 봅니다.
 
@@ -345,7 +345,7 @@ From key: grave_accent_and_tilde (`)  -->  To key: escape
 
 ---
 
-## 📶 9. 참고: 크로셀 C-Flip 블루투스 페어링 및 재연결 점검
+## 9. 참고: 크로셀 C-Flip 블루투스 페어링 및 재연결 점검
 
 Karabiner 매핑 전에 블루투스 페어링 자체가 끊기거나 기기 전환이 어긋나는 경우에는 아래 순서로 먼저 점검해 보세요.
 

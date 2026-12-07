@@ -7,17 +7,17 @@ tags: ["Gemini", "Gemini 4", "Carbon", "Neon", "Hydrogen", "Argon", "Google AI",
 excerpt: "2026년 11월 연달아 출시된 Gemini 4 Carbon·Hydrogen·Neon을 Argon까지 4종 비교합니다. 공식 가격·속도(tok/s)·벤치마크, 무료 티어와 캐시 단가, Orchestrator(Neon/Argon) 실전 선택 기준까지 정리했습니다."
 ---
 
-> <strong>이 글의 위치</strong>: 지난 10월 공개된 [구글 Gemini 4 Argon 완전 분석: 100만 토큰과 가격](/posts/20261014-1-gemini-4-argon-analysis-guide/)의 후속편입니다. 2026년 11월 10일 <strong>Carbon</strong>, 11월 12일 <strong>Hydrogen</strong>에 이어 <strong>11월 18일 Gemini 4 Neon</strong>까지 합류한 4종 라인업의 스펙과 역할 분담을 정리합니다.
+><strong>이 글의 위치</strong>: 지난 10월 공개된 [구글 Gemini 4 Argon 완전 분석: 100만 토큰과 가격](/posts/20261014-1-gemini-4-argon-analysis-guide/)의 후속편입니다. 2026년 11월 10일 <strong>Carbon</strong>, 11월 12일 <strong>Hydrogen</strong>에 이어 <strong>11월 18일 Gemini 4 Neon</strong>까지 합류한 4종 라인업의 스펙과 역할 분담을 정리합니다.
 
-> <strong>3줄 요약</strong>
+><strong>3줄 요약</strong>
 >
-> 1. 구글은 Gemini 4 세대부터 Pro/Flash 대신 원소명(<strong>Argon · Carbon · Hydrogen · Neon</strong>) 체계를 도입해, 11월 18일 Neon 출시로 4종 라인업을 완성했습니다.
-> 2. <strong>Carbon</strong>(11/10 GA)은 AA Index 60(High)·62 tok/s의 최상위 심층 추론 모델, <strong>Hydrogen</strong>(11/12)은 173 tok/s·\$1.50/\$7.50의 초고속 실행 모델, <strong>Neon</strong>(11/18)은 두 모델 사이를 잇는 코딩·에이전트 특화 중간 티어(AA Index 61 Xhigh·약 101\~110 tok/s·\$3.00/\$15.00)입니다.
-> 3. 실무에서는 단일 모델 고정보다 Antigravity의 <strong>Orchestrator (Neon)</strong>처럼 <strong>Neon·Carbon으로 설계·리뷰하고 Hydrogen으로 구현·테스트를 병렬 실행</strong>하는 멀티 모델 라우팅이 비용과 속도 양면에서 유리합니다.
+>1. 구글은 Gemini 4 세대부터 Pro/Flash 대신 원소명(<strong>Argon · Carbon · Hydrogen · Neon</strong>) 체계를 도입해, 11월 18일 Neon 출시로 4종 라인업을 완성했습니다.
+>2. <strong>Carbon</strong>(11/10 GA)은 AA Index 60(High)·62 tok/s의 최상위 심층 추론 모델, <strong>Hydrogen</strong>(11/12)은 173 tok/s·\$1.50/\$7.50의 초고속 실행 모델, <strong>Neon</strong>(11/18)은 두 모델 사이를 잇는 코딩·에이전트 특화 중간 티어(AA Index 61 Xhigh·약 101\~110 tok/s·\$3.00/\$15.00)입니다.
+>3. 실무에서는 단일 모델 고정보다 Antigravity의 <strong>Orchestrator (Neon)</strong>처럼 <strong>Neon·Carbon으로 설계·리뷰하고 Hydrogen으로 구현·테스트를 병렬 실행</strong>하는 멀티 모델 라우팅이 비용과 속도 양면에서 유리합니다.
 
 ---
 
-## 🧪 1. 왜 Pro·Flash 대신 원소 이름(Argon · Carbon · Hydrogen · Neon)일까?
+## 1. 왜 Pro·Flash 대신 원소 이름(Argon · Carbon · Hydrogen · Neon)일까?
 
 Gemini 3.x 세대까지는 Pro · Flash라는 체급 명칭을 썼습니다. 하지만 에이전트 기반 코딩과 자율 실행 워크플로가 보편화되면서, 단순히 "크고 느린 모델 vs 작고 빠른 모델"의 이분법만으로는 역할을 설명하기 어려워졌습니다.
 
@@ -30,7 +30,7 @@ Gemini 3.x 세대까지는 Pro · Flash라는 체급 명칭을 썼습니다. 하
 
 ---
 
-## 💎 2. Gemini 4 Carbon: 극한의 추론 깊이와 보안·아키텍처 특화
+## 2. Gemini 4 Carbon: 극한의 추론 깊이와 보안·아키텍처 특화
 
 <strong>Gemini 4 Carbon</strong>은 2026년 10월 28일 사이버 방어 조직용 Fairwind 프로그램으로 먼저 공개된 뒤, <strong>11월 10일</strong> 개발자와 기업을 대상으로 정식 출시(GA)되었습니다.
 
@@ -48,7 +48,7 @@ Gemini 3.x 세대까지는 Pro · Flash라는 체급 명칭을 썼습니다. 하
 
 ---
 
-## ⚡ 3. Gemini 4 Hydrogen: Gemini 4 패밀리의 초고속 실행 엔진
+## 3. Gemini 4 Hydrogen: Gemini 4 패밀리의 초고속 실행 엔진
 
 <strong>Gemini 4 Hydrogen</strong>은 Carbon 정식 출시 이틀 뒤인 <strong>2026년 11월 12일</strong> 공개되었습니다. Gemini 3.8 Flash에서 넘어오는 팀을 위한 사실상의 후속 모델로, 같은 100만 토큰 컨텍스트와 100만 토큰 long decode를 유지하면서 실행 속도와 지능을 끌어올렸습니다.
 
@@ -65,7 +65,7 @@ Gemini 3.x 세대까지는 Pro · Flash라는 체급 명칭을 썼습니다. 하
 
 ---
 
-## ✨ 4. Gemini 4 Neon: 코딩·에이전트 실무의 중간 허브 (11월 18일 추가)
+## 4. Gemini 4 Neon: 코딩·에이전트 실무의 중간 허브 (11월 18일 추가)
 
 <strong>Gemini 4 Neon</strong>(`gemini-4-neon`)은 <strong>2026년 11월 18일</strong> 공개된 Gemini 4 패밀리의 중간 티어(Mid-Tier) 프론티어 모델입니다. Hydrogen으로는 복잡한 다중 파일 리팩토링이 아쉽고, Carbon을 상시 쓰기엔 속도와 토큰 비용이 부담스러운 실무 개발자의 공백을 정확히 메웁니다.
 
@@ -81,7 +81,7 @@ Gemini 3.x 세대까지는 Pro · Flash라는 체급 명칭을 썼습니다. 하
 
 ---
 
-## 📊 5. Argon · Carbon · Neon · Hydrogen 4종 스펙 한눈에 비교
+## 5. Argon · Carbon · Neon · Hydrogen 4종 스펙 한눈에 비교
 
 네 모델 모두 <strong>100만 토큰 통합 컨텍스트 윈도우</strong>와 <strong>Long Decode(연속 출력)</strong> 기반을 공유하지만, 속도와 추론 깊이, 비용 구조가 명확하게 나뉩니다.
 
@@ -101,7 +101,7 @@ Gemini 3.x 세대까지는 Pro · Flash라는 체급 명칭을 썼습니다. 하
 
 ---
 
-## 🔄 6. 실전 워크플로: `Orchestrator (Neon)`과 멀티 모델 조합
+## 6. 실전 워크플로: `Orchestrator (Neon)`과 멀티 모델 조합
 
 이번 11월 업데이트에서 가장 눈여겨볼 지점은 단일 모델의 우열이 아니라 <strong>멀티 모델 협업(Orchestration)</strong>입니다. Google Antigravity에서는 기존 `Orchestrator (Argon)`에 이어 <strong>`Orchestrator (Neon)`</strong>이 새롭게 추가되었습니다.
 
@@ -130,7 +130,7 @@ flowchart LR
 
 ---
 
-## 🧭 7. 정리
+## 7. 정리
 
 2026년 11월 <strong>Carbon · Hydrogen · Neon</strong>의 순차 합류로 구글 Gemini 4 라인업은 <strong>"깊은 검증(Carbon) · 균형 잡힌 주력 코딩(Neon) · 초고속 실행(Hydrogen)"</strong>의 3축이 뚜렷해졌습니다.
 
@@ -138,20 +138,20 @@ flowchart LR
 
 ---
 
-> <strong>수치 기준</strong>: 2026년 11월 19일 업데이트(Neon 반영). tok/s·Intelligence Index는 Artificial Analysis 및 공개 벤치마크 측정값(Carbon High, Hydrogen·Neon Xhigh 기준)이며, 측정 주체·노력도·시점에 따라 달라질 수 있습니다. Argon·Carbon의 \$2/\$10 가격은 2026년 11월 30일까지의 도입가입니다.
+><strong>수치 기준</strong>: 2026년 11월 19일 업데이트(Neon 반영). tok/s·Intelligence Index는 Artificial Analysis 및 공개 벤치마크 측정값(Carbon High, Hydrogen·Neon Xhigh 기준)이며, 측정 주체·노력도·시점에 따라 달라질 수 있습니다. Argon·Carbon의 \$2/\$10 가격은 2026년 11월 30일까지의 도입가입니다.
 
-> <strong>참고 자료</strong>
+><strong>참고 자료</strong>
 >
-> - [Google — Introducing Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
-> - [Google — Gemini 4 Carbon is now available](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/)
-> - [Google — Introducing Gemini 4 Hydrogen](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/)
-> - [Google — Build with Gemini 4 Hydrogen](https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-hydrogen/)
-> - [Google — Google Search gets a major upgrade with Gemini 4 Hydrogen](https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/)
-> - [Google AI — Gemini models](https://ai.google.dev/gemini-api/docs/models)
-> - [Google AI — Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)
-> - [Artificial Analysis — Gemini 4 Carbon](https://artificialanalysis.ai/models/gemini-4-carbon)
-> - [Artificial Analysis — Gemini 4 Hydrogen](https://artificialanalysis.ai/models/gemini-4-hydrogen)
-> - [OpenRouter — Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon)
-> - [OpenRouter — Gemini 4 Hydrogen](https://openrouter.ai/google/gemini-4-hydrogen)
-> - [OpenRouter — Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon)
-> - [이전 글: 구글 Gemini 4 Argon 완전 분석: 100만 토큰과 가격](/posts/20261014-1-gemini-4-argon-analysis-guide/)
+>- [Google — Introducing Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
+>- [Google — Gemini 4 Carbon is now available](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/)
+>- [Google — Introducing Gemini 4 Hydrogen](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/)
+>- [Google — Build with Gemini 4 Hydrogen](https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-hydrogen/)
+>- [Google — Google Search gets a major upgrade with Gemini 4 Hydrogen](https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/)
+>- [Google AI — Gemini models](https://ai.google.dev/gemini-api/docs/models)
+>- [Google AI — Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)
+>- [Artificial Analysis — Gemini 4 Carbon](https://artificialanalysis.ai/models/gemini-4-carbon)
+>- [Artificial Analysis — Gemini 4 Hydrogen](https://artificialanalysis.ai/models/gemini-4-hydrogen)
+>- [OpenRouter — Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon)
+>- [OpenRouter — Gemini 4 Hydrogen](https://openrouter.ai/google/gemini-4-hydrogen)
+>- [OpenRouter — Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon)
+>- [이전 글: 구글 Gemini 4 Argon 완전 분석: 100만 토큰과 가격](/posts/20261014-1-gemini-4-argon-analysis-guide/)

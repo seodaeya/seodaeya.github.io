@@ -7,19 +7,19 @@ image: "/images/cloudflare_speed_recommended_settings_thumbnail.jpg"
 tags: ["Cloudflare", "WebPerformance", "Cache", "PageSpeed", "StaticSite", "SEO"]
 ---
 
-> <strong>이 글의 위치</strong>: [Cloudflare 캐시·SSL 실전 가이드](/posts/20261111-1-cloudflare-web-performance-cache-ssl-guide/)를 적용한 뒤, 체감 속도가 기대만큼 오르지 않아 Speed의 <strong>추천 사이트 설정</strong>을 한 번에 켠 기록입니다. 그 뒤 PageSpeed는 첫 측정 80점대, 두 번째 측정 100점이 나왔습니다. 설정 목록을 그대로 믿지 않고, 실제 응답 헤더와 브라우저 요청으로 무엇이 달라졌는지, 100점이 설정 덕인지 측정 변동인지 확인했습니다. 렌더링 차단과 LCP 개선은 [웹폰트 @import와 LCP 글](/posts/20261026-1-webfont-import-lcp-render-blocking/)에서 먼저 다뤘습니다.
+><strong>이 글의 위치</strong>: [Cloudflare 캐시·SSL 실전 가이드](/posts/20261111-1-cloudflare-web-performance-cache-ssl-guide/)를 적용한 뒤, 체감 속도가 기대만큼 오르지 않아 Speed의 <strong>추천 사이트 설정</strong>을 한 번에 켠 기록입니다. 그 뒤 PageSpeed는 첫 측정 80점대, 두 번째 측정 100점이 나왔습니다. 설정 목록을 그대로 믿지 않고, 실제 응답 헤더와 브라우저 요청으로 무엇이 달라졌는지, 100점이 설정 덕인지 측정 변동인지 확인했습니다. 렌더링 차단과 LCP 개선은 [웹폰트 @import와 LCP 글](/posts/20261026-1-webfont-import-lcp-render-blocking/)에서 먼저 다뤘습니다.
 >
-> <strong>대상 독자</strong>: GitHub Pages·Vercel 같은 정적 호스팅에 Cloudflare 무료 플랜을 붙인 개인 블로그 운영자.
+><strong>대상 독자</strong>: GitHub Pages·Vercel 같은 정적 호스팅에 Cloudflare 무료 플랜을 붙인 개인 블로그 운영자.
 
-> <strong>3줄 요약</strong>
+><strong>3줄 요약</strong>
 >
-> 1. 추천 설정의 상당수는 이미 켜져 있던 항목의 재확인입니다. 이번에 실제로 추가·변경된 것은 <strong>0-RTT, Opportunistic Encryption, Cache Level Aggressive, WebSockets, RUM</strong> 5개이고, 이 중 체감 효과가 있을 만한 것은 0-RTT 정도입니다. Speed Brain은 이번 추가분이 아니라 Free 플랜 기본 활성화 항목입니다.
-> 2. 이 중 <strong>RUM은 스크립트와 요청을 추가</strong>하고, <strong>0-RTT는 재전송 위험</strong>이 있습니다. 나머지는 정적 블로그에서 효과가 작거나 거의 없습니다.
-> 3. PageSpeed 실험실 점수는 같은 사이트에서도 80점대와 100점을 오갑니다. 정적 자산이 엣지 캐시에 데워졌는지, 측정 시점의 네트워크가 어땠는지에 따라 달라지므로 한 번의 점수로 판단하면 안 됩니다.
+>1. 추천 설정의 상당수는 이미 켜져 있던 항목의 재확인입니다. 이번에 실제로 추가·변경된 것은 <strong>0-RTT, Opportunistic Encryption, Cache Level Aggressive, WebSockets, RUM</strong> 5개이고, 이 중 체감 효과가 있을 만한 것은 0-RTT 정도입니다. Speed Brain은 이번 추가분이 아니라 Free 플랜 기본 활성화 항목입니다.
+>2. 이 중 <strong>RUM은 스크립트와 요청을 추가</strong>하고, <strong>0-RTT는 재전송 위험</strong>이 있습니다. 나머지는 정적 블로그에서 효과가 작거나 거의 없습니다.
+>3. PageSpeed 실험실 점수는 같은 사이트에서도 80점대와 100점을 오갑니다. 정적 자산이 엣지 캐시에 데워졌는지, 측정 시점의 네트워크가 어땠는지에 따라 달라지므로 한 번의 점수로 판단하면 안 됩니다.
 
-> 켜고 끄는 결론만 먼저 보려면 [5. 켜둘 것과 끌 것](#heading-14)로 바로 이동하세요.
+>켜고 끄는 결론만 먼저 보려면 [5. 켜둘 것과 끌 것](#heading-14)로 바로 이동하세요.
 
-## ⚡ 1. 80점대였던 점수가 두 번째 측정에서 100점이 나왔다
+## 1. 80점대였던 점수가 두 번째 측정에서 100점이 나왔다
 
 <strong>Cloudflare 추천 설정은 "바닥"을 채워주는 체크리스트이지, 점수를 올리는 만능 버튼이 아닙니다. 같은 사이트의 PageSpeed 점수는 측정마다 80점대와 100점을 오갈 수 있어, 한 번의 점수로 설정 효과를 판단하면 안 됩니다.</strong>
 
@@ -42,9 +42,9 @@ tags: ["Cloudflare", "WebPerformance", "Cache", "PageSpeed", "StaticSite", "SEO"
 
 두 번째 측정이 100점이었다는 것은, 그 실행에서 <strong>FCP 0.9초·LCP 0.9초·TBT 10ms·CLS 0.003</strong>이 나왔다는 뜻입니다. (단일 실행 값이며, 모바일/데스크톱 구분과 측정 시각은 따로 기록하지 않았습니다. 재현 기준이 아니라 참고용 수치로 봐주세요.) 이 정도면 정적 페이지가 매우 빠르게 로드된 것이고, 점수도 그에 맞게 나온 것입니다. 문제는 같은 URL도 실행할 때마다 이 값이 조금씩 달라진다는 점입니다.
 
-> <strong>측정 팁</strong>: PageSpeed는 같은 URL도 실행할 때마다 점수가 달라집니다. 3\~5회 실행해 중앙값을 보고, 가능하면 필드 데이터(CrUX)와 함께 판단하세요.
+><strong>측정 팁</strong>: PageSpeed는 같은 URL도 실행할 때마다 점수가 달라집니다. 3\~5회 실행해 중앙값을 보고, 가능하면 필드 데이터(CrUX)와 함께 판단하세요.
 
-## 🔍 2. 기존 구성과 무엇이 달라졌나
+## 2. 기존 구성과 무엇이 달라졌나
 
 기존 글에서 권장하거나 적용했다고 기록한 구성을 기준으로 비교했습니다. Cloudflare 대시보드의 표시값과 실제 응답 헤더를 함께 봤기 때문에, "설정 화면에는 ON인데 실제로는 효과가 없는" 항목도 구분할 수 있습니다.
 
@@ -97,7 +97,7 @@ tags: ["Cloudflare", "WebPerformance", "Cache", "PageSpeed", "StaticSite", "SEO"
 
 특히 <strong>RUM은 "성능 기능"이 아니라 측정 기능</strong>입니다. Web Analytics 자동 설정이 켜지면 브라우저에 `beacon.min.js`가 주입되고, `/cdn-cgi/rum` 요청이 추가됩니다. 이미 GA4로 충분하다면 성능에는 마이너스입니다.
 
-## 🧪 3. 헤더로 확인한 실제 상태
+## 3. 헤더로 확인한 실제 상태
 
 대시보드 표시는 "의도"이고, 실제 응답은 다를 수 있습니다. 아래는 라이브 사이트에서 직접 확인한 값입니다.
 
@@ -156,7 +156,7 @@ Brotli 토글이 켜져 있어도, Zstd를 지원하는 클라이언트에는 Zs
 
 RUM은 `curl`이 아니라 실제 브라우저에서 확인해야 보입니다. 헤드리스 Chrome으로 열었을 때 `beacon.min.js`와 `/cdn-cgi/rum` 요청이 발생했습니다. 반면 `curl` HTML에는 해당 스크립트가 없었습니다. 봇/도구 요청에는 주입되지 않을 수 있다는 뜻입니다.
 
-## 🧠 4. 80점과 100점, 무엇이 다른가
+## 4. 80점과 100점, 무엇이 다른가
 
 ### 4-1. 실험실 점수는 한 번의 표본이다
 
@@ -198,7 +198,7 @@ HTML은 `DYNAMIC`이라 엣지가 캐시하지 않고 원본까지 가져옵니�
 - `DYNAMIC`은 오류가 아니라 "캐시 대상이 아님"입니다.
 - `EXPIRED`는 TTL 만료 후 재검증입니다.
 
-## 💸 5. 켜둘 것과 끌 것
+## 5. 켜둘 것과 끌 것
 
 | 항목 | 판단 | 이유 |
 |---|---|---|
@@ -220,7 +220,7 @@ HTML은 `DYNAMIC`이라 엣지가 캐시하지 않고 원본까지 가져옵니�
 
 <strong>추천 설정은 "바닥"이지 "만능 버튼"이 아닙니다.</strong> 이 목록을 켰다고 해서 LCP가 2초대로 내려가거나 TBT가 사라지지는 않습니다. 그건 JavaScript 번들, 이미지, 폰트, 서드파티 스크립트의 문제입니다.
 
-## 📏 6. 다음에 측정할 것
+## 6. 다음에 측정할 것
 
 1. <strong>같은 조건으로 3\~5회 반복</strong>: PageSpeed를 한 번 돌리고 결론 내리지 않습니다. 모바일·데스크톱을 각각 3\~5회 실행해 <strong>중앙값</strong>을 봅니다. 최고점보다 중앙값이 사이트의 실제 위치에 가깝습니다.
 2. <strong>웜 캐시 vs 콜드 캐시</strong>: 측정 직전에 HTML과 정적 자산의 캐시 상태를 기록합니다. 같은 URL을 두 번 요청해 MISS가 HIT로 바뀌는지, 그 상태가 점수와 함께 움직이는지 비교합니다.
@@ -238,7 +238,7 @@ for i in 1 2 3; do
 done
 ```
 
-## 🧭 7. 정리
+## 7. 정리
 
 Cloudflare의 추천 설정은 <strong>이미 잘 되어 있는 구성을 빠뜨리지 않게 해주는 체크리스트</strong>에 가깝습니다. 이번에 새로 켜진 항목 중 체감 속도를 바꿀 만한 것은 0-RTT 정도이고, 기본 활성화 상태인 Speed Brain과 함께 둘 다 <strong>첫 페이지가 아니라 재방문·다음 페이지</strong>에서 효과가 납니다.
 
@@ -258,13 +258,13 @@ Cloudflare의 추천 설정은 <strong>이미 잘 되어 있는 구성을 빠뜨
 
 ---
 
-> <strong>참고 자료</strong>
+><strong>참고 자료</strong>
 >
-> - [Cloudflare Speed Recommendations](https://developers.cloudflare.com/speed/optimization/recommendations/)
-> - [Speed Brain](https://developers.cloudflare.com/speed/optimization/content/speed-brain/)
-> - [0-RTT Connection Resumption](https://developers.cloudflare.com/speed/optimization/protocol/0-rtt-connection-resumption/)
-> - [Opportunistic Encryption](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/opportunistic-encryption/)
-> - [Cache Level (Cache Everything)](https://developers.cloudflare.com/cache/how-to/cache-rules/examples/cache-everything/)
-> - [Early Hints](https://developers.cloudflare.com/cache/advanced-configuration/early-hints/)
-> - [Web Analytics FAQ](https://developers.cloudflare.com/web-analytics/faq/)
-> - [Edge and Browser Cache TTL](https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/)
+>- [Cloudflare Speed Recommendations](https://developers.cloudflare.com/speed/optimization/recommendations/)
+>- [Speed Brain](https://developers.cloudflare.com/speed/optimization/content/speed-brain/)
+>- [0-RTT Connection Resumption](https://developers.cloudflare.com/speed/optimization/protocol/0-rtt-connection-resumption/)
+>- [Opportunistic Encryption](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/opportunistic-encryption/)
+>- [Cache Level (Cache Everything)](https://developers.cloudflare.com/cache/how-to/cache-rules/examples/cache-everything/)
+>- [Early Hints](https://developers.cloudflare.com/cache/advanced-configuration/early-hints/)
+>- [Web Analytics FAQ](https://developers.cloudflare.com/web-analytics/faq/)
+>- [Edge and Browser Cache TTL](https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/)

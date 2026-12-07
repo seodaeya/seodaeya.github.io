@@ -6,19 +6,19 @@ image: "/images/mac_android_openmtp_guide_thumbnail.jpg"
 tags: ["macOS", "Android", "OpenMTP", "File Transfer", "Productivity"]
 excerpt: "Mac과 안드로이드 기기 간의 대용량 파일 전송을 고속 USB 연결로 쾌적하게 해결해주는 오픈소스 툴 OpenMTP 설정 및 활용기입니다."
 ---
-## 💻 맥(Mac)과 안드로이드(Android) 사이의 파일 전송 잔혹사
+## 맥(Mac)과 안드로이드(Android) 사이의 파일 전송 잔혹사
 
 맥북(MacBook)이나 맥 미니(Mac mini) 등 macOS 생태계에서 삼성 갤럭시(Galaxy)를 포함한 안드로이드 스마트폰을 연결해 사진이나 고화질 동영상 파일, 음악 등을 옮기려고 할 때 커다란 벽에 부딪히게 됩니다. 애플과 안드로이드의 서로 다른 파일 시스템 규격 때문입니다.
 
 과거 구글이 공식적으로 제공하던 <strong>'Android File Transfer(안드로이드 파일 트랜스퍼)'</strong> 앱은 연결이 수시로 튕기거나 대용량 파일 전송 중 오류가 빈번했고, 현재는 구글 공식 다운로드 페이지마저 닫히고 개발이 완전히 중단되었습니다.
 
-이러한 답답함을 단번에 해결해 주는 <strong>100% 무료 오픈소스 최강 유틸리티가 바로 OpenMTP(오픈MTP)</strong>입니다. 
+이러한 답답함을 단번에 해결해 주는 <strong>100% 무료 오픈소스 최강 유틸리티가 바로 OpenMTP(오픈MTP)</strong>입니다.
 
 본 가이드에서는 OpenMTP가 제공하는 강력한 이점부터 <strong>macOS 설치 방법, 보안 승인, 안드로이드 MTP 케이블 연결 설정, 그리고 사진·동영상 전송 실전 팁과 오류 해결(Troubleshooting)까지</strong> 단 하나의 포스트로 완벽히 정리해 드립니다.
 
 ---
 
-## 🔍 1. 왜 OpenMTP인가? (기존 프로그램과의 비교 및 장점)
+## 1. 왜 OpenMTP인가? (기존 프로그램과의 비교 및 장점)
 
 OpenMTP는 개발자 Ganesh Raghav가 제작한 오픈소스 MTP(Media Transfer Protocol) 클라이언트 유틸리티로, 맥과 안드로이드 기기 간 파일 교환을 위해 설계되었습니다.
 
@@ -30,7 +30,7 @@ OpenMTP는 개발자 Ganesh Raghav가 제작한 오픈소스 MTP(Media Transfer 
 
 ---
 
-## 📥 2. OpenMTP 설치 및 초기 설정 방법 (macOS 전용)
+## 2. OpenMTP 설치 및 초기 설정 방법 (macOS 전용)
 
 macOS에 OpenMTP를 설치하는 방법은 공식 홈페이지 직접 다운로드와 개발자용 Homebrew 명령어를 통한 방식 2가지가 있습니다.
 
@@ -46,13 +46,13 @@ macOS에 OpenMTP를 설치하는 방법은 공식 홈페이지 직접 다운로�
 brew install --cask openmtp
 ```
 
-### ⚠️ macOS 보안 미확인 개발자 경고 해결법
+### macOS 보안 미확인 개발자 경고 해결법
 앱을 처음 실행할 때 <strong>"개발자를 확인할 수 없기 때문에 열 수 없습니다"</strong>라는 경고창이 나타날 수 있습니다.
 * <strong>해결 방법:</strong> macOS의 <strong>'시스템 설정(System Settings) ➔ 개인정보 보호 및 보안(Privacy & Security)'</strong>으로 이동하여 하단의 <strong>[확인 없이 열기(Open Anyway)]</strong> 버튼을 클릭하거나, 응용 프로그램 폴더에서 OpenMTP 앱을 `Control` 키를 누른 채 클릭 후 <strong>[열기]</strong>를 선택합니다.
 
 ---
 
-## 📱 3. 안드로이드 스마트폰 연결 및 USB MTP 모드 설정
+## 3. 안드로이드 스마트폰 연결 및 USB MTP 모드 설정
 
 OpenMTP 앱을 설치했다고 끝이 아닙니다. 안드로이드 스마트폰과 맥북을 USB 케이블로 연결할 때 스마트폰에서 <strong>파일 전송 권한</strong>을 승인해 주어야 합니다.
 
@@ -67,7 +67,7 @@ OpenMTP 앱을 설치했다고 끝이 아닙니다. 안드로이드 스마트폰
 
 ---
 
-## 🛠️ 4. 실전 파일 전송 가이드: 사진 및 동영상 이동하기
+## 4. 실전 파일 전송 가이드: 사진 및 동영상 이동하기
 
 모든 준비가 완료되었다면 OpenMTP를 통해 사진과 동영상을 이동시키는 과정입니다.
 
@@ -93,7 +93,7 @@ OpenMTP를 실행하면 왼쪽 영역은 <strong>내 맥(Mac)의 데스크톱/�
 
 ---
 
-## ❓ 5. 자주 발생하는 연결 오류(Troubleshooting) 및 해결법
+## 5. 자주 발생하는 연결 오류(Troubleshooting) 및 해결법
 
 OpenMTP 사용 중 발생할 수 있는 주요 에러와 명쾌한 대처 방안입니다.
 
@@ -107,7 +107,7 @@ OpenMTP 사용 중 발생할 수 있는 주요 에러와 명쾌한 대처 방안
 
 ---
 
-## 🧾 버전·요구사항과 대안 확인
+## 버전·요구사항과 대안 확인
 
 OpenMTP를 권하기 전에 짚어야 할 조건이 있습니다. 아래를 먼저 확인하고, 맞지 않으면 무선 전송 쪽이 낫습니다.
 
@@ -124,17 +124,17 @@ MTP는 원래 안드로이드의 파일 전송 프로토콜이라 케이블·포
 * <strong>무선 전송</strong>: 같은 Wi-Fi에서 AirDroid·LocalSend 같은 도구를 쓰면 케이블 인식 문제를 우회할 수 있습니다.
 * <strong>클라우드 경유</strong>: 구글 포토·드라이브로 동기화한 뒤 Mac에서 내려받는 방식은 전송 속도는 느리지만 실패가 적습니다.
 
-## 🧭 이 글의 적용 범위
+## 이 글의 적용 범위
 
 * 이 글은 <strong>macOS + 안드로이드 조합</strong>을 기준으로 합니다. 기기 제조사·Android 버전·케이블에 따라 인식 결과가 달라질 수 있습니다.
 * 화면 구성은 OpenMTP 버전에 따라 조금씩 다릅니다. 메뉴 이름이 다르면 "기기 선택 → 저장소 선택 → 폴더 이동" 순서만 기억하시면 됩니다.
 
-## 📚 참고 자료
+## 참고 자료
 
 * OpenMTP 공식 사이트 — https://openmtp.ganeshrvel.com/
 * OpenMTP 소스 저장소 — https://github.com/ganeshrvel/openmtp
 
-## 📌 6. 총평 및 정리
+## 6. 총평 및 정리
 
 macOS 환경에서 안드로이드 스마트폰과의 데이터 교환은 더 이상 구글의 불안정한 이전 프로그램에 의존할 필요가 없습니다.
 

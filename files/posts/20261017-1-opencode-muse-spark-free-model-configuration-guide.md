@@ -7,17 +7,17 @@ tags: ["OpenCode", "MuseSpark", "MetaAI", "FreeAI", "CodingAgent", "dev.meta.ai"
 excerpt: "OpenCode에서 Muse Spark 1.3 Contributor Free 모델이 완전히 종료되었습니다. Model unavailable 에러의 진실과 유료 과금 함정, 그리고 2가지 현실적 대안을 정리합니다."
 ---
 
-## 🚨 1. "무료 모델이 사라졌다?" — 현장에서 확인된 실제 상황
+## 1. "무료 모델이 사라졌다?" — 현장에서 확인된 실제 상황
 
 지난 10월 초, [<strong>OpenCode 무료 활용법: Muse Spark 설치부터 실전까지</strong>](/posts/20261004-1-opencode-muse-spark-free-setup-guide/) 글을 통해 오픈소스 터미널 AI 코딩 에이전트인 <strong>OpenCode</strong>와 Meta의 <strong>Muse Spark 1.3 Contributor Free</strong> 조합으로 월 20달러 구독료 없이 무료로 코딩 에이전트를 사용하는 방법을 소개해 드렸습니다.
 
-> 🔗 <strong>참고</strong>: OpenCode의 기본 개념과 CLI 설치, 로컬 환경 기초 설정 방법은 [지난 글(OpenCode 기초 설치 및 활용법)](/posts/20261004-1-opencode-muse-spark-free-setup-guide/)을 먼저 참고하시면 전체적인 동작 흐름을 쉽게 이해하실 수 있습니다.
+> <strong>참고</strong>: OpenCode의 기본 개념과 CLI 설치, 로컬 환경 기초 설정 방법은 [지난 글(OpenCode 기초 설치 및 활용법)](/posts/20261004-1-opencode-muse-spark-free-setup-guide/)을 먼저 참고하시면 전체적인 동작 흐름을 쉽게 이해하실 수 있습니다.
 
 그런데 최근 OpenCode Desktop 앱이나 터미널 CLI(`opencode`)를 사용하는 개발자들 사이에서 큰 혼란이 벌어지고 있습니다.
 
-> <strong>"OpenCode 모델 관리 창에서 `Muse Spark 1.3 Contributor Free`가 완전히 사라졌습니다!"</strong><br />
-> <strong>"목록에 그냥 `Muse Spark 1.3`만 켜져 있길래 사용했더니, 제 OpenCode 지갑에서 유료 크레딧이 차감되었습니다!"</strong><br />
-> <strong>"`opencode.jsonc`에 `opencode/muse-spark-1.3-contributor-free`를 적고 실행해봤더니 `Error: Model unavailable` 에러가 발생합니다."</strong>
+><strong>"OpenCode 모델 관리 창에서 `Muse Spark 1.3 Contributor Free`가 완전히 사라졌습니다!"</strong><br />
+><strong>"목록에 그냥 `Muse Spark 1.3`만 켜져 있길래 사용했더니, 제 OpenCode 지갑에서 유료 크레딧이 차감되었습니다!"</strong><br />
+><strong>"`opencode.jsonc`에 `opencode/muse-spark-1.3-contributor-free`를 적고 실행해봤더니 `Error: Model unavailable` 에러가 발생합니다."</strong>
 
 결론부터 명확히 짚어드립니다: <strong>Muse Spark 1.3의 무료 프로모션은 단순 UI 숨김이 아니라 실측 기준으로 사용이 끝났습니다.</strong> 무료 엔드포인트가 내려가고 유료 모델만 남았습니다. 참고로 OpenCode 공식 문서에는 아직 "한시 제공(limited time)"으로 적혀 있어 문서 갱신이 늦은 상태이므로, 문서만 보고 "아직 무료"라고 판단하면 헛걸음하기 쉽습니다.
 
@@ -25,7 +25,7 @@ excerpt: "OpenCode에서 Muse Spark 1.3 Contributor Free 모델이 완전히 종
 
 ---
 
-## 🔍 2. 팩트체크: `Model unavailable` 에러와 과금 함정의 실체
+## 2. 팩트체크: `Model unavailable` 에러와 과금 함정의 실체
 
 실제 터미널과 OpenCode Desktop 콘솔에서 확인된 팩트는 다음과 같습니다.
 
@@ -43,10 +43,10 @@ OpenCode 공식 모델 카탈로그(`opencode models`)에서도 `muse-spark-1.3-
 ### 2) UI에 노출되는 `Muse Spark 1.3`은 유료 모델!
 
 <div style="margin: 24px 0; text-align: center;">
-  <img 
-    src="/images/opencode_model_selection_screenshot.png" 
-    alt="OpenCode Desktop 모델 관리 화면" 
-    style="max-width: 520px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);" 
+  <img
+    src="/images/opencode_model_selection_screenshot.png"
+    alt="OpenCode Desktop 모델 관리 화면"
+    style="max-width: 520px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);"
     loading="lazy"
   />
   <p style="margin-top: 10px; font-size: 0.82rem; color: var(--text-secondary);">▲ OpenCode 모델 관리 창: 유료 모델인 Muse Spark 1.3만 남아있는 모습</p>
@@ -69,19 +69,19 @@ OpenCode 공식 모델 카탈로그(`opencode models`)에서도 `muse-spark-1.3-
 
 ---
 
-## 🛠️ 3. 지금 당장 취할 수 있는 현실적 대안 2가지
+## 3. 지금 당장 취할 수 있는 현실적 대안 2가지
 
 Muse Spark 1.3 무료가 끝났다고 해서 월 20달러짜리 상용 구독형 도구로 넘어갈 필요는 없습니다. 상황에 맞게 선택할 수 있는 2가지 최적 대안이 존재합니다.
 
 ---
 
-### 대안 1. Meta 공식 API 직접 연결하기 (캐시가 잘 먹으면 월 커피 한 잔 값 ⭐)
+### 대안 1. Meta 공식 API 직접 연결하기 (캐시가 잘 먹으면 월 커피 한 잔 값 )
 
 만약 <strong>Muse Spark 1.3 특유의 뛰어난 코딩 추론 성능을 계속 유지하고 싶다면</strong>, 중간 플랫폼 마진 없이 Meta 개발자 콘솔에서 직접 API 키를 발급받아 OpenCode에 연결하는 것이 가장 현명합니다.
 
 OpenCode 데스크톱 우측 상단의 <strong>`+ 공급자 연결 (Connect Provider)`</strong> 버튼을 누르고 Meta(또는 OpenRouter) 공급자를 추가하면 됩니다.
 
-#### 💡 실측 비용 계산 (출력 토큰까지 포함)
+#### 실측 비용 계산 (출력 토큰까지 포함)
 
 Meta Contributor 모델(`muse-spark-1.3-contributor`)의 단가는 <strong>캐시 입력 $0.002 · 일반 입력 $0.10 · 출력 $0.20</strong>(1M 토큰 기준)입니다. 코딩 에이전트는 같은 프로젝트 파일 트리를 반복해서 읽어 <strong>입력의 상당 부분이 캐시로 처리</strong>되지만, <strong>출력 단가는 입력의 2배</strong>라 결과적으로 출력 토큰이 비용의 큰 비중을 차지합니다.
 
@@ -94,21 +94,21 @@ Meta Contributor 모델(`muse-spark-1.3-contributor`)의 단가는 <strong>캐�
 | 85% | 약 $0.18 (약 236원) | 약 $5.3 (약 7,100원) |
 | 95% | 약 $0.13 (약 177원) | 약 $3.9 (약 5,300원) |
 
-> 계산식: 입력 450만 × (캐시 단가 또는 일반 단가) + 출력 50만 × $0.20, 환율 1,350원/$. 웹 검색 그라운딩($2.50/1,000회)은 별도입니다.
+>계산식: 입력 450만 × (캐시 단가 또는 일반 단가) + 출력 50만 × $0.20, 환율 1,350원/$. 웹 검색 그라운딩($2.50/1,000회)은 별도입니다.
 
 즉 <strong>캐시가 잘 먹으면 한 달 커피 한 잔 값(5,000원대)</strong>, 캐시가 거의 안 먹으면 2만 원대까지 벌어집니다. 무료였을 때의 0원과 같지는 않으니, 유료로 넘어갈 때는 내 캐시 적중률을 먼저 확인하는 편이 안전합니다.
 
-> ⚠️ <strong>주의사항</strong>: Contributor 모델은 프롬프트가 Meta 모델 학습에 사용되므로, 회사 기밀 소스코드나 API Key가 포함되지 않는 개인 토이 프로젝트 및 학습용으로만 사용해야 합니다.
+> <strong>주의사항</strong>: Contributor 모델은 프롬프트가 Meta 모델 학습에 사용되므로, 회사 기밀 소스코드나 API Key가 포함되지 않는 개인 토이 프로젝트 및 학습용으로만 사용해야 합니다.
 
 ---
 
-### 대안 2. OpenCode 현재 100% 무료 제공 모델 9종으로 전환하기 (0원 유지 ⭐)
+### 대안 2. OpenCode 현재 100% 무료 제공 모델 9종으로 전환하기 (0원 유지 )
 
 결제 카드 등록 없이 <strong>완전한 0원(무료)</strong> 상태를 유지하고 싶다면, OpenCode 카탈로그에서 현재 정상 작동 중인 다른 최신 무료 모델들로 갈아타시면 됩니다.
 
 2026년 10월 17일 `opencode models` 실측 기준, OpenCode에서 즉시 사용 가능한 무료 라인업은 총 9종입니다.
 
-> 📌 <strong>단서</strong>: 아래 목록은 <strong>2026-10-17 실측 카탈로그</strong> 기준입니다. 공식 문서의 무료 목록과 다를 수 있고(문서에만 남은 모델, 실측에만 있는 모델이 섞여 있음), 무료 라인업은 예고 없이 바뀝니다.
+> <strong>단서</strong>: 아래 목록은 <strong>2026-10-17 실측 카탈로그</strong> 기준입니다. 공식 문서의 무료 목록과 다를 수 있고(문서에만 남은 모델, 실측에만 있는 모델이 섞여 있음), 무료 라인업은 예고 없이 바뀝니다.
 
 | 무료 모델 ID | 특징 및 추천 용도 |
 | :--- | :--- |
@@ -122,7 +122,7 @@ Meta Contributor 모델(`muse-spark-1.3-contributor`)의 단가는 <strong>캐�
 | <strong>opencode/space-bunny-free</strong> | <strong>제로 리텐션 (프롬프트 학습 미사용, 보안 우수)</strong> |
 | <strong>opencode/longcat-2.5-preview-free</strong> | 롱 컨텍스트 코드 분석 특화, 제로 리텐션 |
 
-#### 💡 용도별 추천 무료 모델 가이드
+#### 용도별 추천 무료 모델 가이드
 
 1. <strong>원픽 종합 추천 (Daily Driver)</strong>: `opencode/deepseek-v4.1-flash-free`
    - <strong>선정 이유</strong>: 실측 기준 응답 시작 속도가 3초대로 가장 빠르며, Python/TypeScript/Go 등 주력 언어의 문법 및 타입 힌트 추론 완성도가 가장 뛰어납니다. 기존 Muse Spark 1.3의 빠른 생성 속도와 체감이 가장 유사하여 기본 모델로 적극 권장합니다.
@@ -154,15 +154,15 @@ hello!
 
 ---
 
-## 🔐 4. OpenCode Desktop 기기 인증(Device Authorization) 보안 수칙
+## 4. OpenCode Desktop 기기 인증(Device Authorization) 보안 수칙
 
 데스크톱 앱 설치나 웹 계정 로그인 시 브라우저에 표시되는 기기 인증(Device Code: 예 `ZPXT-MQNC`) 화면은 개발자 계정과 로컬 PC 세션을 안전하게 페어링하는 표준 OAuth 절차입니다.
 
 <div style="margin: 24px 0; text-align: center;">
-  <img 
-    src="/images/opencode_device_auth_screenshot.png" 
-    alt="OpenCode Desktop 기기 인증 화면" 
-    style="max-width: 520px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);" 
+  <img
+    src="/images/opencode_device_auth_screenshot.png"
+    alt="OpenCode Desktop 기기 인증 화면"
+    style="max-width: 520px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);"
     loading="lazy"
   />
   <p style="margin-top: 10px; font-size: 0.82rem; color: var(--text-secondary);">▲ 브라우저 기기 인증 화면: 코드 일치 여부를 확인 후 Confirm을 진행합니다</p>
@@ -174,7 +174,7 @@ hello!
 
 ---
 
-## 📌 5. 요약: 헛걸음하지 않는 올바른 방향
+## 5. 요약: 헛걸음하지 않는 올바른 방향
 
 1. <strong>Muse Spark 1.3의 무료 사용은 끝났습니다.</strong> `opencode.jsonc`에 옛날 모델명을 적어도 `Model unavailable` 에러만 납니다.
 2. <strong>OpenCode UI의 `Muse Spark 1.3`은 유료입니다.</strong> 무료로 쓰려다 유료 크레딧이 차감되지 않도록 주의하세요.
@@ -183,5 +183,5 @@ hello!
 
 ---
 
-### 📚 관련 글 함께 보기
+### 관련 글 함께 보기
 - [<strong>OpenCode 무료 활용법: Muse Spark 설치부터 실전까지</strong>](/posts/20261004-1-opencode-muse-spark-free-setup-guide/): OpenCode CLI 초기 설치, VS Code/터미널 연동, AGENTS.md 설정 기초 가이드

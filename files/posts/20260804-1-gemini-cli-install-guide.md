@@ -6,17 +6,17 @@ image: "/images/gemini_cli_install_guide_thumbnail.jpg"
 tags: ["Gemini CLI", "Terminal", "Developer Tools", "Google Cloud", "Automation"]
 excerpt: "터미널에서 직접 Google Gemini API를 호출하여 텍스트 요약, 코드 리뷰, 파일 분석을 자동화하는 Gemini CLI 설치 및 활용법입니다."
 ---
-## 💻 브라우저를 벗어나 터미널에서 구글 Gemini를 다루는 방법
+## 브라우저를 벗어나 터미널에서 구글 Gemini를 다루는 방법
 
 개발자나 시스템 관리자가 복잡한 코드를 분석하거나 텍스트 데이터를 처리할 때, 웹 브라우저를 열고 카피 앤 페이스트(Copy & Paste)를 반복하는 과정은 작업 흐름을 끊는 커다란 요소입니다. 구글(Google)이 제공하는 공식 <strong>Gemini CLI(Command Line Interface)</strong>를 활용하면, 브라우저를 켜지 않고도 <strong>내 커맨드라인 터미널 환경에서 곧바로 인공지능과 대화하고 코드를 요약·리팩토링</strong>할 수 있습니다.
 
-특히 쉘 스크립트(Shell Script) 파이프라인과 연동하여 파일 내용이나 로그를 직접 인풋으로 밀어 넣을 수 있다는 점이 Gemini CLI의 가장 강력한 장점입니다. 
+특히 쉘 스크립트(Shell Script) 파이프라인과 연동하여 파일 내용이나 로그를 직접 인풋으로 밀어 넣을 수 있다는 점이 Gemini CLI의 가장 강력한 장점입니다.
 
 본 아티클에서는 구글 공식 가이드(geminicli.com) 기준에 맞추어 <strong>Google API 키 발급부터 macOS 및 Windows OS별 설치·환경변수 설정, 그리고 실전 개발 팁 및 에러 해결(Troubleshooting)까지</strong> 전 과정을 단 하나의 글에 완벽하게 정리해 드립니다.
 
 ---
 
-## 🔑 1. 사전 준비: Google AI Studio API 키 발급
+## 1. 사전 준비: Google AI Studio API 키 발급
 
 Gemini CLI를 커맨드라인에서 정상 작동시키려면 먼저 구글의 <strong>Gemini API Key</strong>가 필요합니다.
 
@@ -27,7 +27,7 @@ Gemini CLI를 커맨드라인에서 정상 작동시키려면 먼저 구글의 <
 
 ---
 
-## 🍏 2. macOS 환경에서의 Gemini CLI 설치 및 설정
+## 2. macOS 환경에서의 Gemini CLI 설치 및 설정
 
 macOS(MacBook, Mac mini 등) 환경에서는 <strong>Node.js 패키지 매니저(npm)</strong>를 이용해 손쉽게 전역(Global) 설치를 진행할 수 있습니다.
 
@@ -70,7 +70,7 @@ gemini "안녕하세요! macOS 터미널에서 Gemini CLI 연동 테스트입니
 
 ---
 
-## 🪟 3. Windows 환경에서의 Gemini CLI 설치 및 설정
+## 3. Windows 환경에서의 Gemini CLI 설치 및 설정
 
 Windows 환경(PowerShell 또는 명령 프롬프트 CMD)에서도 동일하게 npm을 통해 설치하며, 환경변수 등록 방식에서 차이가 있습니다.
 
@@ -124,7 +124,7 @@ gemini "Hello from Windows PowerShell!"
 
 ---
 
-## 🛠️ 4. 실전 개발 활용법: 생산성을 높이는 터미널 파이프라인
+## 4. 실전 개발 활용법: 생산성을 높이는 터미널 파이프라인
 
 Gemini CLI가 설치되었다면 터미널의 <strong>파이프(|) 연산자</strong>와 결합하여 강력한 개발 조수로 활용할 수 있습니다.
 
@@ -149,7 +149,7 @@ cat error.log | gemini "이 스택 트레이스의 원인과 해결 방법을 �
 
 ---
 
-## ❓ 5. 자주 발생하는 오류 및 해결 방법 (Troubleshooting)
+## 5. 자주 발생하는 오류 및 해결 방법 (Troubleshooting)
 
 ### Q1. `command not found: gemini` 오류가 떠요.
 * <strong>원인:</strong> npm의 global bin 경로가 시스템 `PATH` 환경변수에 포함되어 있지 않은 경우입니다.
@@ -165,10 +165,10 @@ cat error.log | gemini "이 스택 트레이스의 원인과 해결 방법을 �
 
 ---
 
-## 📌 6. 총평 및 정리
+## 6. 총평 및 정리
 
 구글의 <strong>Gemini CLI</strong>는 터미널을 떠나지 않고도 인공지능의 강력한 성능을 내 작업 흐름 속에 자연스럽게 녹여낼 수 있는 뛰어난 도구입니다.
 
-macOS와 Windows 모두 <strong>Node.js 설치 ➔ npm 전역 패키지 설치 ➔ API 키 환경변수 등록</strong>의 3단계로 간단히 구축할 수 있습니다. 오늘 안내해 드린 가이드를 바탕으로 터미널 생산성을 극대화해 보세요! 
+macOS와 Windows 모두 <strong>Node.js 설치 ➔ npm 전역 패키지 설치 ➔ API 키 환경변수 등록</strong>의 3단계로 간단히 구축할 수 있습니다. 오늘 안내해 드린 가이드를 바탕으로 터미널 생산성을 극대화해 보세요!
 
 추가적인 개발 팁이나 기술 질문은 댓글로 남겨주시면 친절히 답변해 드리겠습니다.

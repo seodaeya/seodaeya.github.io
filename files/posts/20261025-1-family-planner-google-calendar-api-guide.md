@@ -7,7 +7,7 @@ tags: ["FamilyPlanner", "GoogleCalendarAPI", "Gemini", "OAuth2", "LocalFirst", "
 excerpt: "제미나이로 정리한 가정 통신문을 일정과 준비물로 나누고 양방향으로 연결하는 로컬 우선 가족 일정 관리 서비스 구축기와, Google Cloud 콘솔에서 구글 캘린더 API를 활성화하고 연동하는 전 과정을 상세히 정리합니다."
 ---
 
-## 👨‍👧‍👦 1. 왜 '가족 일정 관리' 서비스를 직접 만들었나
+## 1. 왜 '가족 일정 관리' 서비스를 직접 만들었나
 
 세 아이를 키우다 보면 학교·유치원 가정통신문, 학급 알림장, 현장체험학습 안내문이 매주 쏟아집니다. 달력에 일정을 적어두더라도 정작 당일 아침이 되면 <strong>"오늘 반 티 입는 날이었나?"</strong>, <strong>"도시락이랑 돗자리는 어느 일정 준비물이었지?"</strong> 하며 허둥대기 일쑤입니다.
 
@@ -18,12 +18,12 @@ excerpt: "제미나이로 정리한 가정 통신문을 일정과 준비물로 �
 
 그래서 <strong>모든 데이터는 사용자의 브라우저(`localStorage`)에만 저장하면서, AI로 안내문을 구조화하고 일정과 준비물을 양방향으로 연결한 뒤 내 구글 캘린더로 바로 보낼 수 있는 '가족 일정 관리' 서비스([/planner/](/planner/))</strong>를 구축했습니다.
 
-> 🔗 <strong>서비스 바로가기</strong>: 상단 메뉴의 <strong>[실험 서비스 ➔ 📅 가족 일정 관리](/planner/)</strong>에서 회원가입이나 설치 없이 무료로 사용할 수 있습니다.<br />
-> 📦 <strong>오픈소스 저장소</strong>: Mac 24시간 가족 AI 홈 허브 및 시스템 키체인 연동 코드는 GitHub <strong>[seodaeya/family-hub-with-ai](https://github.com/seodaeya/family-hub-with-ai)</strong>에 공개되어 있습니다.
+> <strong>서비스 바로가기</strong>: 상단 메뉴의 <strong>[실험 서비스 ➔ 가족 일정 관리](/planner/)</strong>에서 회원가입이나 설치 없이 무료로 사용할 수 있습니다.<br />
+> <strong>오픈소스 저장소</strong>: Mac 24시간 가족 AI 홈 허브 및 시스템 키체인 연동 코드는 GitHub <strong>[seodaeya/family-hub-with-ai](https://github.com/seodaeya/family-hub-with-ai)</strong>에 공개되어 있습니다.
 
 ---
 
-## 🔗 2. '가족 일정 관리' 핵심 기능: AI 구조화와 양방향 연결 UX
+## 2. '가족 일정 관리' 핵심 기능: AI 구조화와 양방향 연결 UX
 
 <strong>가족 일정 관리([/planner/](/planner/))</strong>는 <strong>"안내문 붙여넣기 ➔ 일정·준비물 자동 분리 ➔ 양방향 연결·해제 ➔ 구글 캘린더 동기화 및 백업"</strong>의 흐름으로 동작합니다.
 
@@ -31,7 +31,7 @@ excerpt: "제미나이로 정리한 가정 통신문을 일정과 준비물로 �
 
 가정통신문이나 알림장 글을 <strong>[가져오기]</strong> 탭에 내장된 프롬프트와 함께 제미나이(Gemini)에 전달하면, 일정과 준비물·할 일·장보기 목록이 구조화된 JSON(또는 텍스트)으로 정리됩니다. 이를 복사해 붙여넣으면 일정(`events`)과 항목(`items`)을 자동으로 분리하고 관련 일정에 즉시 연결해 줍니다.
 
-### 2) 일정 ↔ 준비물·할 일 양방향(Bi-directional) 연결 및 해제
+### 2) 일정 준비물·할 일 양방향(Bi-directional) 연결 및 해제
 
 실제 사용하면서 가장 편리하도록 개선한 핵심 기능은 <strong>일정 화면과 할 일·준비물 화면 양쪽 어디서든 즉시 연결하고 끊을 수 있는 양방향 인터페이스</strong>입니다.
 
@@ -72,15 +72,15 @@ excerpt: "제미나이로 정리한 가정 통신문을 일정과 준비물로 �
 </div>
 
 - <strong>일정 화면에서 (Event ➔ Items)</strong>:
-  - 일정을 추가·수정하는 폼과 각 일정 카드 내부의 <strong>`🔗 연결된 준비물 · 할 일`</strong> 영역에서 연결된 항목을 바로 체크하거나 <strong>`연결 해제`</strong> 버튼으로 즉시 끊을 수 있습니다.
+  - 일정을 추가·수정하는 폼과 각 일정 카드 내부의 <strong>` 연결된 준비물 · 할 일`</strong> 영역에서 연결된 항목을 바로 체크하거나 <strong>`연결 해제`</strong> 버튼으로 즉시 끊을 수 있습니다.
   - <strong>`+ 기존 항목 연결`</strong> 드롭다운으로 미연결 항목(또는 다른 일정에 묶인 항목)을 가져와 연결할 수 있고, 하단의 <strong>인라인 빠른 추가 바</strong>에서 분류(`준비물` / `할 일` / `장보기`)와 마감일을 지정해 새 항목을 그 자리에서 바로 만들어 묶을 수 있습니다.
 - <strong>할 일·준비물 화면에서 (Item ➔ Event)</strong>:
-  - 각 항목에 표시되는 <strong>`🔗 일정 제목`</strong> 배지를 누르면 해당 일정으로 즉시 이동(<strong>`연결된 일정 보기 >`</strong>)하며, 배지 우측의 <strong>`✕`</strong> 버튼 하나로 수정 창을 열지 않고도 연결을 바로 해제할 수 있습니다.
+  - 각 항목에 표시되는 <strong>` 일정 제목`</strong> 배지를 누르면 해당 일정으로 즉시 이동(<strong>`연결된 일정 보기 >`</strong>)하며, 배지 우측의 <strong>`✕`</strong> 버튼 하나로 수정 창을 열지 않고도 연결을 바로 해제할 수 있습니다.
   - 연결되지 않은 독립 항목은 목록 행의 <strong>`+ 일정 연결`</strong> 셀렉트 박스에서 원클릭으로 원하는 일정에 연결됩니다.
 
 ---
 
-## ☁️ 3. Google Calendar API 활성화 과정 (Google Cloud Console)
+## 3. Google Calendar API 활성화 과정 (Google Cloud Console)
 
 정리한 가족 일정을 스마트폰 기본 캘린더나 가족 구글 캘린더에서 알림과 함께 받아보려면 <strong>Google Calendar API</strong>를 활성화해야 합니다. 제미나이 정리 문서([구글 캘린더 API 사용 설정 방법](https://share.gemini.google/PXvaIljL2HhB))와 실제 Google Cloud 콘솔 설정 화면을 기준으로 전체 활성화 절차를 정리합니다.
 
@@ -134,7 +134,7 @@ API를 활성화했다면 좌측 메뉴의 <strong>[OAuth consent screen(OAuth �
 
 ---
 
-## 🛠️ 4. 가족 일정 관리(`/planner/`)의 구글 캘린더 연동 아키텍처
+## 4. 가족 일정 관리(`/planner/`)의 구글 캘린더 연동 아키텍처
 
 블로그의 <strong>가족 일정 관리([/planner/](/planner/))</strong>는 별도의 백엔드 서버가 없는 정적(Static) 웹 서비스입니다. 서버나 데이터베이스 없이도 안전하게 구글 캘린더와 연동하기 위해 <strong>① 브라우저 직결 OAuth 2.0 자동 동기화</strong>와 <strong>② 로그인 없는 수동 링크·ICS 내보내기</strong>를 모두 지원하도록 설계했습니다.
 
@@ -213,14 +213,14 @@ export function buildEventDescription(event, items = []) {
   ```
 - <strong>GitHub Pages 배포 환경</strong>: GitHub 저장소의 <strong>[Settings ➔ Secrets and variables ➔ Actions ➔ Variables]</strong>에 `GOOGLE_CLIENT_ID` 변수를 등록하면 배포 워크플로가 빌드 시점에 `NEXT_PUBLIC_GOOGLE_CLIENT_ID`로 자동 주입합니다.
 
-> 💡 <strong>참고 (홈 허브 `우리집 AI`의 서비스 계정 + macOS 키체인 방식)</strong><br />
-> 집 안의 맥(Mac)에서 24시간 돌아가는 가족 허브 서버([seodaeya/family-hub-with-ai](https://github.com/seodaeya/family-hub-with-ai))에서는 브라우저 로그인 팝업 대신 <strong>서비스 계정(Service Account)</strong> 방식을 사용합니다. 이때는 발급받은 JSON 키를 디스크나 `.env`에 두지 않고 macOS 시스템 키체인(`/usr/bin/security` — `family-hub-google`)에 암호화 등록(`npm run google:setup`)한 뒤, Node.js 내장 `crypto`로 RS256 JWT를 직접 서명하고 `syncToken` 증분 Pull과 `If-Match`(`ETag`) 충돌 제어로 양방향 동기화를 수행합니다.
+> <strong>참고 (홈 허브 `우리집 AI`의 서비스 계정 + macOS 키체인 방식)</strong><br />
+>집 안의 맥(Mac)에서 24시간 돌아가는 가족 허브 서버([seodaeya/family-hub-with-ai](https://github.com/seodaeya/family-hub-with-ai))에서는 브라우저 로그인 팝업 대신 <strong>서비스 계정(Service Account)</strong> 방식을 사용합니다. 이때는 발급받은 JSON 키를 디스크나 `.env`에 두지 않고 macOS 시스템 키체인(`/usr/bin/security` — `family-hub-google`)에 암호화 등록(`npm run google:setup`)한 뒤, Node.js 내장 `crypto`로 RS256 JWT를 직접 서명하고 `syncToken` 증분 Pull과 `If-Match`(`ETag`) 충돌 제어로 양방향 동기화를 수행합니다.
 
 ---
 
-## ✅ 5. 요약 및 활용 팁
+## 5. 요약 및 활용 팁
 
-1. <strong>안내문 정리부터 준비물 연결까지 한곳에서</strong>: [<strong>📅 가족 일정 관리 (/planner/)</strong>](/planner/)에서 제미나이로 정리한 가정통신문을 붙여넣고, 일정 화면과 할 일·준비물 화면 양쪽에서 자유롭게 연결·해제하며 빠짐없이 챙길 수 있습니다.
+1. <strong>안내문 정리부터 준비물 연결까지 한곳에서</strong>: [<strong>가족 일정 관리 (/planner/)</strong>](/planner/)에서 제미나이로 정리한 가정통신문을 붙여넣고, 일정 화면과 할 일·준비물 화면 양쪽에서 자유롭게 연결·해제하며 빠짐없이 챙길 수 있습니다.
 2. <strong>구글 캘린더에 준비물까지 함께 전송</strong>: 일정에 연결해 둔 준비물·할 일 목록이 구글 캘린더 일정 설명란에 자동으로 포함되어, 스마트폰 기본 달력 알림만 열어도 챙겨야 할 준비물을 즉시 확인할 수 있습니다.
 3. <strong>3단계 연동 옵션 지원</strong>:
    - <strong>구글 OAuth 연결 (`[구글]` 탭)</strong>: `우리집 AI` 전용 보조 캘린더에 원클릭 생성·수정 동기화

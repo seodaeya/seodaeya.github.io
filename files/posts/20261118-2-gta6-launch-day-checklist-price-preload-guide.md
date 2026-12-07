@@ -7,17 +7,17 @@ image: "/images/gta6_launch_day_checklist_thumbnail.jpg"
 tags: ["GTA6", "GTA6출시", "GTA6가격", "PS5", "XboxSeriesX", "사전다운로드", "게임가이드"]
 ---
 
-> <strong>이 글의 위치</strong>: GTA 6(그랜드 테프트 오토 VI)가 <strong>2026년 11월 19일 0시(한국 시간)</strong> 출시됩니다. 출시 하루 전인 11월 18일 리뷰가 풀렸고, 사전 다운로드는 이미 시작됐습니다. 이 글은 <strong>"지금 사도 되는지"</strong>와 <strong>"출시 당일 무엇을 확인해야 하는지"</strong>만 다룹니다.
+><strong>이 글의 위치</strong>: GTA 6(그랜드 테프트 오토 VI)가 <strong>2026년 11월 19일 0시(한국 시간)</strong> 출시됩니다. 출시 하루 전인 11월 18일 리뷰가 풀렸고, 사전 다운로드는 이미 시작됐습니다. 이 글은 <strong>"지금 사도 되는지"</strong>와 <strong>"출시 당일 무엇을 확인해야 하는지"</strong>만 다룹니다.
 
-> <strong>3줄 요약</strong>
+><strong>3줄 요약</strong>
 >
-> 1. <strong>일정</strong>: 11월 19일 0시(한국 시간) PS5·Xbox Series X|S 동시 출시. 두 플랫폼 모두 자정 해금이고, 사전 다운로드는 11월 10일부터 열렸습니다. 필요 공간은 최대 212GB입니다.
-> 2. <strong>가격</strong>: 한국 스토어 기준 스탠다드 89,800원, 얼티밋 112,800원, 얼티밋 업그레이드 23,000원. 사전 주문 혜택은 빈티지 바이스 시티 팩과 GTA+ 1개월입니다.
-> 3. <strong>판단</strong>: 리뷰는 메타크리틱 99점(11월 18일, 146개 기준)이지만 <strong>싱글 플레이 전용</strong>이고 두 콘솔 모두 <strong>30fps 목표</strong>입니다. PC 버전은 아직 공식 발표가 없습니다.
+>1. <strong>일정</strong>: 11월 19일 0시(한국 시간) PS5·Xbox Series X|S 동시 출시. 두 플랫폼 모두 자정 해금이고, 사전 다운로드는 11월 10일부터 열렸습니다. 필요 공간은 최대 212GB입니다.
+>2. <strong>가격</strong>: 한국 스토어 기준 스탠다드 89,800원, 얼티밋 112,800원, 얼티밋 업그레이드 23,000원. 사전 주문 혜택은 빈티지 바이스 시티 팩과 GTA+ 1개월입니다.
+>3. <strong>판단</strong>: 리뷰는 메타크리틱 99점(11월 18일, 146개 기준)이지만 <strong>싱글 플레이 전용</strong>이고 두 콘솔 모두 <strong>30fps 목표</strong>입니다. PC 버전은 아직 공식 발표가 없습니다.
 
 ---
 
-## 🔥 1. 출시 전날, 지금 상황은?
+## 1. 출시 전날, 지금 상황은?
 
 가장 먼저 확인할 것은 세 가지입니다. <strong>19일 0시에 열린다</strong>, <strong>리뷰는 좋다</strong>, <strong>미리 받아둘 수 있다</strong>입니다.
 
@@ -36,11 +36,11 @@ tags: ["GTA6", "GTA6출시", "GTA6가격", "PS5", "XboxSeriesX", "사전다운�
 | 온라인 | 출시 시점은 싱글 플레이 경험 |
 | 성능 | 두 콘솔 모두 30fps 목표 |
 
-> <strong>시간 표기 주의</strong>: PS 스토어 얼티밋 에디션 페이지에는 출시 시각이 UTC로 표기돼 <strong>2026년 11월 18일 15:00 UTC</strong>로 보입니다. 이는 한국 시간으로 <strong>11월 19일 0시</strong>와 같은 순간입니다. 날짜만 보고 "하루 먼저 나온다"고 오해하지 마세요.
+><strong>시간 표기 주의</strong>: PS 스토어 얼티밋 에디션 페이지에는 출시 시각이 UTC로 표기돼 <strong>2026년 11월 18일 15:00 UTC</strong>로 보입니다. 이는 한국 시간으로 <strong>11월 19일 0시</strong>와 같은 순간입니다. 날짜만 보고 "하루 먼저 나온다"고 오해하지 마세요.
 
 ---
 
-## 🎮 2. 지금 사도 될까? 30초 판단
+## 2. 지금 사도 될까? 30초 판단
 
 리뷰 점수만 보면 지금 사는 쪽이 자연스럽습니다. 다만 GTA 6는 <strong>기존 GTA 온라인과 결이 다른 게임</strong>이라, 기대하는 것이 무엇인지에 따라 판단이 갈립니다.
 
@@ -67,7 +67,7 @@ flowchart TD
 
 ---
 
-## 💳 3. 가격과 에디션: 23,000원의 차이
+## 3. 가격과 에디션: 23,000원의 차이
 
 한국에서는 PS 스토어와 Xbox 스토어 가격이 같습니다. 락스타가 안내하는 에디션은 두 가지입니다.
 
@@ -91,7 +91,7 @@ flowchart TD
 
 중요한 점은 이 보너스가 <strong>스토리 챕터마다 하나씩 해금</strong>된다는 것입니다. 결제 직후 모든 차량과 의상을 바로 쓰는 방식이 아닙니다. 본편만 깔끔하게 즐길 생각이라면 스탠다드로 충분하고, 차량 개조와 꾸미기에 시간을 쓸 사람이라면 23,000원 차이는 크지 않습니다.
 
-> <strong>업그레이드 주의</strong>: 나중에 얼티밋으로 올리는 것 자체는 가능합니다. 다만 스탠다드를 사면서 받는 <strong>GTA+ 1개월과 빈티지 바이스 시티 팩 혜택에 얼티밋 업그레이드가 포함되지는 않습니다</strong>. 얼티밋 콘텐츠는 업그레이드를 따로 구매해야 합니다.
+><strong>업그레이드 주의</strong>: 나중에 얼티밋으로 올리는 것 자체는 가능합니다. 다만 스탠다드를 사면서 받는 <strong>GTA+ 1개월과 빈티지 바이스 시티 팩 혜택에 얼티밋 업그레이드가 포함되지는 않습니다</strong>. 얼티밋 콘텐츠는 업그레이드를 따로 구매해야 합니다.
 
 ### 사전 주문 혜택과 마감 시점
 
@@ -101,7 +101,7 @@ flowchart TD
 
 ---
 
-## 💾 4. 출시 당일 체크리스트
+## 4. 출시 당일 체크리스트
 
 ### 1) 저장 공간 212GB 확보
 
@@ -132,7 +132,7 @@ flowchart TD
 
 Xbox 클라우드 스트리밍은 미국 동부 시간 기준 11월 19일 오전 1시에 시작합니다. 한국 시간으로는 <strong>오후 3시</strong>입니다. 콘솔에서 직접 하는 게 아니라면 이 시각을 기준으로 계획을 세우세요. 클라우드에서는 Xbox Series S 그래픽 설정이 적용됩니다.
 
-> <strong>0시 정각에 실행이 안 될 때</strong>: 자정이 지났는데도 잠금 아이콘이 풀리지 않으면 PS5는 <strong>설정 → 사용자 및 계정 → 기타 → 라이선스 복원</strong>을 실행하거나 콘솔을 완전히 재부팅하면 즉시 해금됩니다. Day 1 패치가 있을 수 있으므로 자정 직전 네트워크 연결 상태도 확인해 두세요.
+><strong>0시 정각에 실행이 안 될 때</strong>: 자정이 지났는데도 잠금 아이콘이 풀리지 않으면 PS5는 <strong>설정 → 사용자 및 계정 → 기타 → 라이선스 복원</strong>을 실행하거나 콘솔을 완전히 재부팅하면 즉시 해금됩니다. Day 1 패치가 있을 수 있으므로 자정 직전 네트워크 연결 상태도 확인해 두세요.
 
 ### 5) GTA+ 1개월, 자동 갱신을 확인
 
@@ -156,7 +156,7 @@ PS 스토어와 락스타 스토어는 한국어 지원을 명시하고 있습�
 
 ---
 
-## 🖥️ 5. PS5 vs Xbox: 어디서 사나
+## 5. PS5 vs Xbox: 어디서 사나
 
 가격이 같으므로 결정 기준은 <strong>가지고 있는 기기와 부가 기능</strong>입니다. 두 콘솔 모두 30fps가 목표라는 점은 먼저 감안해야 합니다.
 
@@ -176,7 +176,7 @@ PS 스토어와 락스타 스토어는 한국어 지원을 명시하고 있습�
 
 ---
 
-## ❓ 6. 확정된 것과 아직 아닌 것
+## 6. 확정된 것과 아직 아닌 것
 
 출시 전날에는 확인된 사실과 루머가 섞이기 쉽습니다. 이 글에 없는 판매량·점유율 숫자는 대부분 <strong>추정</strong>으로 봐야 합니다.
 
@@ -203,7 +203,7 @@ GTA 5가 2013년 9월에 나왔으니, 이번 작품까지 <strong>13년</strong
 
 ---
 
-## 🧭 7. 정리
+## 7. 정리
 
 - <strong>지금 살 사람</strong>: PS5·Xbox가 있고, 싱글 플레이 스토리와 세계 탐험을 기대하며, 212GB를 확보할 수 있는 경우. 리뷰 99점은 구매 판단에 충분한 근거입니다.
 - <strong>기다릴 사람</strong>: PC만 있는 경우, 온라인·멀티플레이를 기대하는 경우, 60fps를 중시하는 경우. 세 가지 모두 현재 공식 정보로는 충족되지 않습니다.
@@ -213,19 +213,19 @@ GTA 6는 19일 0시에 열립니다. 에디션 선택과 사전 다운로드만 
 
 ---
 
-> <strong>기준 안내</strong>: 2026년 11월 18일 오후(한국 시간) 확인 기준입니다. 가격과 해금 시각은 플랫폼·지역·스토어 정책에 따라 달라질 수 있고, 리뷰 점수는 집계가 늘면서 변동될 수 있습니다. PC 버전과 온라인 모드 계획은 공식 발표가 나오면 다시 확인해야 합니다.
+><strong>기준 안내</strong>: 2026년 11월 18일 오후(한국 시간) 확인 기준입니다. 가격과 해금 시각은 플랫폼·지역·스토어 정책에 따라 달라질 수 있고, 리뷰 점수는 집계가 늘면서 변동될 수 있습니다. PC 버전과 온라인 모드 계획은 공식 발표가 나오면 다시 확인해야 합니다.
 >
-> <strong>참고 자료</strong>
+><strong>참고 자료</strong>
 >
-> - [Rockstar Support — GTA VI 지역별 사전 다운로드·출시 시각](https://support.rockstargames.com/articles/29jV3Cv2cCgvwM1XgtMO5o/grand-theft-auto-vi-regional-pre-load-and-release-times-on-playstation-5-and-xbox-series-x-or-s)
-> - [Rockstar Support — GTA VI Pre-Load FAQ](https://support.rockstargames.com/articles/7nPqOA2uCbpEQHXx7KVrYd/grand-theft-auto-vi-pre-load-faq)
-> - [Rockstar Newswire — Pre-Load Grand Theft Auto VI Now (2026.11.10)](https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now)
-> - [Rockstar Newswire — GTA VI, 2026년 11월 19일 출시 (2025.11.6)](https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026)
-> - [Rockstar Newswire — GTA VI, 2026년 5월 26일로 연기 (2025.5.2)](https://www.rockstargames.com/newswire/article/258aa538o412ok/grand-theft-auto-vi-is-now-coming-may-26-2026)
-> - [Rockstar Newswire — GTA VI 트레일러 1 (2023.12.5)](https://www.rockstargames.com/newswire/article/8978kok9385a82/grand-theft-auto-vi-watch-trailer-1-now/)
-> - [PS Store 한국 — GTA VI 스탠다드 에디션](https://store.playstation.com/ko-kr/product/EP1004-PPSA01547_00-GTAVISTANDARD001)
-> - [PS Store 한국 — GTA VI 얼티밋 에디션](https://store.playstation.com/ko-kr/product/EP1004-PPSA01547_00-GTAVIULTIMATE001)
-> - [Xbox 스토어 한국 — GTA VI](https://www.xbox.com/ko-kr/games/store/grand-theft-auto-vi/9P3H4968GRSM)
-> - [Xbox Wire — GTA VI, Xbox 클라우드 게이밍으로 출시 (2026.11.10)](https://news.xbox.com/en-us/2026/11/10/grand-theft-auto-6-comes-to-xbox-cloud-gaming-november-19/)
-> - [Metacritic — Grand Theft Auto VI](https://www.metacritic.com/game/grand-theft-auto-vi/)
-> - [관련 카테고리: Lifestyle & Tech](/categories/)
+>- [Rockstar Support — GTA VI 지역별 사전 다운로드·출시 시각](https://support.rockstargames.com/articles/29jV3Cv2cCgvwM1XgtMO5o/grand-theft-auto-vi-regional-pre-load-and-release-times-on-playstation-5-and-xbox-series-x-or-s)
+>- [Rockstar Support — GTA VI Pre-Load FAQ](https://support.rockstargames.com/articles/7nPqOA2uCbpEQHXx7KVrYd/grand-theft-auto-vi-pre-load-faq)
+>- [Rockstar Newswire — Pre-Load Grand Theft Auto VI Now (2026.11.10)](https://www.rockstargames.com/newswire/article/89834o94713o21/pre-load-grand-theft-auto-vi-now)
+>- [Rockstar Newswire — GTA VI, 2026년 11월 19일 출시 (2025.11.6)](https://www.rockstargames.com/newswire/article/ak3ak31a49a221/grand-theft-auto-vi-is-now-set-to-launch-november-19-2026)
+>- [Rockstar Newswire — GTA VI, 2026년 5월 26일로 연기 (2025.5.2)](https://www.rockstargames.com/newswire/article/258aa538o412ok/grand-theft-auto-vi-is-now-coming-may-26-2026)
+>- [Rockstar Newswire — GTA VI 트레일러 1 (2023.12.5)](https://www.rockstargames.com/newswire/article/8978kok9385a82/grand-theft-auto-vi-watch-trailer-1-now/)
+>- [PS Store 한국 — GTA VI 스탠다드 에디션](https://store.playstation.com/ko-kr/product/EP1004-PPSA01547_00-GTAVISTANDARD001)
+>- [PS Store 한국 — GTA VI 얼티밋 에디션](https://store.playstation.com/ko-kr/product/EP1004-PPSA01547_00-GTAVIULTIMATE001)
+>- [Xbox 스토어 한국 — GTA VI](https://www.xbox.com/ko-kr/games/store/grand-theft-auto-vi/9P3H4968GRSM)
+>- [Xbox Wire — GTA VI, Xbox 클라우드 게이밍으로 출시 (2026.11.10)](https://news.xbox.com/en-us/2026/11/10/grand-theft-auto-6-comes-to-xbox-cloud-gaming-november-19/)
+>- [Metacritic — Grand Theft Auto VI](https://www.metacritic.com/game/grand-theft-auto-vi/)
+>- [관련 카테고리: Lifestyle & Tech](/categories/)

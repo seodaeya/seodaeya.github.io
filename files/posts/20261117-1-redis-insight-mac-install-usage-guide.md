@@ -7,17 +7,17 @@ image: "/images/redis_insight_mac_install_usage_thumbnail.jpg"
 tags: ["Redis", "RedisInsight", "Mac", "Database", "GUI", "Caching", "DevOps", "Troubleshooting"]
 ---
 
-> <strong>이 글의 위치</strong>: 앞서 [트래픽 급증 시 DB 병목 해결기: Spring Boot + Lettuce Redis 캐싱](/posts/20260825-1-spring-boot-lettuce-redis-caching-traffic-bottleneck/)에서 인메모리 캐싱 아키텍처를 다뤘다면, 이 글은 <strong>실제 Redis 내부의 키·TTL·메모리·슬로우 쿼리를 눈으로 확인하고 진단하는 공식 GUI 도구(Redis Insight)</strong>의 설치와 실전 사용법을 정리합니다.
+><strong>이 글의 위치</strong>: 앞서 [트래픽 급증 시 DB 병목 해결기: Spring Boot + Lettuce Redis 캐싱](/posts/20260825-1-spring-boot-lettuce-redis-caching-traffic-bottleneck/)에서 인메모리 캐싱 아키텍처를 다뤘다면, 이 글은 <strong>실제 Redis 내부의 키·TTL·메모리·슬로우 쿼리를 눈으로 확인하고 진단하는 공식 GUI 도구(Redis Insight)</strong>의 설치와 실전 사용법을 정리합니다.
 
-> <strong>3줄 요약</strong>
+><strong>3줄 요약</strong>
 >
-> 1. <strong>Redis Insight</strong>는 Redis 공식 무료 GUI 클라이언트로, Mac에서는 `brew install --cask redis-insight` 한 줄로 설치·업데이트할 수 있습니다.
-> 2. 단순 키 조회(Browser)를 넘어 <strong>Workbench(자동완성 CLI), 실시간 Profiler, Slowlog, Memory Analysis</strong>를 한 화면에서 제공해 운영 트러블슈팅 시간을 크게 줄여줍니다.
-> 3. 프로덕션 환경에 연결할 때는 <strong>SSH 터널링·TLS</strong>를 적용하고, MONITOR 기반 실시간 Profiler는 서버 부하를 유발할 수 있으므로 짧은 시간만 제한적으로 사용해야 합니다.
+>1. <strong>Redis Insight</strong>는 Redis 공식 무료 GUI 클라이언트로, Mac에서는 `brew install --cask redis-insight` 한 줄로 설치·업데이트할 수 있습니다.
+>2. 단순 키 조회(Browser)를 넘어 <strong>Workbench(자동완성 CLI), 실시간 Profiler, Slowlog, Memory Analysis</strong>를 한 화면에서 제공해 운영 트러블슈팅 시간을 크게 줄여줍니다.
+>3. 프로덕션 환경에 연결할 때는 <strong>SSH 터널링·TLS</strong>를 적용하고, MONITOR 기반 실시간 Profiler는 서버 부하를 유발할 수 있으므로 짧은 시간만 제한적으로 사용해야 합니다.
 
 ---
 
-## 🔍 1. Redis Insight가 필요한 이유 (`redis-cli`의 한계)
+## 1. Redis Insight가 필요한 이유 (`redis-cli`의 한계)
 
 터미널에서 `redis-cli`로 간단한 GET·SET·INFO를 치는 것은 빠릅니다. 하지만 실제 백엔드 서비스를 운영하다 보면 CLI만으로는 답답한 순간이 반드시 찾아옵니다.
 
@@ -29,7 +29,7 @@ tags: ["Redis", "RedisInsight", "Mac", "Database", "GUI", "Caching", "DevOps", "
 
 ---
 
-## 💻 2. Redis Insight 다운로드 및 설치 (Mac · Windows · Docker)
+## 2. Redis Insight 다운로드 및 설치 (Mac · Windows · Docker)
 
 ### 1) macOS 설치 방법 (Homebrew 추천)
 
@@ -43,7 +43,7 @@ brew install --cask redis-insight
 brew upgrade --cask redis-insight
 ```
 
-> <strong>참고</strong>: Homebrew Cask는 macOS 12(Monterey) 이상을 요구합니다. 공식 문서 기준 지원 OS는 macOS 10.15 이상이므로, 그보다 오래된 맥에서는 DMG를 직접 받아야 합니다. 또한 Cask 버전은 GitHub 릴리스보다 늦게 따라오는 경우가 있습니다(2026년 11월 17일 기준 GitHub 최신 3.10.0, Cask 3.8.0). 최신 기능이 필요하면 DMG를 쓰는 편이 빠릅니다.
+><strong>참고</strong>: Homebrew Cask는 macOS 12(Monterey) 이상을 요구합니다. 공식 문서 기준 지원 OS는 macOS 10.15 이상이므로, 그보다 오래된 맥에서는 DMG를 직접 받아야 합니다. 또한 Cask 버전은 GitHub 릴리스보다 늦게 따라오는 경우가 있습니다(2026년 11월 17일 기준 GitHub 최신 3.10.0, Cask 3.8.0). 최신 기능이 필요하면 DMG를 쓰는 편이 빠릅니다.
 
 Homebrew를 쓰지 않는 경우 아래 공식 경로에서도 직접 내려받을 수 있습니다.
 - <strong>공식 웹사이트</strong>: [redis.io/insight](https://redis.io/insight/)
@@ -75,7 +75,7 @@ docker run -d --name redisinsight -p 5540:5540 \
 
 ---
 
-## 🔐 3. 첫 데이터베이스 연결 및 실무 보안 설정
+## 3. 첫 데이터베이스 연결 및 실무 보안 설정
 
 설치 후 앱을 실행하고 <strong>Add Redis Database</strong>를 클릭하면 연결 설정 화면이 나옵니다.
 
@@ -87,22 +87,22 @@ docker run -d --name redisinsight -p 5540:5540 \
 | <strong>Use TLS</strong> | OFF | <strong>ON</strong> (외부/클라우드 연결 시 암호화 필수) |
 | <strong>Use SSH Tunnel</strong> | OFF | <strong>ON</strong> (Bastion 호스트 경유 접속 시 필수) |
 
-> ⚠️ <strong>운영 DB 연결 시 보안 체크리스트</strong><br />
-> 프로덕션 Redis를 로컬 PC의 Redis Insight에 직접 여는 것은 피해야 합니다. 반드시 <strong>SSH 터널링(Bastion)</strong>을 거치고, 단순 모니터링·조회 목적이라면 ACL에서 쓰기와 위험 명령이 제거된 <strong>Read-Only 계정</strong>으로 연결하는 것이 안전합니다.
+> <strong>운영 DB 연결 시 보안 체크리스트</strong><br />
+>프로덕션 Redis를 로컬 PC의 Redis Insight에 직접 여는 것은 피해야 합니다. 반드시 <strong>SSH 터널링(Bastion)</strong>을 거치고, 단순 모니터링·조회 목적이라면 ACL에서 쓰기와 위험 명령이 제거된 <strong>Read-Only 계정</strong>으로 연결하는 것이 안전합니다.
 >
-> ```bash
-> # Redis 6+ ACL: 읽기 전용 + 위험 명령 회수
-> ACL SETUSER insight-ro on >강력한비밀번호 allkeys \
->   +@read -@write -monitor -flushall -flushdb -config -shutdown
-> ```
+>```bash
+># Redis 6+ ACL: 읽기 전용 + 위험 명령 회수
+>ACL SETUSER insight-ro on >강력한비밀번호 allkeys \
+> +@read -@write -monitor -flushall -flushdb -config -shutdown
+>```
 >
-> `+`는 권한 <strong>부여</strong>, `-`는 <strong>회수</strong>입니다. +@write가 아니라 -@write로 써야 읽기 전용이 되고, MONITOR(@admin·@dangerous 계열)나 FLUSHALL·CONFIG는 별도로 회수해야 합니다. Profiler를 꼭 써야 한다면 +monitor를 잠깐 열었다가 확인 직후 다시 닫으세요. allkeys는 모든 키 접근을 뜻하므로, 운영에서는 이 자리에 필요한 프리픽스 패턴만 지정해 피해 범위를 줄이는 편이 좋습니다.
+>`+`는 권한 <strong>부여</strong>, `-`는 <strong>회수</strong>입니다. +@write가 아니라 -@write로 써야 읽기 전용이 되고, MONITOR(@admin·@dangerous 계열)나 FLUSHALL·CONFIG는 별도로 회수해야 합니다. Profiler를 꼭 써야 한다면 +monitor를 잠깐 열었다가 확인 직후 다시 닫으세요. allkeys는 모든 키 접근을 뜻하므로, 운영에서는 이 자리에 필요한 프리픽스 패턴만 지정해 피해 범위를 줄이는 편이 좋습니다.
 
-> 🔒 <strong>연결 정보 저장 주의</strong>: Redis Insight는 등록한 호스트·계정 정보를 로컬 프로필에 저장합니다. 공용 PC나 공유 계정에서는 비밀번호 저장 옵션을 끄고, 퇴사·장비 교체 시 프로필을 삭제하는 편이 안전합니다.
+> <strong>연결 정보 저장 주의</strong>: Redis Insight는 등록한 호스트·계정 정보를 로컬 프로필에 저장합니다. 공용 PC나 공유 계정에서는 비밀번호 저장 옵션을 끄고, 퇴사·장비 교체 시 프로필을 삭제하는 편이 안전합니다.
 
 ---
 
-## 🛠️ 4. 실무 핵심 사용법 5가지
+## 4. 실무 핵심 사용법 5가지
 
 단순한 키 조회를 넘어 트러블슈팅에 바로 쓰이는 5가지 핵심 기능입니다.
 
@@ -152,7 +152,7 @@ SLOWLOG GET 10                        # 최근 10건 조회
 
 ---
 
-## ❓ 5. 자주 겪는 문제 (FAQ)
+## 5. 자주 겪는 문제 (FAQ)
 
 <strong>Q1. 연결 테스트가 계속 실패합니다.</strong><br />
 호스트·포트가 맞는지, 서버의 bind 설정과 방화벽(보안 그룹)이 열려 있는지부터 확인합니다. 클라우드 Redis라면 <strong>Use TLS</strong>를 켜야 하고, Redis 6 이상에서 ACL 사용자를 쓰는 경우 <strong>Username</strong>을 비우면 `default` 사용자로 인증을 시도합니다.
@@ -168,7 +168,7 @@ SLOWLOG GET 10                        # 최근 10건 조회
 
 ---
 
-## 🧭 6. 정리
+## 6. 정리
 
 인메모리 캐싱은 DB 부하를 획기적으로 줄여주지만, 반대로 <strong>만료되지 않은 키(TTL 누락), 거대 키(Big Key), 무거운 O(N) 명령어</strong>가 쌓이면 Redis 자체가 새로운 병목이 됩니다.
 
@@ -177,16 +177,16 @@ SLOWLOG GET 10                        # 최근 10건 조회
 
 ---
 
-> <strong>버전 기준</strong>: 2026년 11월 17일 확인. Redis Insight GitHub 최신 릴리스 3.10.0, Homebrew Cask 3.8.0, 공식 지원 OS는 macOS 10.15 이상(Cask는 macOS 12 이상)입니다. 화면 명칭과 일부 기능은 버전에 따라 다를 수 있으며, MONITOR·Slowlog 수치는 Redis 공식 문서를 기준으로 했습니다.
+><strong>버전 기준</strong>: 2026년 11월 17일 확인. Redis Insight GitHub 최신 릴리스 3.10.0, Homebrew Cask 3.8.0, 공식 지원 OS는 macOS 10.15 이상(Cask는 macOS 12 이상)입니다. 화면 명칭과 일부 기능은 버전에 따라 다를 수 있으며, MONITOR·Slowlog 수치는 Redis 공식 문서를 기준으로 했습니다.
 
-> <strong>참고 자료</strong>
+><strong>참고 자료</strong>
 >
-> - [Redis Insight 공식 페이지](https://redis.io/insight/)
-> - [Redis Insight 공식 문서 (Docs)](https://redis.io/docs/latest/operate/redisinsight/)
-> - [Redis Insight — Install on Docker (5540 포트·볼륨)](https://redis.io/docs/latest/operate/redisinsight/install/install-on-docker/)
-> - [Redis Insight — Install on desktop (지원 OS·배포 채널)](https://redis.io/docs/latest/operate/redisinsight/install/install-on-desktop/)
-> - [Redis — MONITOR 명령과 처리량 비용](https://redis.io/docs/latest/commands/monitor/)
-> - [Redis — SLOWLOG GET](https://redis.io/docs/latest/commands/slowlog-get/)
-> - [GitHub — RedisInsight Releases (DMG·EXE 자산)](https://github.com/redis/RedisInsight/releases)
-> - [Homebrew Formulae — redis-insight](https://formulae.brew.sh/cask/redis-insight)
-> - [이전 글: 트래픽 급증 시 DB 병목 해결기: Spring Boot + Lettuce Redis 캐싱](/posts/20260825-1-spring-boot-lettuce-redis-caching-traffic-bottleneck/)
+>- [Redis Insight 공식 페이지](https://redis.io/insight/)
+>- [Redis Insight 공식 문서 (Docs)](https://redis.io/docs/latest/operate/redisinsight/)
+>- [Redis Insight — Install on Docker (5540 포트·볼륨)](https://redis.io/docs/latest/operate/redisinsight/install/install-on-docker/)
+>- [Redis Insight — Install on desktop (지원 OS·배포 채널)](https://redis.io/docs/latest/operate/redisinsight/install/install-on-desktop/)
+>- [Redis — MONITOR 명령과 처리량 비용](https://redis.io/docs/latest/commands/monitor/)
+>- [Redis — SLOWLOG GET](https://redis.io/docs/latest/commands/slowlog-get/)
+>- [GitHub — RedisInsight Releases (DMG·EXE 자산)](https://github.com/redis/RedisInsight/releases)
+>- [Homebrew Formulae — redis-insight](https://formulae.brew.sh/cask/redis-insight)
+>- [이전 글: 트래픽 급증 시 DB 병목 해결기: Spring Boot + Lettuce Redis 캐싱](/posts/20260825-1-spring-boot-lettuce-redis-caching-traffic-bottleneck/)

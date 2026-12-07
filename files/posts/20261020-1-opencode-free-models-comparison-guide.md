@@ -7,7 +7,7 @@ tags: ["OpenCode", "FreeAI", "DeepSeek", "GLM", "MiniMax", "Nemotron", "CodingAg
 excerpt: "OpenCode에서 무료로 쓸 수 있는 9개 모델을 컨텍스트·출력 한도, 코딩 성능, 멀티모달 지원, 데이터 정책 기준으로 비교합니다. 2026년 10월 OpenCode Data 실사용량과 상황별 선택법까지 한 번에 정리했습니다."
 ---
 
-## 🚀 1. 무료 모델 9종, 지금 다시 정리하는 이유
+## 1. 무료 모델 9종, 지금 다시 정리하는 이유
 
 OpenCode의 무료 모델 라인업은 고정되어 있지 않습니다. 어떤 모델은 조용히 사라지고, 어떤 모델은 이름만 남은 채 유료로 전환됩니다. 실제로 [<strong>지난 글(OpenCode Muse Spark 1.3 무료 종료: 과금 함정과 대안)</strong>](/posts/20261017-1-opencode-muse-spark-free-model-configuration-guide/)에서 다룬 것처럼, 2026년 10월 초까지 무료로 제공되던 `Muse Spark 1.3 Contributor Free`는 무료 엔드포인트가 종료되어 현재 사용할 수 없고 UI에는 유료 모델만 남아 있습니다. 무료 모델을 고를 때는 <strong>“지금 이 모델이 정말 무료인가”</strong>와 <strong>“내 작업에 맞는가”</strong>를 함께 확인해야 합니다.
 
@@ -34,12 +34,12 @@ OpenCode 공식 문서와 실시간 카탈로그(`opencode models`)에는 이외
 - <strong>실사용량</strong>: OpenCode Data의 최근 7일 토큰 사용량. 무료와 유료 변형이 합산된 값입니다.
 - <strong>데이터 정책</strong>: OpenCode 공식 문서(`Console Models — Privacy`)의 무료 모델 고지 기준.
 
-> 📌 <strong>먼저 기억할 것</strong><br />
-> 무료 모델은 “토큰 비용이 0원”일 뿐, “무제한”이나 “무조건 안전”이 아닙니다. 민감한 코드일수록 모델의 데이터 정책을 먼저 확인하세요.
+> <strong>먼저 기억할 것</strong><br />
+>무료 모델은 “토큰 비용이 0원”일 뿐, “무제한”이나 “무조건 안전”이 아닙니다. 민감한 코드일수록 모델의 데이터 정책을 먼저 확인하세요.
 
 ---
 
-## 📊 2. 한눈에 보는 9종 비교
+## 2. 한눈에 보는 9종 비교
 
 | 모델 (설정 ID) | 문맥 / 출력 | 강점 | 약점 | 추천 용도 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -55,12 +55,12 @@ OpenCode 공식 문서와 실시간 카탈로그(`opencode models`)에는 이외
 
 모델 ID는 TUI에서 `/models` 또는 터미널에서 `opencode models opencode` 명령어로 확인할 수 있습니다. 설정 파일(`opencode.jsonc`)이나 CLI 실행 시 위 표의 `opencode/<모델 ID>` 문자열을 그대로 복사해 넣으면 됩니다.
 
-> ⚠️ <strong>수치 해석 주의</strong><br />
-> DeepSeek·GLM·MiMo는 원 제공사 기준 1M 문맥을 지원하지만, OpenCode 무료 엔드포인트에서는 200K로 표시됩니다. 반대로 LongCat·Beam·MiniMax·Nemotron Ultra·Super VL은 OpenCode에서도 1M급 문맥을 제공합니다. 실제 요청 전에는 `/models`의 표시를 한 번 더 확인하세요.
+> <strong>수치 해석 주의</strong><br />
+>DeepSeek·GLM·MiMo는 원 제공사 기준 1M 문맥을 지원하지만, OpenCode 무료 엔드포인트에서는 200K로 표시됩니다. 반대로 LongCat·Beam·MiniMax·Nemotron Ultra·Super VL은 OpenCode에서도 1M급 문맥을 제공합니다. 실제 요청 전에는 `/models`의 표시를 한 번 더 확인하세요.
 
 ---
 
-## 🔍 3. 코딩 성능: DeepSeek vs GLM vs MiMo
+## 3. 코딩 성능: DeepSeek vs GLM vs MiMo
 
 코딩 에이전트의 메인 모델로 쓸 수 있는 후보는 크게 세 개입니다. <strong>DeepSeek V4.1 Flash</strong>, <strong>GLM-5.3-Flash</strong>, <strong>MiMo-V2.6-Flash</strong>입니다.
 
@@ -72,7 +72,7 @@ OpenCode 공식 문서와 실시간 카탈로그(`opencode models`)에는 이외
 | OSWorld-Verified | 공개 수치 없음 | 공개 수치 없음 | 80.8 |
 | 특징 | 코드 추론·알고리즘 최상위 | 균형·멀티모달·프론트엔드 | 옴니모달·에이전트 자동화 |
 
-> 위 수치는 각 제공사 모델 카드와 공개 벤치마크를 정리한 값입니다. 측정 조건과 하네스가 다르므로 절대적인 순위로 단정하지 마세요.
+>위 수치는 각 제공사 모델 카드와 공개 벤치마크를 정리한 값입니다. 측정 조건과 하네스가 다르므로 절대적인 순위로 단정하지 마세요.
 
 ### 1) DeepSeek V4.1 Flash Free — 가장 똑똑하지만, 최신 지식은 약점
 
@@ -103,7 +103,7 @@ MiMo-V2.6-Flash는 309B MoE에 15B를 활성화하는 모델로, DeepSWE 67.9, T
 
 ---
 
-## 🧠 4. 1M 장문 사용량: LongCat vs Beam vs MiniMax
+## 4. 1M 장문 사용량: LongCat vs Beam vs MiniMax
 
 문맥 길이만 보면 <strong>LongCat 2.5 Preview</strong>, <strong>Beam Free</strong>, <strong>MiniMax M3.1 Flash</strong>가 눈에 띕니다. 셋 다 1M 문맥을 제공하지만, 성격은 완전히 다릅니다.
 
@@ -125,12 +125,12 @@ MiniMax M3.1 Flash는 1M 문맥과 <strong>512K 출력</strong>을 제공합니�
 
 반면 코딩 일관성은 GLM이나 DeepSeek보다 낮은 편입니다. 독립 평가에서 KingBench 66.25, Artificial Analysis Intelligence Index 42\~43(측정 버전에 따라 차이)을 기록했습니다. 512K 출력은 매력적이지만 생성 시간이 길고, 중간에 방향을 잃을 가능성도 있습니다. <strong>“긴 출력이 필요한 작업”에 한정해 쓰는 것이 좋습니다.</strong>
 
-> 💡 <strong>1M 문맥의 함정</strong><br />
-> 문맥이 길다고 해서 모든 내용을 정확히 기억하는 것은 아닙니다. 중간 정보를 놓치는 현상은 여전히 발생합니다. 큰 저장소를 넣을 때는 핵심 파일과 질문을 먼저 요약해 함께 넣는 편이 안정적입니다.
+> <strong>1M 문맥의 함정</strong><br />
+>문맥이 길다고 해서 모든 내용을 정확히 기억하는 것은 아닙니다. 중간 정보를 놓치는 현상은 여전히 발생합니다. 큰 저장소를 넣을 때는 핵심 파일과 질문을 먼저 요약해 함께 넣는 편이 안정적입니다.
 
 ---
 
-## ⚡ 5. 속도·특화: Nemotron 3종은 코딩 메인이 아니다
+## 5. 속도·특화: Nemotron 3종은 코딩 메인이 아니다
 
 Nemotron 3 계열은 이름만 보면 모두 고성능 코딩 모델처럼 보이지만, 실제 성격은 다릅니다. 이 셋은 <strong>코딩 메인 모델이 아니라 특정 작업을 위한 보조 모델</strong>로 보는 것이 맞습니다.
 
@@ -153,12 +153,12 @@ Nemotron 3.5 Super VL은 120B MoE에 12B를 활성화하는 비전-언어 모델
 
 코딩 메인 모델로 쓰기에는 부족합니다. 텍스트만 출력하며, 코딩 벤치마크도 다른 모델만큼 검증되어 있지 않습니다. <strong>“눈이 필요한 작업”을 맡기는 비전·문서 특화 보조 모델</strong>로 쓰는 것이 정확합니다.
 
-> 🔐 <strong>NVIDIA 무료 엔드포인트 주의</strong><br />
-> Nemotron 3종은 NVIDIA의 무료 trial 엔드포인트를 사용합니다. 개인정보나 기밀 데이터를 제출하면 안 되며, 사용 로그가 보안 및 제품 개선 목적으로 기록됩니다.
+> <strong>NVIDIA 무료 엔드포인트 주의</strong><br />
+>Nemotron 3종은 NVIDIA의 무료 trial 엔드포인트를 사용합니다. 개인정보나 기밀 데이터를 제출하면 안 되며, 사용 로그가 보안 및 제품 개선 목적으로 기록됩니다.
 
 ---
 
-## 📈 6. 실제 사용량은 어땠나
+## 6. 실제 사용량은 어땠나
 
 OpenCode Data가 2026년 10월 20일 12:56 UTC에 갱신한 최근 7일 토큰 사용량은 다음과 같습니다. 무료와 유료 변형이 합산된 값이며, 전체 순위 중 이미 무료 제공이 종료된 3위(`Muse Spark 1.3 Contributor`, 21T)와 유료 전용 모델(9위·11\~12위)을 제외한 9종의 위치입니다.
 
@@ -180,7 +180,7 @@ DeepSeek V4.1 Flash가 90T로 압도적 1위입니다. 2위 MiniMax M3.1 Flash(2
 
 ---
 
-## 🔐 7. 데이터 정책: 무료의 진짜 비용
+## 7. 데이터 정책: 무료의 진짜 비용
 
 무료 모델을 고를 때 가장 놓치기 쉬운 것이 데이터 정책입니다. 토큰 요금이 0원이어도, 프롬프트가 학습에 사용되거나 로그로 남으면 비용은 다른 곳에서 발생합니다. OpenCode 공식 문서(`Console Models — Privacy`)에 따르면 모든 Console 모델은 <strong>미국(US) 및 유럽(EU)에 호스팅</strong>되며 기본적으로 <strong>제로 리텐션(Zero-Retention, 프롬프트 즉시 폐기 및 모델 학습 미사용)</strong> 정책을 따르지만, 일부 무료 프로모션 모델에는 아래와 같은 예외 조항이 적용됩니다.
 
@@ -205,7 +205,7 @@ DeepSeek V4.1 Flash가 90T로 압도적 1위입니다. 2위 MiniMax M3.1 Flash(2
 
 ---
 
-## 🛠️ 8. 상황별 선택 가이드
+## 8. 상황별 선택 가이드
 
 <div class="diagram-container" style="margin: 36px 0; display: flex; justify-content: center; width: 100%;">
 <svg viewBox="0 0 900 390" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 900px; height: auto; font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', sans-serif;">
@@ -267,7 +267,7 @@ DeepSeek V4.1 Flash가 90T로 압도적 1위입니다. 2위 MiniMax M3.1 Flash(2
 
 ---
 
-## ⚙️ 9. OpenCode에서 바로 바꾸는 방법
+## 9. OpenCode에서 바로 바꾸는 방법
 
 모델은 TUI에서 `/models`를 실행한 뒤 `free`로 필터링해 즉시 전환할 수 있습니다. 프로젝트나 전역 설정 파일(`opencode.jsonc`)에 고정해 두면 매번 수동으로 고를 필요가 없습니다.
 
@@ -320,12 +320,12 @@ opencode run --model "opencode/nemotron-3.5-super-vl-free" --file ./ui-layout-bu
 
 무료 모델은 토큰 요금이 0원이지만, 추론 강도를 높이면 응답이 느려지고 요청 한도 소모가 커질 수 있습니다. 단순 작업은 기본값이나 `#low`, 어려운 문제는 `#high`나 `#max`로 나누어 쓰는 편이 효율적입니다.
 
-> ⚠️ <strong>무료 모델은 예고 없이 사라질 수 있습니다</strong><br />
-> 오늘 보이는 모델이 다음 주에도 무료라는 보장은 없습니다. `opencode.jsonc`에 특정 모델을 고정해 두었다가 갑자기 `Error: Model unavailable`이 발생하면, `/models` 또는 `opencode models opencode`로 현재 살아있는 대체 무료 모델을 확인해 교체하세요.
+> <strong>무료 모델은 예고 없이 사라질 수 있습니다</strong><br />
+>오늘 보이는 모델이 다음 주에도 무료라는 보장은 없습니다. `opencode.jsonc`에 특정 모델을 고정해 두었다가 갑자기 `Error: Model unavailable`이 발생하면, `/models` 또는 `opencode models opencode`로 현재 살아있는 대체 무료 모델을 확인해 교체하세요.
 
 ---
 
-## 📌 10. 요약
+## 10. 요약
 
 1. <strong>일상 코딩 기본값은 GLM-5.3-Flash Free</strong>입니다. 균형, 멀티모달, 속도가 모두 좋습니다.
 2. <strong>어려운 문제는 DeepSeek V4.1 Flash Free</strong>가 가장 강합니다. 단, 지식 컷오프와 32K 출력 제한을 감안하세요.
@@ -337,7 +337,7 @@ opencode run --model "opencode/nemotron-3.5-super-vl-free" --file ./ui-layout-bu
 
 ---
 
-### 🔎 참고 자료
+### 참고 자료
 
 - [OpenCode Console 모델 목록과 무료 모델 고지](https://opencode.ai/v2/docs/console/models/)
 - [OpenCode Data — 최근 7일 모델 사용량](https://opencode.ai/data/)
@@ -350,7 +350,7 @@ opencode run --model "opencode/nemotron-3.5-super-vl-free" --file ./ui-layout-bu
 
 ---
 
-### 📚 관련 글 함께 보기
+### 관련 글 함께 보기
 
 - [<strong>OpenCode Muse Spark 1.3 무료 종료: 과금 함정과 대안</strong>](/posts/20261017-1-opencode-muse-spark-free-model-configuration-guide/): 무료 모델이 사라졌을 때 확인해야 할 과금 함정과 대체 모델 정리
 - [<strong>OpenCode 무료 활용법: Muse Spark 설치부터 실전까지</strong>](/posts/20261004-1-opencode-muse-spark-free-setup-guide/): OpenCode 설치, Zen 연결, 초기 설정 가이드

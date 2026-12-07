@@ -7,17 +7,17 @@ image: "/images/cloudflare_web_performance_cache_ssl_guide_thumbnail.jpg"
 tags: ["Cloudflare", "WebPerformance", "Cache", "CoreWebVitals", "HTTPS", "SEO", "StaticSite", "GitHubPages"]
 ---
 
-> <strong>이 글의 위치</strong>: 정적 블로그(GitHub Pages + Next.js export)에 Cloudflare 프록시를 적용하면서 실제로 확인한 설정과 수치를 정리했습니다. 렌더링 차단과 LCP 개선은 [웹폰트 @import와 LCP 글](/posts/20261026-1-webfont-import-lcp-render-blocking/)에서, GitHub Pages의 URL·색인 구조는 [slug·리디렉션 글](/posts/20260822-1-github-pages-url-slug-seo-redirection/)에서 먼저 다뤘습니다. 특정 계정의 ID·Zone ID·API 토큰·방문자 로그는 포함하지 않습니다.
+><strong>이 글의 위치</strong>: 정적 블로그(GitHub Pages + Next.js export)에 Cloudflare 프록시를 적용하면서 실제로 확인한 설정과 수치를 정리했습니다. 렌더링 차단과 LCP 개선은 [웹폰트 @import와 LCP 글](/posts/20261026-1-webfont-import-lcp-render-blocking/)에서, GitHub Pages의 URL·색인 구조는 [slug·리디렉션 글](/posts/20260822-1-github-pages-url-slug-seo-redirection/)에서 먼저 다뤘습니다. 특정 계정의 ID·Zone ID·API 토큰·방문자 로그는 포함하지 않습니다.
 >
-> <strong>대상 독자</strong>: GitHub Pages·Vercel 같은 정적 호스팅에 Cloudflare 무료 플랜을 붙인 개인 블로그 운영자.
+><strong>대상 독자</strong>: GitHub Pages·Vercel 같은 정적 호스팅에 Cloudflare 무료 플랜을 붙인 개인 블로그 운영자.
 
-> <strong>3줄 요약</strong>
+><strong>3줄 요약</strong>
 >
-> 1. Cloudflare 프록시의 가장 큰 성능 효과는 <strong>정적 자산의 캐시 수명을 늘리는 것</strong>입니다. HTML은 엣지에 캐시하지 않고, 파일명에 해시가 있는 JS·CSS만 길게 캐시합니다.
-> 2. SSL은 반드시 <strong>Full (strict)</strong>로 두고, Flexible은 피합니다. Flexible은 원본 구간을 암호화하지 않고 리디렉션 루프를 만들 수 있습니다.
-> 3. 캐시는 성능 기능이면서 <strong>보안 경계</strong>입니다. 인증·개인화 응답, 쿠키가 붙은 응답, 동적 경로는 캐시 대상에서 제외해야 합니다.
+>1. Cloudflare 프록시의 가장 큰 성능 효과는 <strong>정적 자산의 캐시 수명을 늘리는 것</strong>입니다. HTML은 엣지에 캐시하지 않고, 파일명에 해시가 있는 JS·CSS만 길게 캐시합니다.
+>2. SSL은 반드시 <strong>Full (strict)</strong>로 두고, Flexible은 피합니다. Flexible은 원본 구간을 암호화하지 않고 리디렉션 루프를 만들 수 있습니다.
+>3. 캐시는 성능 기능이면서 <strong>보안 경계</strong>입니다. 인증·개인화 응답, 쿠키가 붙은 응답, 동적 경로는 캐시 대상에서 제외해야 합니다.
 
-## 🚀 1. 정적 블로그에도 CDN 설정이 필요한 이유
+## 1. 정적 블로그에도 CDN 설정이 필요한 이유
 
 GitHub Pages는 이미 전 세계 엣지를 사용하는 정적 호스팅입니다. 그런데도 PageSpeed Insights의 <strong>효율적인 캐시 수명</strong> 항목에는 계속 경고가 남습니다. 이유는 간단합니다. GitHub Pages가 내려주는 캐시 헤더가 짧고, 사용자가 직접 바꿀 수 없기 때문입니다.
 
@@ -40,7 +40,7 @@ Cloudflare 프록시를 앞에 두면 원본을 바꾸지 않고도 다음을 �
 
 중요한 것은 <strong>Cloudflare가 만능 가속기가 아니라 "원본 응답을 어떻게 캐시할지 결정하는 계층"</strong>이라는 점입니다. 설정의 핵심도 캐시 범위와 TTL에 있습니다.
 
-## 📊 2. 적용 전후: 숫자로 보는 변화
+## 2. 적용 전후: 숫자로 보는 변화
 
 이 블로그(`nardlog.com`)에서 직접 확인한 값입니다. 설정을 켠 뒤 "왜 달라졌는지"를 설명하려면 적용 전 값을 먼저 남겨야 합니다. 그래서 숫자부터 비교합니다.
 
@@ -55,7 +55,7 @@ Cloudflare 프록시를 앞에 두면 원본을 바꾸지 않고도 다음을 �
 
 핵심은 <strong>HTML은 그대로 두고, 해시가 붙은 빌드 산출물만 길게 캐시</strong>했다는 점입니다. 새 글을 배포하면 엣지는 새 HTML을 즉시 가져오고, 새 HTML은 새 해시 파일명을 가리킵니다. 다만 재방문자의 브라우저는 `max-age=600` 때문에 최대 10분간 이전 HTML을 볼 수 있습니다. 예전 해시 파일은 아무도 참조하지 않으므로 캐시에 남아 있어도 문제가 되지 않습니다.
 
-## 🌐 3. 1단계: 프록시(주황 구름) 켜기
+## 3. 1단계: 프록시(주황 구름) 켜기
 
 <strong>왜 프록시를 켜나요?</strong> Cloudflare의 캐시 규칙·WAF·압축은 모두 프록시된 트래픽에만 적용됩니다. DNS 전용(회색 구름)이면 Cloudflare는 이름만 해석하고 트래픽에는 관여하지 않으므로, 원본의 짧은 캐시 헤더도 그대로 남습니다. Cache Rules가 동작하려면 DNS 레코드가 <strong>프록시(주황 구름)</strong> 상태여야 합니다.
 
@@ -81,11 +81,11 @@ curl -sI https://nardlog.com/ | grep -iE '^(server|cf-ray):'
 
 프록시는 원본 IP를 <strong>완전히 숨기는 장치가 아닙니다</strong>. GitHub Pages처럼 원본 IP가 공개된 호스팅은 특히 그렇습니다. Cloudflare를 "원본 은닉" 용도로 기대하지 말고, WAF·캐시·TLS 계층으로 이해해야 합니다.
 
-## 🔐 4. 2단계: SSL/TLS를 Full (strict)로
+## 4. 2단계: SSL/TLS를 Full (strict)로
 
 <strong>왜 Full (strict)인가요?</strong> 브라우저 주소창의 자물쇠는 <strong>브라우저와 Cloudflare 구간</strong>만 보장합니다. Cloudflare와 원본 사이가 평문이면 그 구간에서 내용이 노출될 수 있어, SSL/TLS 모드는 성능보다 <strong>보안</strong>에 직결됩니다. Cloudflare 공식 문서도 가능한 한 Full (strict)를 권장합니다.
 
-| 모드 | 브라우저 ↔ Cloudflare | Cloudflare ↔ 원본 | 판정 |
+| 모드 | 브라우저 Cloudflare | Cloudflare 원본 | 판정 |
 |---|---|---|---|
 | Off | HTTP | HTTP | 사용 금지 |
 | Flexible | HTTPS | <strong>HTTP</strong> | 사용 금지 |
@@ -105,9 +105,9 @@ curl -sI https://nardlog.com/ | grep -iE '^(server|cf-ray):'
 - <strong>Minimum TLS Version</strong>: TLS 1.2 이상
 - <strong>HSTS</strong>: 모든 서브도메인이 HTTPS일 때만. `preload`는 되돌리기 어려우므로 초기에는 끄는 편이 안전합니다.
 
-> <strong>Full (strict)의 전제</strong>: 원본이 유효한 인증서를 제시해야 합니다. 인증서가 만료되었거나 도메인과 불일치하면 <strong>526 오류</strong>가 발생합니다. 이때는 모드를 낮추는 대신 원본 인증서를 먼저 점검하세요.
+><strong>Full (strict)의 전제</strong>: 원본이 유효한 인증서를 제시해야 합니다. 인증서가 만료되었거나 도메인과 불일치하면 <strong>526 오류</strong>가 발생합니다. 이때는 모드를 낮추는 대신 원본 인증서를 먼저 점검하세요.
 
-## 🗄️ 5. 3단계: 캐시 규칙 — 범위가 전부다
+## 5. 3단계: 캐시 규칙 — 범위가 전부다
 
 <strong>왜 캐시를 '해시 유무'로 나누나요?</strong> 캐시 사고의 대부분은 "갱신되어야 할 것이 갱신되지 않는" 문제에서 시작합니다. 파일명에 콘텐츠 해시가 있으면 내용이 바뀔 때 URL도 바뀌므로 길게 캐시해도 안전하고, 해시가 없으면 길게 캐시하는 순간 교체가 막힙니다. 이 기준 하나로 캐시 범위를 정하면 됩니다.
 
@@ -181,7 +181,7 @@ Cloudflare 공식 문서에 따르면 브라우저 TTL을 길게 잡으면 수�
 
 Cloudflare의 기본 캐시 키는 호스트·경로·쿼리 중심으로 구성됩니다. 여기에 쿠키나 사용자별 헤더를 넣으면 캐시 적중률이 떨어지고, 잘못 설계하면 개인화 응답이 섞일 수 있습니다. `Vary`는 Cache Rules의 <strong>Cache Key → Vary</strong>에서 다루며, `user-agent`처럼 값이 많은 헤더를 `passthrough`로 두면 캐시가 조각조각 나뉩니다. 정적 블로그는 <strong>기본 캐시 키를 그대로 두는 것</strong>이 가장 안전합니다.
 
-## ⚡ 6. 4단계: 압축과 프로토콜
+## 6. 4단계: 압축과 프로토콜
 
 <strong>왜 압축과 프로토콜을 같이 보나요?</strong> 둘 다 원본 코드를 바꾸지 않고 전송 비용만 줄이는 개선입니다. 압축은 바이트 수를, HTTP/3·TLS 1.3은 핸드셰이크 왕복을 줄입니다. 다만 Early Hints·0-RTT는 조건과 위험이 있어 "무조건 켜기"가 아닙니다.
 
@@ -194,9 +194,9 @@ Cloudflare는 텍스트 기반 응답을 자동으로 압축합니다. 현재 �
 - <strong>Early Hints</strong>: HTML에 `Link: rel=preload` 또는 `preconnect` 헤더가 있을 때만 효과가 있습니다. Next.js 정적 export가 이런 헤더를 자동으로 넣지 않는다면 켜도 체감 효과는 제한적입니다. 또한 일부 크롤러에는 비활성화됩니다.
 - <strong>0-RTT</strong>: 성능 이점은 있지만 결제·로그인처럼 부작용이 큰 요청에는 신중해야 합니다.
 
-> <strong>압축의 함정</strong>: Automatic HTTPS Rewrites, Rocket Loader, Polish, Email Address Obfuscation, RUM(Web Analytics) 같은 기능이 켜져 있으면 Cloudflare가 응답을 압축 해제 후 다시 압축할 수 있습니다. 성능 기능이 오히려 CPU 비용을 늘리는 조합이니, 필요한 기능만 켜세요.
+><strong>압축의 함정</strong>: Automatic HTTPS Rewrites, Rocket Loader, Polish, Email Address Obfuscation, RUM(Web Analytics) 같은 기능이 켜져 있으면 Cloudflare가 응답을 압축 해제 후 다시 압축할 수 있습니다. 성능 기능이 오히려 CPU 비용을 늘리는 조합이니, 필요한 기능만 켜세요.
 
-## 🧯 7. 5단계: Rocket Loader·Auto Minify·Cache Everything 정리
+## 7. 5단계: Rocket Loader·Auto Minify·Cache Everything 정리
 
 <strong>왜 기본 기능을 끄나요?</strong> Cloudflare의 자동 최적화는 특정 프레임워크를 가정하지 않는 범용 설정입니다. Next.js처럼 하이드레이션 순서와 빌드 산출물에 의존하는 사이트에서는 이 자동화가 오히려 충돌을 만들 수 있습니다. 기준은 "기능이 많을수록 좋다"가 아니라 <strong>"내 스택과 충돌하지 않는 것만 켠다"</strong>입니다.
 
@@ -226,7 +226,7 @@ HTML까지 캐시하는 `Cache Everything`은 정적 사이트에서도 위험�
 
 정적 블로그는 <strong>기본 캐시 + 정적 자산 규칙</strong> 조합이 가장 안전합니다.
 
-## 🛡️ 8. 보안 체크리스트 — 캐시는 편리하지만 위험하다
+## 8. 보안 체크리스트 — 캐시는 편리하지만 위험하다
 
 <strong>왜 캐시를 보안 문제로 다루나요?</strong> 캐시는 같은 URL의 응답을 재사용하는 기능이라, 개인화된 응답이 섞이면 다른 사용자에게 그대로 노출될 수 있습니다. 성능 설정과 보안 경계는 같은 스위치에서 나옵니다.
 
@@ -270,7 +270,7 @@ Cloudflare는 "캐시 키가 같은 요청"끼리 응답을 재사용합니다. 
 - 토큰·계정 ID·Zone ID는 저장소, 블로그, 클라이언트 코드에 넣지 않습니다.
 - GitHub Actions 등에서는 환경 변수/시크릿으로 주입하고, 유출 의심 시 즉시 회전합니다.
 
-## 🔎 9. 검증: 헤더와 명령어
+## 9. 검증: 헤더와 명령어
 
 <strong>왜 헤더로 확인하나요?</strong> 대시보드의 설정은 "의도"이고, 실제 응답은 규칙 우선순위·캐시 상태·브라우저 캐시에 따라 달라집니다. 설정은 대시보드에서 끝나지 않습니다. 실제 응답 헤더가 유일한 사실입니다.
 
@@ -359,7 +359,7 @@ curl -sI https://nardlog.com/images/cloudflare_web_performance_cache_ssl_guide_t
 | 배포 후 옛 내용 | 브라우저 캐시(max-age=600), 서비스 워커, 퍼지 누락 | 강력 새로고침, HTML Browser TTL 조정, URL 퍼지 |
 | BYPASS | Bypass 규칙, Development Mode | 규칙·Development Mode 해제 |
 
-## ↩️ 10. 롤백과 운영 주의사항
+## 10. 롤백과 운영 주의사항
 
 ### 즉시 롤백
 
@@ -383,7 +383,7 @@ curl -sI https://nardlog.com/images/cloudflare_web_performance_cache_ssl_guide_t
 - Edge TTL의 최소값은 플랜에 따라 다릅니다. 무료 플랜은 2시간이 최소입니다.
 - Tiered Cache는 무료 플랜에서도 켤 수 있습니다. Cache Reserve는 별도 추가 요금제가 필요합니다.
 
-## 🧭 11. 정리
+## 11. 정리
 
 Cloudflare 설정은 "기능을 많이 켜는 일"이 아니라 <strong>캐시의 경계를 정확히 긋는 일</strong>입니다.
 
@@ -402,18 +402,18 @@ Cloudflare 설정은 "기능을 많이 켜는 일"이 아니라 <strong>캐시�
 
 ---
 
-> <strong>참고 자료</strong>
+><strong>참고 자료</strong>
 >
-> - [Cloudflare Cache Rules](https://developers.cloudflare.com/cache/how-to/cache-rules/)
-> - [Edge and Browser Cache TTL](https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/)
-> - [Default cache behavior](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/)
-> - [Full (strict)](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/)
-> - [Content compression](https://developers.cloudflare.com/speed/optimization/content/compression/)
-> - [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/)
-> - [Early Hints](https://developers.cloudflare.com/cache/advanced-configuration/early-hints/)
-> - [Avoid web cache poisoning](https://developers.cloudflare.com/cache/cache-security/avoid-web-poisoning/)
-> - [Cache Deception Armor](https://developers.cloudflare.com/cache/cache-security/cache-deception-armor/)
-> - [Vary](https://developers.cloudflare.com/cache/concepts/vary/)
-> - [Tiered Cache](https://developers.cloudflare.com/cache/how-to/tiered-cache/)
-> - [Turn off Auto Minify via API](https://developers.cloudflare.com/speed/optimization/content/troubleshooting/disable-auto-minify/)
-> - [Web Analytics FAQ](https://developers.cloudflare.com/web-analytics/faq/)
+>- [Cloudflare Cache Rules](https://developers.cloudflare.com/cache/how-to/cache-rules/)
+>- [Edge and Browser Cache TTL](https://developers.cloudflare.com/cache/how-to/edge-browser-cache-ttl/)
+>- [Default cache behavior](https://developers.cloudflare.com/cache/concepts/default-cache-behavior/)
+>- [Full (strict)](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/)
+>- [Content compression](https://developers.cloudflare.com/speed/optimization/content/compression/)
+>- [Rocket Loader](https://developers.cloudflare.com/speed/optimization/content/rocket-loader/)
+>- [Early Hints](https://developers.cloudflare.com/cache/advanced-configuration/early-hints/)
+>- [Avoid web cache poisoning](https://developers.cloudflare.com/cache/cache-security/avoid-web-poisoning/)
+>- [Cache Deception Armor](https://developers.cloudflare.com/cache/cache-security/cache-deception-armor/)
+>- [Vary](https://developers.cloudflare.com/cache/concepts/vary/)
+>- [Tiered Cache](https://developers.cloudflare.com/cache/how-to/tiered-cache/)
+>- [Turn off Auto Minify via API](https://developers.cloudflare.com/speed/optimization/content/troubleshooting/disable-auto-minify/)
+>- [Web Analytics FAQ](https://developers.cloudflare.com/web-analytics/faq/)

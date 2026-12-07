@@ -7,7 +7,7 @@ tags: ["Aside", "AIBrowser", "Mac", "BrowserAgent", "SetupGuide"]
 excerpt: "Mac에서 AI 브라우저 Aside를 다운로드해 설치하고, 키체인 승인·자격증명 보관·AI 구독 선택까지 온보딩 전 과정을 직접 캡처와 함께 정리합니다."
 ---
 
-## 🌐 1. Aside란: 웹사이트에 대신 로그인하는 AI 브라우저
+## 1. Aside란: 웹사이트에 대신 로그인하는 AI 브라우저
 
 <strong>Aside</strong>는 macOS와 Windows에서 동작하는 AI 브라우저입니다. 제작사는 Y Combinator 출신의 Aside Computer Inc.이며, 단순한 텍스트 챗봇이 아닌 <strong>브라우저 에이전트(Browser Agent)</strong>를 핵심으로 내세우고 있습니다. 사용자의 자연어 지시에 따라 웹사이트를 직접 탐색하고, 로그인하고, 폼 입력과 자료 정리를 대신 수행하는 방식입니다.
 
@@ -24,7 +24,7 @@ excerpt: "Mac에서 AI 브라우저 Aside를 다운로드해 설치하고, 키�
 
 ---
 
-## 💾 2. Mac 설치 3단계: dmg부터 실행까지
+## 2. Mac 설치 3단계: dmg부터 실행까지
 
 공식 다운로드 페이지(<strong>aside.com/download</strong>)에 접속하면 운영체제에 맞는 설치 파일이 자동으로 내려받기 시작합니다. Mac용은 약 350MB 용량의 <strong>Aside.dmg</strong>입니다. 내려받기가 시작되지 않으면 페이지의 수동 다운로드 링크를 누르면 됩니다.
 
@@ -36,7 +36,7 @@ excerpt: "Mac에서 AI 브라우저 Aside를 다운로드해 설치하고, 키�
 
 ---
 
-## 🔑 3. 키체인 승인: Arc 저장소 접근 요청의 정체
+## 3. 키체인 승인: Arc 저장소 접근 요청의 정체
 
 실행 후 처음 마주한 화면은 시스템 권한 요청이었습니다.
 
@@ -45,12 +45,12 @@ excerpt: "Mac에서 AI 브라우저 Aside를 다운로드해 설치하고, 키�
   <p style="margin-top: 10px; font-size: 13px; color: var(--text-secondary, #a1a1aa);">▲ Aside가 Arc 브라우저 저장소의 키체인 접근 승인을 요청하는 화면</p>
 </div>
 
-> <strong>Aside wants to use your confidential information stored in "Arc Safe Storage" in your keychain.</strong>
+><strong>Aside wants to use your confidential information stored in "Arc Safe Storage" in your keychain.</strong>
 
 당황할 수 있지만 정상 동작입니다. Aside와 Arc가 모두 Chromium 기반이라, 기존 브라우저에 저장된 <strong>비밀번호·쿠키·로그인 세션</strong>을 가져오려면 macOS 키체인 승인이 필요합니다.
 
-> 💡 <strong>왜 'Arc Safe Storage'인가요?</strong><br />
-> Aside는 설치 직후 시스템에 존재하는 기존 Chromium 기반 브라우저를 자동 감지하여 북마크와 세션을 마이그레이션합니다. 필자의 Mac에는 Arc 브라우저가 설치되어 있어 "Arc Safe Storage"가 요청되었으며, Google Chrome 사용자는 <strong>"Chrome Safe Storage"</strong>, Brave 사용자는 <strong>"Brave Safe Storage"</strong>로 표시되니 안심하고 진행하셔도 됩니다.
+> <strong>왜 'Arc Safe Storage'인가요?</strong><br />
+>Aside는 설치 직후 시스템에 존재하는 기존 Chromium 기반 브라우저를 자동 감지하여 북마크와 세션을 마이그레이션합니다. 필자의 Mac에는 Arc 브라우저가 설치되어 있어 "Arc Safe Storage"가 요청되었으며, Google Chrome 사용자는 <strong>"Chrome Safe Storage"</strong>, Brave 사용자는 <strong>"Brave Safe Storage"</strong>로 표시되니 안심하고 진행하셔도 됩니다.
 
 | 선택지 | 의미 | 권장 |
 | :--- | :--- | :--- |
@@ -58,12 +58,12 @@ excerpt: "Mac에서 AI 브라우저 Aside를 다운로드해 설치하고, 키�
 | <strong>Always Allow</strong> | 이후에도 묻지 않고 허용 | 비권장 |
 | <strong>Deny</strong> | 가져오기 건너뛰기 | 새 출발 시 선택 |
 
-> 📌 <strong>보안 체크포인트</strong><br />
-> 설치 파일이 공식 경로에서 받은 dmg인지 먼저 확인하세요. 입력하는 것은 시스템 root 비밀번호가 아니라 <strong>로그인 키체인 비밀번호</strong>(일반적으로 Mac 로그인 암호와 동일)입니다. 기존 브라우저 데이터를 연동하고 싶지 않다면 Deny 후 개별 웹사이트에서 수동 로그인해도 무방합니다.
+> <strong>보안 체크포인트</strong><br />
+>설치 파일이 공식 경로에서 받은 dmg인지 먼저 확인하세요. 입력하는 것은 시스템 root 비밀번호가 아니라 <strong>로그인 키체인 비밀번호</strong>(일반적으로 Mac 로그인 암호와 동일)입니다. 기존 브라우저 데이터를 연동하고 싶지 않다면 Deny 후 개별 웹사이트에서 수동 로그인해도 무방합니다.
 
 ---
 
-## 🗝️ 4. 자격증명 보관: Aside Vault vs 비밀번호 매니저
+## 4. 자격증명 보관: Aside Vault vs 비밀번호 매니저
 
 다음 화면은 로그인 정보를 어떻게 맡길지 묻습니다.
 
@@ -79,7 +79,7 @@ excerpt: "Mac에서 AI 브라우저 Aside를 다운로드해 설치하고, 키�
 
 ---
 
-## 🧠 5. AI 구독 선택: 내장 플랜 vs 기존 구독 재활용
+## 5. AI 구독 선택: 내장 플랜 vs 기존 구독 재활용
 
 온보딩 3단계는 에이전트를 굴릴 두뇌 선택입니다.
 
@@ -96,7 +96,7 @@ excerpt: "Mac에서 AI 브라우저 Aside를 다운로드해 설치하고, 키�
 
 ---
 
-## 💳 6. 요금제: Free로 시작해 모자랄 때 올리기
+## 6. 요금제: Free로 시작해 모자랄 때 올리기
 
 구독을 정하면 요금제 화면이 나옵니다.
 
@@ -117,7 +117,7 @@ excerpt: "Mac에서 AI 브라우저 Aside를 다운로드해 설치하고, 키�
 
 ---
 
-## 🛡️ 7. 권한 3단계와 Final Confirm: 에이전트 안전장치
+## 7. 권한 3단계와 Final Confirm: 에이전트 안전장치
 
 에이전트에게 일을 시키기 전에 권한 설정을 확인하세요. 입력창 주변의 권한 메뉴는 아래 3단계입니다.
 
@@ -129,14 +129,14 @@ excerpt: "Mac에서 AI 브라우저 Aside를 다운로드해 설치하고, 키�
 
 여기에 <strong>Final confirm</strong> 토글을 켜면 최종 실행 전 한 번 더 확정 프롬프트가 뜹니다. <strong>Guard + Final confirm 켬</strong>으로 시작해 에이전트 행동반경을 익히고, 믿을 만한 반복 작업에만 Full access를 주는 순서가 안전합니다. 결제·삭제 같은 비가역 동작이 있다면 이중 안전장치는 필수입니다.
 
-### 💡 실전 생산성을 높이는 3가지 핵심 기능
+### 실전 생산성을 높이는 3가지 핵심 기능
 1. <strong>단축키 호출:</strong> <strong>Cmd+E</strong>로 에이전트 명령창(Ask Aside), <strong>Cmd+Shift+E</strong>로 새 작업을 즉시 띄울 수 있습니다(공식 문서 기준). 새 탭을 열지 않고 현재 페이지 컨텍스트를 유지한 채 지시할 수 있습니다.
 2. <strong>Task Transcript (작업 기록 검수):</strong> 에이전트가 만든·바꾼 파일은 작업 상세 페이지에 표시되고, 일반 작업의 대화 기록은 작업 폴더에 저장됩니다. 에이전트가 어떤 경로로 결론에 이르렀는지 사후에 되짚어볼 수 있습니다.
 3. <strong>Routines (정기 예약 자동화):</strong> "매일 오전 9시 경쟁사 가격 변동 확인", "주요 테크 뉴스 3줄 요약" 같은 반복 웹 서핑을 Free 플랜에서도 최대 3개까지 예약해 둘 수 있습니다.
 
 ---
 
-## 🔬 8. 실측: AI 브라우저 평가 기사 3건 비교표 만들기
+## 8. 실측: AI 브라우저 평가 기사 3건 비교표 만들기
 
 이제 에이전트에게 첫 일을 시켜 봅니다. 권한은 Guard, 질문은 아래 한 줄입니다.
 
@@ -168,7 +168,7 @@ AI 브라우저 2026년 평가 기사 3건을 찾아 비교표로 정리해줘
 
 ---
 
-## ✅ 9. 보안 평가와 총평
+## 9. 보안 평가와 총평
 
 온보딩 전 과정을 거치며 확인한 보안 설계는 아래 3층입니다.
 
@@ -182,7 +182,7 @@ AI 브라우저 2026년 평가 기사 3건을 찾아 비교표로 정리해줘
 
 ---
 
-### 🔗 연관 아티클 & 공식 링크 바로가기
-* <strong>Aside 공식 다운로드:</strong> <a href="https://aside.com/download?os=mac" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">Mac용 Aside 다운로드 (공식 ↗)</a>
-* <strong>Aside 브라우저 에이전트:</strong> <a href="https://aside.com/features/browser-agent" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">Browser Agent 기능 소개 (공식 ↗)</a>
-* <strong>관련 글:</strong> <a href="/posts/20261004-1-opencode-muse-spark-free-setup-guide/" style="color: #38bdf8; font-weight: 600;">OpenCode 무료 활용법: Muse Spark 설치부터 실전까지 (↗)</a>
+### 연관 아티클 & 공식 링크 바로가기
+* <strong>Aside 공식 다운로드:</strong> <a href="https://aside.com/download?os=mac" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">Mac용 Aside 다운로드 (공식 )</a>
+* <strong>Aside 브라우저 에이전트:</strong> <a href="https://aside.com/features/browser-agent" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">Browser Agent 기능 소개 (공식 )</a>
+* <strong>관련 글:</strong> <a href="/posts/20261004-1-opencode-muse-spark-free-setup-guide/" style="color: #38bdf8; font-weight: 600;">OpenCode 무료 활용법: Muse Spark 설치부터 실전까지 ()</a>

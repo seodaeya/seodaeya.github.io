@@ -7,7 +7,7 @@ tags: ["REA", "ReverseEngineering", "CodingAgent", "MCP", "OpenCode", "CleanRoom
 excerpt: "코딩 에이전트에게 리버스엔지니어링의 눈을 쥐여주는 REA(Reverse Engineer Anything). 설치법부터 공룡 게임 속도 규칙·계산기 % 분기 복원, OpenCode·Cursor MCP 연결 및 클린룸 재구현 원칙까지 총정리합니다."
 ---
 
-## 🔍 1. REA란: 에이전트에게 분석의 눈을 쥐여주기
+## 1. REA란: 에이전트에게 분석의 눈을 쥐여주기
 
 <strong>REA(Reverse Engineer Anything)</strong>는 코딩 에이전트가 프로그램을 조사하고 동작을 설명할 수 있도록 분석 도구를 제공하는 오픈소스 프로젝트입니다(GitHub: <code>morluto/rea</code>, MIT 라이선스). 한 줄로 정의하면 <strong>에이전트용 리버스엔지니어링 도구 상자</strong>입니다.
 
@@ -108,7 +108,7 @@ REA의 실체는 npm 패키지인 <strong>rea-agents</strong>(6.x대)이며, 터
 
 ---
 
-## ⚙️ 2. 설치 및 준비: 사전 요구사항과 자동 감지 설정
+## 2. 설치 및 준비: 사전 요구사항과 자동 감지 설정
 
 ### 2-1. 사전 요구사항 (Prerequisites)
 * <strong>Node.js:</strong> v18.0.0 이상 (v20+ 권장, npx 환경)
@@ -136,7 +136,7 @@ npx rea-agents@latest setup
 
 ---
 
-## 🦕 3. 예제 해부 1: 크롬 공룡 게임 가속 알고리즘 복원
+## 3. 예제 해부 1: 크롬 공룡 게임 가속 알고리즘 복원
 
 공식 사이트의 대표적인 실습 예제는 크롬 오프라인 공룡 러너(Chrome Dino Runner) 게임의 가속 규칙 복원입니다. 목표는 <strong>"게임이 어떤 속도로 시작하고, 매 프레임 얼마나 증가하며, 어디서 가속이 멈추는가"</strong>를 코드로 복원하는 것입니다.
 
@@ -159,11 +159,11 @@ if (this.currentSpeed < this.config.MAX_SPEED) {
 
 ---
 
-## 🧮 4. 예제 해부 2: Windows 계산기 200 + 10%는 왜 220일까
+## 4. 예제 해부 2: Windows 계산기 200 + 10%는 왜 220일까
 
 두 번째 실전 예제는 Windows 계산기 애플리케이션의 <strong>% (퍼센트) 연산자 분기 해부</strong>입니다. 일반인에게는 단순해 보이는 `%` 버튼이지만, 실제 계산기 앱에서는 직전 연산자가 무엇이냐에 따라 동작이 극적으로 갈립니다.
 
-> <strong>"200 + 10%를 누르면 왜 20이 아니라 220이 계산되는가?"</strong>
+><strong>"200 + 10%를 누르면 왜 20이 아니라 220이 계산되는가?"</strong>
 
 REA를 통해 계산기 이벤트 핸들러를 추적한 결과, 에이전트가 복원해낸 규칙은 아래와 같은 분기 구조였습니다.
 
@@ -185,7 +185,7 @@ if (operation === multiply || operation === divide) {
 
 ---
 
-## 🗂️ 5. 분석 분야 3종과 실무 3대 활용 시나리오
+## 5. 분석 분야 3종과 실무 3대 활용 시나리오
 
 REA 공식 문서는 분석 대상을 아래 3개 분야로 분류하여 제공합니다.
 
@@ -195,7 +195,7 @@ REA 공식 문서는 분석 대상을 아래 3개 분야로 분류하여 제공�
 | <strong>JavaScript & Electron</strong> | Electron 앱(`app.asar`), 패키징된 Node.js 도구, 웹 번들 | ASAR 아카이브 압축 해제, Webpack 번들 디맹글링(De-mangling), 모듈 간 의존성 매핑 |
 | <strong>브라우저 & 런타임 활동</strong> | Chromium 브라우저 프로세스, 로컬 런타임 | DOM 상호작용 추적, 네트워크 페이로드 직렬화 해체, 여러 실행 시나리오 결과 비교 |
 
-### 💡 실무 개발에서의 3대 활용 시나리오
+### 실무 개발에서의 3대 활용 시나리오
 
 1. <strong>문서 없는 사내 레거시 시스템 규격 복원:</strong>
    - 소스코드가 유실되었거나 주석/문서가 전무한 오래된 바이너리/패키지에서 핵심 데이터 처리 알고리즘 및 직렬화 포맷을 역공학해 최신 언어로 마이그레이션.
@@ -206,7 +206,7 @@ REA 공식 문서는 분석 대상을 아래 3개 분야로 분류하여 제공�
 
 ---
 
-## 🔌 6. 에이전트 연결: OpenCode, Cursor, Claude Code 설정
+## 6. 에이전트 연결: OpenCode, Cursor, Claude Code 설정
 
 REA는 표준 <strong>Model Context Protocol(MCP)</strong> 서버로 구현되어 있으므로, 사용 중인 도구의 설정 파일에 등록하기만 하면 즉시 연동됩니다.
 
@@ -269,12 +269,12 @@ REA 도구를 사용해 './target_app'의 계산 로직을 분석해 줘.
 
 ---
 
-## ⚖️ 7. 합법·윤리적 가이드라인: 클린룸(Clean-Room) 리버스엔지니어링 원칙
+## 7. 합법·윤리적 가이드라인: 클린룸(Clean-Room) 리버스엔지니어링 원칙
 
 리버스엔지니어링은 강력한 도구인 만큼 법적·윤리적 경계선(Clean-Room)을 명확히 인지하고 사용해야 합니다.
 
 <div style="margin: 24px 0; padding: 20px 24px; border-radius: 10px; background: rgba(56, 189, 248, 0.08); border-left: 4px solid #38bdf8;">
-  <strong style="color: #38bdf8; font-size: 16px;">🛡️ 클린룸 리버스엔지니어링(Clean-Room Reverse Engineering) 원칙</strong>
+  <strong style="color: #38bdf8; font-size: 16px;"> 클린룸 리버스엔지니어링(Clean-Room Reverse Engineering) 원칙</strong>
   <p style="margin-top: 8px; margin-bottom: 0; line-height: 1.6; color: var(--text-primary, #e2e8f0); font-size: 14.5px;">
     저작권법은 ‘표현(Code)’을 보호하며 ‘기능적 아이디어와 사양(Specification)’은 보호하지 않습니다. 원본 코드를 그대로 복사·붙여넣기하는 행위는 지적재산권 침해에 해당하지만, <strong>REA를 통해 동작 규칙과 사양서만 추출한 뒤 코딩 에이전트가 순수 새 코드로 다시 구현하는 방식</strong>은 전통적인 산업 표준 클린룸 엔지니어링의 정당한 활용 범주에 속합니다.
   </p>
@@ -291,7 +291,7 @@ REA 도구를 사용해 './target_app'의 계산 로직을 분석해 줘.
 
 ---
 
-## ❓ 자주 묻는 질문 (FAQ)
+## 자주 묻는 질문 (FAQ)
 
 <strong>Q1. 어셈블리어를 몰라도 정말 사용할 수 있나요?</strong><br />
 A. 네, 가능합니다. REA가 추출한 로우 레벨 바이트코드와 분기 흐름을 코딩 에이전트의 LLM이 고수준(High-level) 의사코드나 JavaScript/TypeScript 코드로 번역하고 설명해 주기 때문입니다. 다만 도출된 결과의 정확성을 검증하기 위해 함수의 호출 구조나 기본 논리 연산에 대한 이해는 갖추는 것이 좋습니다.
@@ -307,7 +307,7 @@ A. 에이전트가 가장 뛰어난 능력을 발휘하는 영역입니다. REA�
 
 ---
 
-## 🎯 8. 총평: 블랙박스를 화이트박스로 바꾸는 힘
+## 8. 총평: 블랙박스를 화이트박스로 바꾸는 힘
 
 REA의 진정한 가치는 복잡한 분석 도구의 설치나 조작법을 외울 필요 없이, <strong>"도구는 읽고, 에이전트는 해석하며, 개발자는 승인하고 검증한다"</strong>는 명확한 협업 구조를 만든 데 있습니다.
 
@@ -315,7 +315,7 @@ REA의 진정한 가치는 복잡한 분석 도구의 설치나 조작법을 외
 
 ---
 
-### 🔗 연관 아티클 & 공식 링크 바로가기
-* <strong>REA 공식 사이트:</strong> <a href="https://rea.tools/ko/" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">코딩 에이전트와 함께 리버스 엔지니어링 (공식 ↗)</a>
-* <strong>REA 소스코드:</strong> <a href="https://github.com/morluto/rea" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">GitHub morluto/rea, MIT 라이선스 (↗)</a>
-* <strong>관련 글:</strong> <a href="/posts/20261004-1-opencode-muse-spark-free-setup-guide/" style="color: #38bdf8; font-weight: 600;">OpenCode 무료 활용법: Muse Spark 설치부터 실전까지 (↗)</a>
+### 연관 아티클 & 공식 링크 바로가기
+* <strong>REA 공식 사이트:</strong> <a href="https://rea.tools/ko/" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">코딩 에이전트와 함께 리버스 엔지니어링 (공식 )</a>
+* <strong>REA 소스코드:</strong> <a href="https://github.com/morluto/rea" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">GitHub morluto/rea, MIT 라이선스 ()</a>
+* <strong>관련 글:</strong> <a href="/posts/20261004-1-opencode-muse-spark-free-setup-guide/" style="color: #38bdf8; font-weight: 600;">OpenCode 무료 활용법: Muse Spark 설치부터 실전까지 ()</a>

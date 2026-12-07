@@ -7,24 +7,24 @@ tags: ["GitHub Actions", "Next.js", "Cron", "GA4", "Ranking", "Automation", "Tro
 excerpt: "정적 GitHub Pages 블로그에서 서버비 0원으로 매일 자정 GA4 조회수를 집계하고, 월초 기준 닻(Anchor)을 내려 일일 순위 변동을 오차 없이 감지하는 자동화 아키텍처를 공개합니다."
 ---
 
-## 🕒 서버도 DB도 없는 정적 블로그가 자정마다 순위표를 바꾼다고?
+## 서버도 DB도 없는 정적 블로그가 자정마다 순위표를 바꾼다고?
 
-GitHub Pages나 Vercel을 이용해 정적 블로그(SSG, Static Site Generation)를 운영해 본 개발자라면 누구나 한 번쯤 마주치는 본질적인 벽이 있습니다. 
+GitHub Pages나 Vercel을 이용해 정적 블로그(SSG, Static Site Generation)를 운영해 본 개발자라면 누구나 한 번쯤 마주치는 본질적인 벽이 있습니다.
 
-> <strong>"정적 사이트에는 백엔드 서버(Node.js, Spring)도 없고, 데이터베이스(MySQL, Redis)도 없는데... 방문자 순위표나 실시간 랭킹 같은 동적 기능은 포기해야 하는 걸까?"</strong>
+><strong>"정적 사이트에는 백엔드 서버(Node.js, Spring)도 없고, 데이터베이스(MySQL, Redis)도 없는데... 방문자 순위표나 실시간 랭킹 같은 동적 기능은 포기해야 하는 걸까?"</strong>
 
 하지만 이 블로그의 [실시간/월간 인기 아티클 순위 페이지](/ranking/)를 열어보면 놀랍게도 <strong>실제 구글 애널리틱스(GA4) 독자 페이지뷰</strong>가 실시간으로 매겨져 있고, 순위 변동폭(▲ 2, ▼ 1, -, NEW)까지 정교하게 표시됩니다. 심지어 매일 밤 한국 시간 자정(00:00 KST)이 되면 아무도 손대지 않아도 블로그가 스스로 일어나 최신 조회수를 긁어오고 순위표를 새로 그립니다.
 
 이 모든 작업은 <strong>월 서버 비용 0원, 외부 유료 DB 제로</strong> 환경에서 <strong>GitHub Actions의 스케줄러(Cron)</strong>와 <strong>Next.js 정적 빌드 파이프라인</strong>만으로 완벽하게 동작하고 있습니다.
 
-하지만 이 시스템을 운영하던 중 매우 당혹스러운 문제가 발생했습니다.  
+하지만 이 시스템을 운영하던 중 매우 당혹스러운 문제가 발생했습니다. 
 <strong>"어제도 1등이었고 오늘도 1등인데, 왜 화면에는 '▲ 4계단 상승'이라고 요동칠까?"</strong>
 
 본 아티클에서는 정적 블로그에서 서버리스 순위표를 구현하는 전체 아키텍처부터, 트래픽이 적은 초기 블로그에서 순위표가 '조울증'에 걸렸던 기술적 원인, 그리고 이를 <strong>'월간 기준 닻(Monthly Baseline Anchor)'</strong>으로 말끔히 해결한 전 과정을 유쾌하고 상세하게 공유합니다.
 
 ---
 
-## 🚨 1. 사건의 발단: 순위가 안 바뀌었는데 왜 매일 9계단씩 요동칠까?
+## 1. 사건의 발단: 순위가 안 바뀌었는데 왜 매일 9계단씩 요동칠까?
 
 블로그에 인기 아티클 순위표를 붙여두고 며칠간 모니터링하던 중 기이한 현상이 목격되었습니다.
 
@@ -39,7 +39,7 @@ GitHub Pages나 Vercel을 이용해 정적 블로그(SSG, Static Site Generation
 
 ---
 
-## 🔍 2. 범인 검거: 순위표를 널뛰게 만든 2가지 기술적 결함
+## 2. 범인 검거: 순위표를 널뛰게 만든 2가지 기술적 결함
 
 ### 1) '지터(Jitter)'를 유발한 인위적 난수 해시 (타이브레이커의 배신)
 조회수가 동일하거나 아직 조회수가 없는 글들을 정렬하기 위해, 초기 코드에는 다음과 같은 코드가 들어가 있었습니다:
@@ -66,7 +66,7 @@ const baseScore = freshnessScore + contentWeight + tieBreaker;
 
 ---
 
-## ⚓ 3. 해결책: 닻을 내려라! '월간 기준 순위표(Monthly Baseline)' 아키텍처
+## 3. 해결책: 닻을 내려라! '월간 기준 순위표(Monthly Baseline)' 아키텍처
 
 트래픽이 일 수만 건에 달하는 대형 포털(네이버, 유튜브)이라면 분 단위, 일 단위 실시간 랭킹이 의미가 있습니다. 하지만 개인 기술 블로그나 전문 테크 매체는 <strong>누적 독자 반응이 서서히 축적되는 롱테일(Long-tail) 구조</strong>를 가집니다.
 
@@ -125,9 +125,9 @@ const scoredPosts = allCandidatePosts.map(post => {
 
 ---
 
-## 🤖 4. GitHub Actions 크론: 밤 12시마다 일어나는 무료 야간 알바생
+## 4. GitHub Actions 크론: 밤 12시마다 일어나는 무료 야간 알바생
 
-그렇다면 이 자바스크립트 스크립트는 대체 누가, 언제 실행해 주는 걸까요?  
+그렇다면 이 자바스크립트 스크립트는 대체 누가, 언제 실행해 주는 걸까요? 
 비밀은 바로 리포지토리의 [`.github/workflows/deploy.yml`](file:///.github/workflows/deploy.yml)에 선언된 <strong>GitHub Actions 스케줄러</strong>입니다.
 
 ```yaml
@@ -169,8 +169,8 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-### 🕒 크론 시간대의 함정: UTC vs KST
-GitHub Actions의 cron 표현식은 항상 <strong>세계 표준시(UTC)</strong> 기준입니다.  
+### 크론 시간대의 함정: UTC vs KST
+GitHub Actions의 cron 표현식은 항상 <strong>세계 표준시(UTC)</strong> 기준입니다. 
 한국 표준시(KST)는 UTC보다 9시간 빠릅니다(`UTC+9`).
 * 한국 시간 자정: `24:00` (또는 `00:00`)
 * 대응하는 UTC 시간: `24 - 9 = 15:00`
@@ -178,7 +178,7 @@ GitHub Actions의 cron 표현식은 항상 <strong>세계 표준시(UTC)</strong
 
 ---
 
-## 💡 5. 정적 사이트 개발자가 꼭 챙겨야 할 3가지 꿀팁
+## 5. 정적 사이트 개발자가 꼭 챙겨야 할 3가지 꿀팁
 
 ### 1) 로컬 개발 시 '캐시 승계(Preserved Views Fallback)' 패턴
 로컬 PC에는 보안상 구글 서비스 계정 비공개키(JSON)를 두지 않는 경우가 많습니다. 이때 빌드 스크립트가 조회수를 0이나 null로 밀어버리지 않도록, <strong>기존 JSON에 이미 기록되어 있는 실측 조회수를 이어받는 방어 로직</strong>을 반드시 구축해야 합니다:
@@ -197,7 +197,7 @@ function getPreservedViewsMap() {
 ```
 
 ### 2) Next.js 정적 빌드 타임 주입 (SSG의 마법)
-런타임에 클라이언트 브라우저에서 GA4 API를 직접 호출하면 API 할당량이 순식간에 거덜 나고 보안 키가 노출됩니다.  
+런타임에 클라이언트 브라우저에서 GA4 API를 직접 호출하면 API 할당량이 순식간에 거덜 나고 보안 키가 노출됩니다. 
 Next.js의 `getStaticProps`를 활용하면, <strong>빌드 타임에 단 1번만 GA4를 호출하여 정적 JSON으로 구워버린 뒤 HTML에 통째로 박아 배포</strong>하므로 방문자가 10만 명이 몰려도 GA4 API 비용이나 지연 시간이 0이 됩니다.
 
 ### 3) 일간 순위표 vs 월간 순위표 선택 기준
@@ -206,9 +206,9 @@ Next.js의 `getStaticProps`를 활용하면, <strong>빌드 타임에 단 1번�
 
 ---
 
-## 🏁 마치며: 서버가 없어도 엔지니어링은 우아할 수 있다
+## 마치며: 서버가 없어도 엔지니어링은 우아할 수 있다
 
-AWS EC2를 띄우고, 데이터베이스를 붙이고, 백엔드 서버를 24시간 돌리는 것은 누구나 돈을 쓰면 할 수 있는 일입니다. 
+AWS EC2를 띄우고, 데이터베이스를 붙이고, 백엔드 서버를 24시간 돌리는 것은 누구나 돈을 쓰면 할 수 있는 일입니다.
 
 하지만 <strong>GitHub의 무료 인프라(Actions + Pages)</strong>와 <strong>Next.js SSG의 장점</strong>을 극한으로 결합하고, 통계학적 지터 문제를 <strong>월간 앵커링(Monthly Anchoring)</strong>으로 우아하게 풀어내는 과정이야말로 개발자가 맛볼 수 있는 가장 순수한 엔지니어링의 재미가 아닐까 싶습니다.
 

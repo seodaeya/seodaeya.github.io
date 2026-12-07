@@ -7,9 +7,9 @@ tags: ["OpenCode", "MuseSpark", "FreeAI", "CodingAgent", "SetupGuide"]
 excerpt: "유료 API 결제 없이 OpenCode와 Muse Spark 1.3 Contributor Free 모델로 코딩 에이전트를 시작하는 설치부터 초기 설정, 블로그 글쓰기 실전 활용까지 정리합니다."
 ---
 
-> ⚠️ <strong>업데이트 (2026-10-17)</strong>: 이 글에서 소개한 <strong>Muse Spark 1.3 Contributor Free 무료 모델은 현재 사용할 수 없습니다</strong>(실측 시 `Model unavailable` 반환, 무료 엔드포인트 종료·유료 모델만 잔존). 설치·설정 방법 자체는 그대로 유효하지만, 무료로 이어가려면 모델을 교체해야 합니다. 현재 무료 모델 9종과 유료 전환 비용은 [OpenCode Muse Spark 1.3 무료 종료: 과금 함정과 대안](/posts/20261017-1-opencode-muse-spark-free-model-configuration-guide/)에서 정리했습니다.
+> <strong>업데이트 (2026-10-17)</strong>: 이 글에서 소개한 <strong>Muse Spark 1.3 Contributor Free 무료 모델은 현재 사용할 수 없습니다</strong>(실측 시 `Model unavailable` 반환, 무료 엔드포인트 종료·유료 모델만 잔존). 설치·설정 방법 자체는 그대로 유효하지만, 무료로 이어가려면 모델을 교체해야 합니다. 현재 무료 모델 9종과 유료 전환 비용은 [OpenCode Muse Spark 1.3 무료 종료: 과금 함정과 대안](/posts/20261017-1-opencode-muse-spark-free-model-configuration-guide/)에서 정리했습니다.
 
-## 💸 1. 왜 유료 결제 없이 코딩 에이전트를 쓸 수 있을까?
+## 1. 왜 유료 결제 없이 코딩 에이전트를 쓸 수 있을까?
 
 매달 20달러씩 나가는 구독료 때문에 AI 코딩 도구를 망설였다면, <strong>OpenCode + OpenCode Zen 무료 모델</strong> 조합이 현실적인 대안입니다.
 
@@ -24,14 +24,14 @@ excerpt: "유료 API 결제 없이 OpenCode와 Muse Spark 1.3 Contributor Free �
 | <strong>대표 무료 모델</strong> | 체험판 수일\~2주 후 결제 유도 | <strong>Muse Spark 1.3 Contributor Free 등 상시 무료枠</strong> |
 | <strong>설정 파일</strong> | 클라우드 동기화 의존 | <strong>로컬 AGENTS.md로 프로젝트 규칙 영속화</strong> |
 
-> 💡 <strong>이번 글의 주인공</strong><br />
-> <strong>Muse Spark 1.3 Contributor Free (모델 ID: muse-spark-1.3-contributor-free)</strong>는 2026년 10월 기준 OpenCode Zen에서 <strong>입력, 출력 모두 무료</strong>로 제공되는 Meta 계열 모델입니다. 한시적 무료 제공이며, 할인된 가격 대신 프롬프트와 응답이 향후 Meta 모델 학습에 활용될 수 있다는 점을 공식 문서에 명시하고 있습니다.
+> <strong>이번 글의 주인공</strong><br />
+><strong>Muse Spark 1.3 Contributor Free (모델 ID: muse-spark-1.3-contributor-free)</strong>는 2026년 10월 기준 OpenCode Zen에서 <strong>입력, 출력 모두 무료</strong>로 제공되는 Meta 계열 모델입니다. 한시적 무료 제공이며, 할인된 가격 대신 프롬프트와 응답이 향후 Meta 모델 학습에 활용될 수 있다는 점을 공식 문서에 명시하고 있습니다.
 
 이 글은 필자가 실제로 운영 중인 정적 블로그(nardlog.com)에서 <strong>결제 정보 없이 무료 모델만으로 글을 기획하고 초안을 생성한 경험</strong>을 바탕으로, 설치부터 실전 프롬프트까지 재현 가능하게 정리한 것입니다.
 
 ---
 
-## 🧩 2. 무료 모델 전체 지도: Muse Spark만 있는 게 아니다
+## 2. 무료 모델 전체 지도: Muse Spark만 있는 게 아니다
 
 Zen 가격표에서 <strong>Free</strong>로 표기된 모델은 2026년 10월 3일 기준 아래 12종입니다. Muse Spark가 막히거나 느릴 때 바로 갈아탈 수 있도록 미리 알아두면 좋습니다.
 
@@ -50,14 +50,14 @@ Zen 가격표에서 <strong>Free</strong>로 표기된 모델은 2026년 10월 3
 | Nemotron 3.5 Lightning Free | nemotron-3.5-lightning-free | NVIDIA trial, 민감정보 입력 금지 |
 | Jev 1.13 Free | jev-1.13-free | 텍스트 생성 아닌 결정형(SystemOne) |
 
-> 📌 <strong>프라이버시 체크포인트</strong><br />
-> 1. Space Bunny Free, LongCat 2.5 Preview Free는 <strong>제로 리텐션(학습 미사용)</strong>을 명시합니다.<br />
-> 2. Muse Spark 1.3 Contributor Free는 <strong>프롬프트가 학습에 사용될 수 있는 Contributor 조건</strong>입니다. 회사 코드, 고객정보, 키(key)는 넣지 마세요.<br />
-> 3. NVIDIA trial 계열 2종은 <strong>트라이얼 용도, 개인·기밀 데이터 제출 금지</strong>입니다.
+> <strong>프라이버시 체크포인트</strong><br />
+>1. Space Bunny Free, LongCat 2.5 Preview Free는 <strong>제로 리텐션(학습 미사용)</strong>을 명시합니다.<br />
+>2. Muse Spark 1.3 Contributor Free는 <strong>프롬프트가 학습에 사용될 수 있는 Contributor 조건</strong>입니다. 회사 코드, 고객정보, 키(key)는 넣지 마세요.<br />
+>3. NVIDIA trial 계열 2종은 <strong>트라이얼 용도, 개인·기밀 데이터 제출 금지</strong>입니다.
 
 ---
 
-## ⚙️ 3. 설치: 5분 완성 (macOS, Windows, Linux)
+## 3. 설치: 5분 완성 (macOS, Windows, Linux)
 
 사전 준비물은 모던 터미널 하나뿐입니다. WezTerm, Alacritty, Ghostty, Kitty 중 편한 것을 쓰면 됩니다.
 
@@ -182,7 +182,7 @@ git diff | opencode run "이 변경 사항을 분석해서 Conventional Commits 
 
 ---
 
-## 🔑 4. 초기 설정: 결제 없이 무료 모델에 연결하기
+## 4. 초기 설정: 결제 없이 무료 모델에 연결하기
 
 OpenCode는 API 키 방식으로 어떤 LLM 제공자든 붙일 수 있습니다. 초보자에게는 Zen 연결이 가장 단순합니다.
 
@@ -232,10 +232,10 @@ Muse Spark 1.3 유료판과 무료판의 엔드포인트는 동일 계열입니�
 | <strong>유료판</strong> | muse-spark-1.3 | https://opencode.ai/zen/v1/responses | <strong>입력 1.25달러, 출력 4.25달러</strong> |
 | <strong>무료판</strong> | muse-spark-1.3-contributor-free | https://opencode.ai/zen/v1/responses | <strong>입력 무료, 출력 무료</strong> |
 
-> 💡 <strong>설정 파일로 고정하는 법: 전역(Global) vs 프로젝트(Local)</strong><br />
-> 매번 <strong>/models</strong>에서 수동으로 고르기 번거롭다면 설정 파일로 기본 모델과 보안 권한을 고정할 수 있습니다. OpenCode는 계층형 설정(Layered Configuration)을 지원하므로 사용 목적에 맞게 위치를 선택하면 됩니다:
-> * <strong>전역 설정 (`\~/.config/opencode/opencode.json`)</strong>: 내 PC의 모든 프로젝트에서 별도 설정 없이 무료 모델을 기본으로 사용
-> * <strong>프로젝트 설정 (`./opencode.json`)</strong>: 특정 저장소에서만 해당 모델과 규칙을 덮어쓰기
+> <strong>설정 파일로 고정하는 법: 전역(Global) vs 프로젝트(Local)</strong><br />
+>매번 <strong>/models</strong>에서 수동으로 고르기 번거롭다면 설정 파일로 기본 모델과 보안 권한을 고정할 수 있습니다. OpenCode는 계층형 설정(Layered Configuration)을 지원하므로 사용 목적에 맞게 위치를 선택하면 됩니다:
+>* <strong>전역 설정 (`\~/.config/opencode/opencode.json`)</strong>: 내 PC의 모든 프로젝트에서 별도 설정 없이 무료 모델을 기본으로 사용
+>* <strong>프로젝트 설정 (`./opencode.json`)</strong>: 특정 저장소에서만 해당 모델과 규칙을 덮어쓰기
 
 ```json
 {
@@ -255,7 +255,7 @@ Muse Spark 1.3 유료판과 무료판의 엔드포인트는 동일 계열입니�
 
 ---
 
-## 📁 5. 프로젝트 초기화: AGENTS.md가 무료 활용의 핵심이다
+## 5. 프로젝트 초기화: AGENTS.md가 무료 활용의 핵심이다
 
 연결이 끝났다면, 작업할 저장소에서 초기화 명령을 실행합니다.
 
@@ -267,8 +267,8 @@ OpenCode가 프로젝트 구조와 코딩 패턴을 분석해서 <strong>AGENTS.
 
 `AGENTS.md`는 Cursor의 `.cursorrules`나 Claude Code의 `CLAUDE.md`와 동일한 역할을 하며, OpenCode가 모든 대화 턴마다 자동으로 시스템 컨텍스트에 주입합니다.
 
-> 💰 <strong>무료 티어 토큰 절약의 핵심 공식</strong><br />
-> 프롬프트마다 "한국어로 답해줘", "strong 태그 써줘" 같은 규칙을 반복해서 입력하면 매 턴마다 수백 토큰이 낭비됩니다. 규칙을 `AGENTS.md`에 <strong>30줄 이내로 간결하고 명확하게</strong> 고정해 두면, 중복 지시를 완전히 생략할 수 있어 무료 모델의 제한된 컨텍스트 윈도우와 일일 할당량을 극대화할 수 있습니다.
+> <strong>무료 티어 토큰 절약의 핵심 공식</strong><br />
+>프롬프트마다 "한국어로 답해줘", "strong 태그 써줘" 같은 규칙을 반복해서 입력하면 매 턴마다 수백 토큰이 낭비됩니다. 규칙을 `AGENTS.md`에 <strong>30줄 이내로 간결하고 명확하게</strong> 고정해 두면, 중복 지시를 완전히 생략할 수 있어 무료 모델의 제한된 컨텍스트 윈도우와 일일 할당량을 극대화할 수 있습니다.
 
 필자의 블로그 저장소에는 아래 5대 규칙이 AGENTS.md에 고정되어 있습니다. 무료 모델은 유료 플래그십보다 지시 추종력이 약할 수 있으므로, 규칙을 짧고 명시적으로 적는 것이 오히려 유리합니다.
 
@@ -282,7 +282,7 @@ OpenCode가 프로젝트 구조와 코딩 패턴을 분석해서 <strong>AGENTS.
 
 ---
 
-## 🚀 6. 실전 활용법 5가지: 블로그 글쓰기로 배우는 패턴
+## 6. 실전 활용법 5가지: 블로그 글쓰기로 배우는 패턴
 
 무료 모델을 <strong>마구잡이로 질문하는 용도</strong>로 쓰면 금방 한계에 부딪힙니다. 아래 5가지 패턴으로 쓰면 체감 품질이 달라집니다.
 
@@ -382,7 +382,7 @@ OpenCode는 일반 텍스트 입력과의 충돌을 방지하기 위해 <strong>
 
 ---
 
-## 🛡️ 7. 무료로 오래 쓰는 5가지 절약 팁
+## 7. 무료로 오래 쓰는 5가지 절약 팁
 
 무료라고 무제한이 아닙니다. 한시 제공 중단에 대비한 완충 전략이 필요합니다.
 
@@ -401,13 +401,13 @@ OpenCode는 일반 텍스트 입력과의 충돌을 방지하기 위해 <strong>
 | <strong>대체 모델</strong> | 2\~3종 미리 테스트 | <strong>한시 종료·혼잡 대비</strong> |
 | <strong>민감정보</strong> | 입력 금지 | <strong>Contributor 학습 조건 대응</strong> |
 
-> <strong>필요 커넥션 수 = RPS × 처리 시간</strong>
+><strong>필요 커넥션 수 = RPS × 처리 시간</strong>
 >
-> 위 공식처럼, 무료 사용도 <strong>호출 빈도 × 작업 크기</strong>가 핵심입니다. 한 번에 거대한 작업을 던지는 대신, 목차 ➔ 본문 ➔ 검수처럼 3단계로 나누면 실패 시 재시도 비용이 1/3로 줄어듭니다.
+>위 공식처럼, 무료 사용도 <strong>호출 빈도 × 작업 크기</strong>가 핵심입니다. 한 번에 거대한 작업을 던지는 대신, 목차 ➔ 본문 ➔ 검수처럼 3단계로 나누면 실패 시 재시도 비용이 1/3로 줄어듭니다.
 
 ---
 
-## ⚠️ 8. 시작 전 체크리스트와 흔한 오류
+## 8. 시작 전 체크리스트와 흔한 오류
 
 | 증상 | 원인 1순위 | 해결 |
 | :--- | :--- | :--- |
@@ -423,7 +423,7 @@ OpenCode는 일반 텍스트 입력과의 충돌을 방지하기 위해 <strong>
 
 ---
 
-## 🎯 9. 총평: 무료가 주는 가장 큰 선물은 습관이다
+## 9. 총평: 무료가 주는 가장 큰 선물은 습관이다
 
 유료 모델이 매달 결과가 보장되는 헬스장이라면, <strong>무료 모델은 집 앞 공원</strong>입니다. 기구는 단순하지만, 매일 나가서 쓰는 사람이 결국 체력을 얻습니다.
 
@@ -437,8 +437,8 @@ OpenCode는 일반 텍스트 입력과의 충돌을 방지하기 위해 <strong>
 
 ---
 
-### 🔗 연관 아티클 & 공식 링크 바로가기
-* <strong>OpenCode 공식 문서:</strong> <a href="https://opencode.ai/docs/" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">OpenCode Intro - 설치부터 초기화까지 (공식 ↗)</a>
-* <strong>OpenCode Zen 모델·가격표:</strong> <a href="https://opencode.ai/docs/zen/" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">Zen - Muse Spark 무료 티어 확인 (공식 ↗)</a>
-* <strong>관련 글:</strong> <a href="/posts/20260804-1-gemini-cli-install-guide/" style="color: #38bdf8; font-weight: 600;">Gemini CLI 설치 가이드: macOS 및 Windows 환경별 설정법 (↗)</a>
-* <strong>관련 글:</strong> <a href="/posts/20260904-1-mlx-serve-apple-silicon-local-llm-guide/" style="color: #38bdf8; font-weight: 600;">Mac에서 가장 빠른 로컬 AI 서버, mlx-serve 완전 정복 (↗)</a>
+### 연관 아티클 & 공식 링크 바로가기
+* <strong>OpenCode 공식 문서:</strong> <a href="https://opencode.ai/docs/" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">OpenCode Intro - 설치부터 초기화까지 (공식 )</a>
+* <strong>OpenCode Zen 모델·가격표:</strong> <a href="https://opencode.ai/docs/zen/" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">Zen - Muse Spark 무료 티어 확인 (공식 )</a>
+* <strong>관련 글:</strong> <a href="/posts/20260804-1-gemini-cli-install-guide/" style="color: #38bdf8; font-weight: 600;">Gemini CLI 설치 가이드: macOS 및 Windows 환경별 설정법 ()</a>
+* <strong>관련 글:</strong> <a href="/posts/20260904-1-mlx-serve-apple-silicon-local-llm-guide/" style="color: #38bdf8; font-weight: 600;">Mac에서 가장 빠른 로컬 AI 서버, mlx-serve 완전 정복 ()</a>

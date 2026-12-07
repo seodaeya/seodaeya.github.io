@@ -8,23 +8,23 @@ excerpt: "변화하는 비즈니스 요구사항과 AI 에이전트의 불확실
 series: "ai-self-study"
 seriesTitle: "AI 시대 독학법"
 ---
-## 📱 인스타그램을 보는 주머니 속에 '수백억 원짜리 대학'이 들어있다
+## 인스타그램을 보는 주머니 속에 '수백억 원짜리 대학'이 들어있다
 
 MIT 출신의 전직 수도승이자 실리콘밸리 테크 기업 CEO인 산딥 스와디아(Sandeep Swadia)는 <a href="https://youtu.be/3k6fR5EdLAo" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600; text-decoration: underline;">유튜브 강연(How To Become Dangerously Self-Educated with AI)</a>에서 매우 충격적인 현장의 이야기를 들려줍니다.
 
 얼마 전 미국 로스앤젤레스에서 열린 대형 미디어 기업의 신입 인턴 120명을 대상으로 강연을 진행했을 때의 일입니다. 전원 아이비리그와 세계 최고 명문대를 졸업한 영리하고 야망 넘치는 인재들이었습니다. 산딥이 그들에게 첫 질문을 던졌습니다:
 
-> <strong>"여러분 중 하루에 30분 이상 AI를 활용해 공부하거나 무언가를 배우는 사람은 손을 들어보세요."</strong>
+><strong>"여러분 중 하루에 30분 이상 AI를 활용해 공부하거나 무언가를 배우는 사람은 손을 들어보세요."</strong>
 
 놀랍게도 120명 중 손을 든 사람은 <strong>30명 미만</strong>에 불과했습니다. 이어서 두 번째 질문을 던졌습니다:
 
-> <strong>"그렇다면 하루에 30분 이상 인스타그램을 보는 사람은 손을 들어보세요."</strong>
+><strong>"그렇다면 하루에 30분 이상 인스타그램을 보는 사람은 손을 들어보세요."</strong>
 
 이번에는 <strong>120명 전원의 손</strong>이 번쩍 올라갔습니다.
 
 ---
 
-### 🏛️ 무료 명문대 강의의 88%가 버려지는 진짜 이유
+### 무료 명문대 강의의 88%가 버려지는 진짜 이유
 
 하버드, MIT, 스탠퍼드, 옥스퍼드 등 세계 최고의 대학들은 이미 한 학기 분량의 전 과목 강의를 온라인에 100% 무료로 공개해 두었습니다. 하지만 통계에 따르면 <strong>이 온라인 강의를 시작한 사람 중 무려 88%(10명 중 9명)는 끝까지 완주하지 못하고 중도 포기</strong>합니다.
 
@@ -34,7 +34,7 @@ MIT 출신의 전직 수도승이자 실리콘밸리 테크 기업 CEO인 산딥
 
 ---
 
-## 🏛️ '상자 속 1인 대학'을 완성하는 ALTER 프레임워크
+## '상자 속 1인 대학'을 완성하는 ALTER 프레임워크
 
 산딥 스와디아는 AI를 단순한 챗봇이 아니라, 명문 대학 캠퍼스에 존재하는 <strong>5명의 핵심 구성원(ALTER)</strong>으로 역할을 분할하여 활용하라고 강조합니다:
 
@@ -48,7 +48,7 @@ MIT 출신의 전직 수도승이자 실리콘밸리 테크 기업 CEO인 산딥
 
 ---
 
-## 📋 ALTER 5대 역할별 심층 해설과 실전 프롬프트
+## ALTER 5대 역할별 심층 해설과 실전 프롬프트
 
 ### 1) A : Advisor (학업 지도교수 & 멘토)
 * <strong>역할:</strong> 내가 무엇을 모르는지 진단하고, 목표에 도달할 수 있는 'A to Z 개인 맞춤형 강의계획서'를 설계합니다.
@@ -78,21 +78,21 @@ MIT 출신의 전직 수도승이자 실리콘밸리 테크 기업 CEO인 산딥
 
 ---
 
-## 🍵 비어 있는 찻잔의 지혜
+## 비어 있는 찻잔의 지혜
 
 강연의 마지막에서 산딥 스와디아는 한 유명한 선사의 일화를 들려줍니다:
 
-> 지혜를 얻기 위해 선사를 찾아온 학자가 자신의 학식과 주장을 쉼 없이 늘어놓았습니다. 선사는 아무 말 없이 학자의 찻잔에 차를 따르기 시작했습니다. 찻잔이 가득 찼는데도 선사는 계속해서 차를 따랐고, 마침내 찻잔이 넘쳐 바닥으로 흘러내렸습니다.
+>지혜를 얻기 위해 선사를 찾아온 학자가 자신의 학식과 주장을 쉼 없이 늘어놓았습니다. 선사는 아무 말 없이 학자의 찻잔에 차를 따르기 시작했습니다. 찻잔이 가득 찼는데도 선사는 계속해서 차를 따랐고, 마침내 찻잔이 넘쳐 바닥으로 흘러내렸습니다.
 >
-> 학자가 당황하여 소리쳤습니다. *"스님, 잔이 이미 넘쳤는데 어찌 계속 차를 따르십니까?"*
+>학자가 당황하여 소리쳤습니다. *"스님, 잔이 이미 넘쳤는데 어찌 계속 차를 따르십니까?"*
 >
-> 선사가 미소를 지으며 답했습니다. <strong>"그대의 머릿속이 그대 자신의 생각과 고집으로 가득 차 있는데, 내가 어찌 새로운 지혜를 담아줄 수 있겠습니까? 배움을 얻으려면 먼저 자신의 잔을 비우십시오."</strong>
+>선사가 미소를 지으며 답했습니다. <strong>"그대의 머릿속이 그대 자신의 생각과 고집으로 가득 차 있는데, 내가 어찌 새로운 지혜를 담아줄 수 있겠습니까? 배움을 얻으려면 먼저 자신의 잔을 비우십시오."</strong>
 
 AI를 사용할 때도 마찬가지입니다. 이미 내 안에 굳어진 편향을 내려놓고 잔을 비운 채 <strong>ALTER 교수진과 룸메이트</strong>를 마주할 때, 우리는 비로소 진정한 <strong>'압도적 독학자(Dangerously Self-Educated)'</strong>로 거듭날 수 있습니다.
 
 ---
 
-## 📌 다음 단계: 지식을 행동으로 전환하는 법
+## 다음 단계: 지식을 행동으로 전환하는 법
 
 주머니 속 1인 대학(ALTER)을 성공적으로 개교했다면, 이제 이 교수진들과 함께 배운 지식을 <strong>24시간 이내에 실제 제품과 비즈니스 성과로 폭발시키는 5단계 실행 엔진</strong>을 가동해야 합니다.
 
@@ -100,6 +100,6 @@ AI를 사용할 때도 마찬가지입니다. 이미 내 안에 굳어진 편향
 
 ---
 
-### 🔗 연관 아티클 & 공식 영상 바로가기
-* <strong>Part 2 아티클:</strong> <a href="/posts/20260819-2-actor-framework-guide/" style="color: #38bdf8; font-weight: 600;">AI 시대 지식을 무기로 바꾸는 법: ACTOR 프레임워크 5단계 실천 가이드 (Part 2 ↗)</a>
-* <strong>유튜브 공식 영상:</strong> <a href="https://youtu.be/3k6fR5EdLAo" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">How To Become Dangerously Self-Educated with AI - Sandeep Swadia (YouTube ↗)</a>
+### 연관 아티클 & 공식 영상 바로가기
+* <strong>Part 2 아티클:</strong> <a href="/posts/20260819-2-actor-framework-guide/" style="color: #38bdf8; font-weight: 600;">AI 시대 지식을 무기로 바꾸는 법: ACTOR 프레임워크 5단계 실천 가이드 (Part 2 )</a>
+* <strong>유튜브 공식 영상:</strong> <a href="https://youtu.be/3k6fR5EdLAo" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: 600;">How To Become Dangerously Self-Educated with AI - Sandeep Swadia (YouTube )</a>

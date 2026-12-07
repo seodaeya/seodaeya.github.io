@@ -7,17 +7,17 @@ image: "/images/ai_agent_browser_comparison_thumbnail.jpg"
 tags: ["AIBrowser", "AIAgent", "PlaywrightMCP", "ChromeDevToolsMCP", "AgentBrowser", "ClaudeInChrome", "GeminiInChrome", "BrowserUse"]
 ---
 
-> <strong>이 글의 위치</strong>: 앞서 [AI 브라우저 Aside 설치법: Mac 다운로드부터 실전까지](/posts/20261005-1-aside-ai-browser-mac-install-guide/)에서 완제품 AI 브라우저의 온보딩을 다뤘다면, 이 글은 <strong>ChatGPT · Claude · Gemini 3개 모델에게 같은 질문을 던졌을 때 드러난 관점 차이</strong>, <strong>2026년 11월 기준 공식 문서 팩트체크</strong>, 그리고 <strong>직접 부딪힌 패스키 로그인 실패 사례</strong>를 함께 정리한 글입니다.
+><strong>이 글의 위치</strong>: 앞서 [AI 브라우저 Aside 설치법: Mac 다운로드부터 실전까지](/posts/20261005-1-aside-ai-browser-mac-install-guide/)에서 완제품 AI 브라우저의 온보딩을 다뤘다면, 이 글은 <strong>ChatGPT · Claude · Gemini 3개 모델에게 같은 질문을 던졌을 때 드러난 관점 차이</strong>, <strong>2026년 11월 기준 공식 문서 팩트체크</strong>, 그리고 <strong>직접 부딪힌 패스키 로그인 실패 사례</strong>를 함께 정리한 글입니다.
 
-> <strong>3줄 요약</strong>
+><strong>3줄 요약</strong>
 >
-> 1. <strong>핵심 구분</strong>: "AI 에이전트가 쓰기 좋은 브라우저"는 사람이 쓰는 <strong>완제품 AI 브라우저(Comet·Dia·Aside 등)</strong>, 빅3가 직접 만든 <strong>자체 브라우저 에이전트(Claude in Chrome·Gemini in Chrome·ChatGPT 데스크톱)</strong>, 코드가 조종하는 <strong>에이전트용 인프라(Playwright MCP·DevTools MCP·agent-browser·Browser Use)</strong>로 나뉩니다.
-> 2. <strong>3사의 시각 차이</strong>: <strong>Gemini</strong>는 기능·편의성(DOM 압축, 로컬 모델 연동, 기존 세션 재사용) 중심의 카탈로그를 제시했고, <strong>ChatGPT</strong>는 "특별한 AI 브라우저보다 표준 Chrome + Playwright가 본질"이라며 리스크를 짚었으며, <strong>Claude</strong>는 로컬 모델의 다단계 실패율·프로필 보안·광고성 비교 글까지 가장 날카롭게 걸러냈습니다.
-> 3. <strong>팩트체크 결과</strong>: <strong>ChatGPT Atlas는 2026년 8월 9일 종료</strong>됐고(OpenAI 공식 안내), <strong>Chrome DevTools MCP의 `--autoConnect`</strong>는 Chrome 144+ 공식 기능, <strong>Vercel `agent-browser`</strong>는 Rust CLI(Apache-2.0)로 확인됐습니다. <strong>Playwright MCP</strong>는 `--extension`으로 이미 로그인된 브라우저에 붙을 수 있습니다. 반면 실제 로그인 실험에서는 <strong>패스키·2FA</strong>가 자동화의 마지막 벽이었습니다.
+>1. <strong>핵심 구분</strong>: "AI 에이전트가 쓰기 좋은 브라우저"는 사람이 쓰는 <strong>완제품 AI 브라우저(Comet·Dia·Aside 등)</strong>, 빅3가 직접 만든 <strong>자체 브라우저 에이전트(Claude in Chrome·Gemini in Chrome·ChatGPT 데스크톱)</strong>, 코드가 조종하는 <strong>에이전트용 인프라(Playwright MCP·DevTools MCP·agent-browser·Browser Use)</strong>로 나뉩니다.
+>2. <strong>3사의 시각 차이</strong>: <strong>Gemini</strong>는 기능·편의성(DOM 압축, 로컬 모델 연동, 기존 세션 재사용) 중심의 카탈로그를 제시했고, <strong>ChatGPT</strong>는 "특별한 AI 브라우저보다 표준 Chrome + Playwright가 본질"이라며 리스크를 짚었으며, <strong>Claude</strong>는 로컬 모델의 다단계 실패율·프로필 보안·광고성 비교 글까지 가장 날카롭게 걸러냈습니다.
+>3. <strong>팩트체크 결과</strong>: <strong>ChatGPT Atlas는 2026년 8월 9일 종료</strong>됐고(OpenAI 공식 안내), <strong>Chrome DevTools MCP의 `--autoConnect`</strong>는 Chrome 144+ 공식 기능, <strong>Vercel `agent-browser`</strong>는 Rust CLI(Apache-2.0)로 확인됐습니다. <strong>Playwright MCP</strong>는 `--extension`으로 이미 로그인된 브라우저에 붙을 수 있습니다. 반면 실제 로그인 실험에서는 <strong>패스키·2FA</strong>가 자동화의 마지막 벽이었습니다.
 
 ---
 
-## 🔍 1. 같은 질문, 세 AI의 갈라진 시선 (ChatGPT · Claude · Gemini)
+## 1. 같은 질문, 세 AI의 갈라진 시선 (ChatGPT · Claude · Gemini)
 
 세 모델 모두에게 <strong>"AI 에이전트가 사용하기 좋은 브라우저는 무엇인가?"</strong>를 묻고, 이어서 동일한 비교표를 평가하게 했습니다. 거론하는 도구 목록은 거의 같았지만, <strong>무엇을 추천하고 무엇을 경계하느냐</strong>에서 세 모델의 성격 차이가 극명하게 드러났습니다.
 
@@ -30,11 +30,11 @@ tags: ["AIBrowser", "AIAgent", "PlaywrightMCP", "ChromeDevToolsMCP", "AgentBrows
 
 요약하면 <strong>기능 지도는 Gemini가 가장 깔끔하게 그렸고, 실무 함정과 보안 리스크는 ChatGPT와 Claude가 훨씬 냉정하게 짚어냈습니다.</strong>
 
-> <strong>읽는 순서 주의</strong>: 위 표는 "모델이 그렇게 답했다"는 <strong>관찰 기록</strong>이지 사실 판정이 아닙니다. 모델은 틀린 도구를 추천할 수도 있고, 반대로 맞는 도구를 의심할 수도 있습니다. 아래 2장에서 도구의 실존 여부와 동작 방식을 공식 문서로 다시 확인했습니다.
+><strong>읽는 순서 주의</strong>: 위 표는 "모델이 그렇게 답했다"는 <strong>관찰 기록</strong>이지 사실 판정이 아닙니다. 모델은 틀린 도구를 추천할 수도 있고, 반대로 맞는 도구를 의심할 수도 있습니다. 아래 2장에서 도구의 실존 여부와 동작 방식을 공식 문서로 다시 확인했습니다.
 
 ---
 
-## 🧪 2. 5가지 스택 실전 분석과 팩트체크
+## 2. 5가지 스택 실전 분석과 팩트체크
 
 세 모델의 답변에서 교차 검증이 필요한 항목들을 실제 공식 문서·릴리스 현황(2026년 11월 기준)과 대조한 결과입니다. 모델 답변은 실행 시점·웹 검색·도구 설정에 따라 달라질 수 있으므로, 아래 표의 <strong>도구 사실</strong>은 공식 문서를 기준으로 읽어 주세요.
 
@@ -92,7 +92,7 @@ tags: ["AIBrowser", "AIAgent", "PlaywrightMCP", "ChromeDevToolsMCP", "AgentBrows
 
 ---
 
-## 🌐 3. 빅3는 자기 브라우저를 어떻게 만들었나
+## 3. 빅3는 자기 브라우저를 어떻게 만들었나
 
 세 모델의 답변만 비교하면 "남의 도구를 고르는 이야기"로 끝납니다. 그런데 2026년 11월 현재 <strong>ChatGPT·Claude·Gemini는 각자 다른 방식으로 브라우저에 에이전트를 붙이고 있습니다.</strong> 이 차이가 실사용 선택에 더 직접적입니다.
 
@@ -102,11 +102,11 @@ tags: ["AIBrowser", "AIAgent", "PlaywrightMCP", "ChromeDevToolsMCP", "AgentBrows
 | <strong>Gemini in Chrome</strong> | Chrome 내장 · 2026-01-28 Gemini 3 업데이트 | 사이드 패널, 여러 탭 비교, <strong>auto browse</strong>(다단계 자동 탐색). macOS·Windows·Chromebook Plus 대상이며 Personal Intelligence는 순차 제공 예정입니다. |
 | <strong>ChatGPT</strong> | 독립 브라우저 없음 · 데스크톱 앱으로 통합 | Atlas 종료 후 <strong>ChatGPT 데스크톱 앱(ChatGPT Work·Codex)</strong>과 Chrome 플러그인으로 브라우저 기능을 제공합니다. "AI 전용 브라우저"를 새로 설치하는 대신 기존 Chrome을 쓰는 방향입니다. |
 
-> <strong>실무 판단</strong>: 빅3 자체 브라우저는 설치·설정이 가장 쉽지만, 페이지 내용이 각 벤더의 클라우드로 전송된다는 전제가 있습니다. 사내 어드민·고객 데이터 화면이라면 브라우저 확장 허용 목록과 데이터 처리 정책을 먼저 확인해야 합니다. 반대로 "내가 이미 로그인한 사이트에서 반복 작업을 맡기는" 용도라면 DevTools MCP보다 Claude in Chrome이나 Gemini in Chrome이 더 간단한 경우가 많습니다.
+><strong>실무 판단</strong>: 빅3 자체 브라우저는 설치·설정이 가장 쉽지만, 페이지 내용이 각 벤더의 클라우드로 전송된다는 전제가 있습니다. 사내 어드민·고객 데이터 화면이라면 브라우저 확장 허용 목록과 데이터 처리 정책을 먼저 확인해야 합니다. 반대로 "내가 이미 로그인한 사이트에서 반복 작업을 맡기는" 용도라면 DevTools MCP보다 Claude in Chrome이나 Gemini in Chrome이 더 간단한 경우가 많습니다.
 
 ---
 
-## 🧩 4. 실전 사례: 에이전트 브라우저가 패스키 앞에서 멈춘 이유
+## 4. 실전 사례: 에이전트 브라우저가 패스키 앞에서 멈춘 이유
 
 이 글을 쓰면서 코딩 에이전트의 내장 브라우저로 3사 공유 링크를 열어 봤습니다. 이번 시도에서는 ChatGPT·Gemini 링크가 바로 열린 반면, <strong>Claude 공유 링크는 로그인 화면으로 리디렉션</strong>됐습니다. 공유 범위가 제한된 링크이거나 비로그인 접근을 막아 둔 경우에도 같은 일이 생기므로, 이것만으로 "Claude 링크는 원래 로그인이 필요하다"고 일반화할 수는 없습니다.
 
@@ -143,13 +143,13 @@ tags: ["AIBrowser", "AIAgent", "PlaywrightMCP", "ChromeDevToolsMCP", "AgentBrows
 3. <strong>그래도 자동 로그인이 필요하면 인증 수단을 바꿉니다.</strong> 패스키가 강제된 개인 계정 대신 비밀번호+TOTP 테스트 계정이나 IdP의 서비스 계정·OAuth 클라이언트를 씁니다.
 4. <strong>WebAuthn 자체를 검증해야 하면 가상 인증자를 씁니다.</strong> Chromium CDP의 `WebAuthn.enable`과 `WebAuthn.addVirtualAuthenticator`(ctap2·internal, hasResidentKey, hasUserVerification, automaticPresenceSimulation)로 실제 계정이 아닌 테스트 계정에서만 흉내 냅니다. Playwright는 `context.newCDPSession(page)`, Puppeteer는 `page.createCDPSession()`으로 접근합니다.
 
-> <strong>하지 말 것</strong>: 2단계 인증·패스키 우회, 세션 쿠키 복사·공유, 잠금이 걸릴 때까지 로그인 반복. 2FA는 뚫는 대상이 아니라 <strong>사람이 한 번 통과하고 세션만 재사용하는 대상</strong>입니다.
+><strong>하지 말 것</strong>: 2단계 인증·패스키 우회, 세션 쿠키 복사·공유, 잠금이 걸릴 때까지 로그인 반복. 2FA는 뚫는 대상이 아니라 <strong>사람이 한 번 통과하고 세션만 재사용하는 대상</strong>입니다.
 >
-> <strong>실험의 한계</strong>: 링크 1개·계정 1개·시도 1회에서 나온 관측입니다. 브라우저 종류, 계정의 패스키 등록 상태, 사내 정책에 따라 결과가 달라질 수 있습니다.
+><strong>실험의 한계</strong>: 링크 1개·계정 1개·시도 1회에서 나온 관측입니다. 브라우저 종류, 계정의 패스키 등록 상태, 사내 정책에 따라 결과가 달라질 수 있습니다.
 
 ---
 
-## 🧭 5. 내 환경에 맞는 브라우저 선택 가이드
+## 5. 내 환경에 맞는 브라우저 선택 가이드
 
 ```mermaid
 flowchart TD
@@ -171,7 +171,7 @@ flowchart TD
 
 ---
 
-## 🔒 6. 도입 전 반드시 챙길 보안 4원칙
+## 6. 도입 전 반드시 챙길 보안 4원칙
 
 1. <strong>브라우저 프로필 분리</strong>: 개인 은행, 회사 메일, 비밀번호 관리자가 로그인된 기본 Chrome 프로필에 에이전트를 연결하지 마세요. `--autoConnect`는 편리한 만큼 프로필 전체 데이터를 넘깁니다.
 2. <strong>최소 권한 원칙</strong>: 읽기·요약만 필요한 작업과 결제·삭제·전송 권한이 있는 세션을 분리하고, 민감한 작업 전에는 반드시 사용자 확인(Human-in-the-Loop) 단계를 둡니다. 2단계 인증·패스키는 우회 대상이 아니라, 사람이 한 번 통과하고 세션만 재사용하는 대상으로 다루세요.
@@ -180,20 +180,20 @@ flowchart TD
 
 ---
 
-> <strong>기준 안내</strong>: 2026년 11월 17일 기준. 3사 답변과 패스키 실패 사례는 직접 수행한 <strong>실험 기록</strong>이고, 도구의 실존·플래그·지원 범위는 아래 공식 문서로 대조했습니다. Atlas 종료일과 Chrome auto-connect 요구 버전처럼 시점에 민감한 값은 변동될 수 있습니다.
+><strong>기준 안내</strong>: 2026년 11월 17일 기준. 3사 답변과 패스키 실패 사례는 직접 수행한 <strong>실험 기록</strong>이고, 도구의 실존·플래그·지원 범위는 아래 공식 문서로 대조했습니다. Atlas 종료일과 Chrome auto-connect 요구 버전처럼 시점에 민감한 값은 변동될 수 있습니다.
 >
-> <strong>참고 자료</strong>
+><strong>참고 자료</strong>
 >
-> - [OpenAI Help Center — ChatGPT Atlas retirement](https://help.openai.com/en/articles/20001371-chatgpt-atlas-retirement)
-> - [Chrome for Developers — Connect your AI agent to your personal browser with auto-connect](https://developer.chrome.com/docs/devtools/agents/use-cases/auto-connect)
-> - [GitHub — microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp)
-> - [GitHub — microsoft/playwright-cli](https://github.com/microsoft/playwright-cli)
-> - [GitHub — vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser)
-> - [GitHub — browser-use/browser-use](https://github.com/browser-use/browser-use)
-> - [Chrome DevTools Protocol — WebAuthn](https://chromedevtools.github.io/devtools-protocol/tot/WebAuthn/)
-> - [Playwright — Authentication (storageState)](https://playwright.dev/docs/auth)
-> - [Anthropic — Claude in Chrome](https://claude.com/claude-in-chrome)
-> - [Google — Chrome gets new Gemini 3 features, including auto browse](https://blog.google/products-and-platforms/products/chrome/gemini-3-auto-browse/)
-> - [Perplexity — Comet](https://www.perplexity.ai/comet)
-> - [Dia — The browser for better days at work](https://www.diabrowser.com/)
-> - [관련 글: AI 브라우저 Aside 설치법: Mac 다운로드부터 실전까지](/posts/20261005-1-aside-ai-browser-mac-install-guide/)
+>- [OpenAI Help Center — ChatGPT Atlas retirement](https://help.openai.com/en/articles/20001371-chatgpt-atlas-retirement)
+>- [Chrome for Developers — Connect your AI agent to your personal browser with auto-connect](https://developer.chrome.com/docs/devtools/agents/use-cases/auto-connect)
+>- [GitHub — microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp)
+>- [GitHub — microsoft/playwright-cli](https://github.com/microsoft/playwright-cli)
+>- [GitHub — vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser)
+>- [GitHub — browser-use/browser-use](https://github.com/browser-use/browser-use)
+>- [Chrome DevTools Protocol — WebAuthn](https://chromedevtools.github.io/devtools-protocol/tot/WebAuthn/)
+>- [Playwright — Authentication (storageState)](https://playwright.dev/docs/auth)
+>- [Anthropic — Claude in Chrome](https://claude.com/claude-in-chrome)
+>- [Google — Chrome gets new Gemini 3 features, including auto browse](https://blog.google/products-and-platforms/products/chrome/gemini-3-auto-browse/)
+>- [Perplexity — Comet](https://www.perplexity.ai/comet)
+>- [Dia — The browser for better days at work](https://www.diabrowser.com/)
+>- [관련 글: AI 브라우저 Aside 설치법: Mac 다운로드부터 실전까지](/posts/20261005-1-aside-ai-browser-mac-install-guide/)

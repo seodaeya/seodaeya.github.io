@@ -7,19 +7,19 @@ image: "/images/chrome_managed_by_organization_removal_guide_thumbnail.jpg"
 tags: ["Chrome", "GoogleChrome", "BrowserSecurity", "Regedit", "Windows", "MacOS", "GroupPolicy", "Troubleshooting"]
 ---
 
-> <strong>3줄 요약</strong>
+><strong>3줄 요약</strong>
 >
-> 1. <strong>뜨는 이유</strong>: 개인 PC 크롬에 "조직에서 관리하는 브라우저입니다"가 뜨는 원인은 학교·회사 계정(MDM), 백신 보호 모듈, 애드웨어, 과거 프로그램이 남긴 정책 레지스트리(Policies) 때문입니다.
-> 2. <strong>진단 방법</strong>: 주소창에 `chrome://policy`를 입력해 어떤 정책이 강제 적용 중인지 먼저 확인해야 합니다.
-> 3. <strong>해제·삭제 방법</strong>: Windows는 레지스트리(`HKLM`/`HKCU\...\Policies\Google\Chrome`) 삭제 및 `gpupdate /force`, macOS는 프로파일 및 `com.google.Chrome.plist` 초기화로 완벽히 제거할 수 있습니다.
+>1. <strong>뜨는 이유</strong>: 개인 PC 크롬에 "조직에서 관리하는 브라우저입니다"가 뜨는 원인은 학교·회사 계정(MDM), 백신 보호 모듈, 애드웨어, 과거 프로그램이 남긴 정책 레지스트리(Policies) 때문입니다.
+>2. <strong>진단 방법</strong>: 주소창에 `chrome://policy`를 입력해 어떤 정책이 강제 적용 중인지 먼저 확인해야 합니다.
+>3. <strong>해제·삭제 방법</strong>: Windows는 레지스트리(`HKLM`/`HKCU\...\Policies\Google\Chrome`) 삭제 및 `gpupdate /force`, macOS는 프로파일 및 `com.google.Chrome.plist` 초기화로 완벽히 제거할 수 있습니다.
 
-## 😱 1. 개인 PC인데 왜? 크롬 "조직에서 관리하는 브라우저입니다"의 충격과 실체
+## 1. 개인 PC인데 왜? 크롬 "조직에서 관리하는 브라우저입니다"의 충격과 실체
 
 구글 크롬(Chrome) 브라우저를 사용하다가 우측 상단 더보기 메뉴(점 세 개 `⋮`)를 눌렀을 때, 최하단에 <strong>"조직에서 관리(Managed by your organization)"</strong> 또는 설정 상단에 <strong>"조직에서 관리하는 브라우저입니다"</strong>라는 문구가 떠 있는 것을 보고 깜짝 놀란 경험이 한 번쯤 있을 것입니다.
 
 회사나 학교에서 지급받은 업무용 PC가 아니라 <strong>온전히 개인이 구매한 가정용 데스크톱이나 노트북</strong>임에도 불구하고 이 문구가 표시되면, 대다수의 사용자는 극심한 보안 불안을 느낍니다:
 
-> <strong>"누군가 내 브라우저를 실시간으로 도청하거나 방문 기록, 비밀번호를 훔쳐보고 있는 것은 아닐까?"</strong>
+><strong>"누군가 내 브라우저를 실시간으로 도청하거나 방문 기록, 비밀번호를 훔쳐보고 있는 것은 아닐까?"</strong>
 
 | 구분 | 상세 내용 |
 | :--- | :--- |
@@ -38,7 +38,7 @@ tags: ["Chrome", "GoogleChrome", "BrowserSecurity", "Regedit", "Windows", "MacOS
 
 ---
 
-## 🔍 2. 무작정 지우기 전 필수 진단: `chrome://policy` 분석법
+## 2. 무작정 지우기 전 필수 진단: `chrome://policy` 분석법
 
 많은 블로그 글이 무작정 레지스트리 편집기(`regedit`)를 켜고 특정 키를 삭제하라고 안내하지만, <strong>어떤 정책(Policy)이 어떤 경로로 주입되었는지 먼저 확인하지 않으면 재부팅 후 정책이 즉시 부활</strong>하게 됩니다.
 
@@ -60,11 +60,11 @@ tags: ["Chrome", "GoogleChrome", "BrowserSecurity", "Regedit", "Windows", "MacOS
 | <strong>Level</strong> | 강제성 수준 (`Mandatory` = 사용자가 설정 변경 불가, `Recommended` = 권장값) |
 | <strong>Status</strong> | 정책 적용 상태 (`OK` = 정상 활성화 중) |
 
-> <strong>💡 핵심 팁</strong>: 여기서 `Policy Name`에 무엇이 적혀 있는지 확인하면 내 브라우저가 백신 때문에 관리되는지, 학교 계정 때문인지, 악성 애드웨어 때문인지 100% 특정할 수 있습니다.
+><strong>핵심 팁</strong>: 여기서 `Policy Name`에 무엇이 적혀 있는지 확인하면 내 브라우저가 백신 때문에 관리되는지, 학교 계정 때문인지, 악성 애드웨어 때문인지 100% 특정할 수 있습니다.
 
 ---
 
-## 🧬 3. 개인 PC에 '조직 관리'가 발생하는 4대 원인
+## 3. 개인 PC에 '조직 관리'가 발생하는 4대 원인
 
 개인 PC에 기업 관리 정책이 심어지는 경로는 크게 4가지로 분류됩니다.
 
@@ -100,7 +100,7 @@ flowchart TD
 
 ---
 
-## 🛠️ 4. [Windows] 3단계 완전 초기화 실전 솔루션
+## 4. [Windows] 3단계 완전 초기화 실전 솔루션
 
 윈도우 환경에서는 계정 연결 끊기, 레지스트리 정리, 그룹 정책 캐시 초기화의 3단계를 순서대로 진행해야 완벽하게 해결됩니다.
 
@@ -112,9 +112,9 @@ flowchart TD
 
 ### 2단계: 레지스트리 정책(Policies) 키 안전 삭제
 
-> <strong>⚠️ 주의 (중요)</strong>:  
-> 인터넷 일부 글에서 `HKEY_CURRENT_USER\Software\Google\Chrome` 전체를 삭제하라고 안내하는 경우가 있습니다. 이 키 자체를 지우면 북마크, 비밀번호, 설정 등 크롬의 개인 사용자 프로필이 손상될 수 있습니다.  
-> <strong>반드시 `Policies` 하위의 `Google` 및 `Chrome` 키만 정밀 타격하여 삭제</strong>해야 합니다.
+><strong>주의 (중요)</strong>: 
+>인터넷 일부 글에서 `HKEY_CURRENT_USER\Software\Google\Chrome` 전체를 삭제하라고 안내하는 경우가 있습니다. 이 키 자체를 지우면 북마크, 비밀번호, 설정 등 크롬의 개인 사용자 프로필이 손상될 수 있습니다. 
+><strong>반드시 `Policies` 하위의 `Google` 및 `Chrome` 키만 정밀 타격하여 삭제</strong>해야 합니다.
 
 #### 방법 A: 수동 레지스트리 편집기(`regedit`) 조작
 1. <strong>윈도우 키 + R</strong>을 누르고 `regedit`를 입력한 뒤 엔터를 칩니다.
@@ -163,13 +163,13 @@ gpupdate /force
 
 ---
 
-## 🍏 5. [macOS] Mac 환경에서의 '조직 관리' 해결법
+## 5. [macOS] Mac 환경에서의 '조직 관리' 해결법
 
 macOS에서도 동일하게 크롬 우측 상단에 "조직에서 관리"가 표시될 수 있습니다. Mac의 경우 윈도우 레지스트리 대신 <strong>구성 프로파일(Configuration Profiles)</strong>과 <strong>Plist 환경설정</strong>을 정리해야 합니다.
 
 ### 1단계: 시스템 설정의 프로파일(Profiles) 점검
 1. <strong>Apple 메뉴() ➔ 시스템 설정 (System Settings)</strong>을 엽니다.
-2. <strong>개인정보 보호 및 보안 ➔ 프로파일 (Profiles)</strong> 메뉴를 클릭합니다.  
+2. <strong>개인정보 보호 및 보안 ➔ 프로파일 (Profiles)</strong> 메뉴를 클릭합니다. 
    *(만약 '프로파일' 메뉴 항목 자체가 보이지 않는다면 설치된 관리 프로파일이 없는 정상이므로 2단계로 이동합니다.)*
 3. 본인이 설치하지 않은 의심스러운 프로파일(예: Chrome Settings, Device Management 등)이 있다면 선택 후 하단의 <strong>[-] 버튼</strong>을 눌러 제거합니다.
 
@@ -190,7 +190,7 @@ sudo rm -rf "/Library/Preferences/com.google.Chrome.plist"
 
 ---
 
-## 🛡️ 6. 브라우저 최종 복구 및 재발 방지 사후 검증
+## 6. 브라우저 최종 복구 및 재발 방지 사후 검증
 
 시스템 레벨의 정책 삭제가 끝났다면 크롬 브라우저 내부를 최종 점검합니다.
 
@@ -200,8 +200,8 @@ sudo rm -rf "/Library/Preferences/com.google.Chrome.plist"
 ### 2) 우측 상단 메뉴 상태 확인
 더보기 메뉴(`⋮`)를 열었을 때, 최하단에 있던 <strong>"조직에서 관리" 문구가 완전히 사라졌는지 확인</strong>합니다.
 
-> <strong>✅ 정상 복구 완료 확인 기준</strong>  
-> 크롬 주소창에 `chrome://management` 입력 ➔ `"이 브라우저는 조직에서 관리하지 않습니다."` 메시지 확인 완료!
+><strong>정상 복구 완료 확인 기준</strong> 
+>크롬 주소창에 `chrome://management` 입력 ➔ `"이 브라우저는 조직에서 관리하지 않습니다."` 메시지 확인 완료!
 
 ### 3) 잠식된 확장 프로그램 영구 제거
 1. 주소창에 `chrome://extensions`를 입력합니다.
@@ -215,7 +215,7 @@ sudo rm -rf "/Library/Preferences/com.google.Chrome.plist"
 
 ---
 
-## 📊 7. Windows vs macOS 문제 해결 요약 비교표
+## 7. Windows vs macOS 문제 해결 요약 비교표
 
 | 구분 | Windows 해결 프로세스 | macOS 해결 프로세스 |
 | :--- | :--- | :--- |
@@ -227,7 +227,7 @@ sudo rm -rf "/Library/Preferences/com.google.Chrome.plist"
 
 ---
 
-## 🎯 8. 결론: 개인정보 주권과 브라우저 통제권 회복
+## 8. 결론: 개인정보 주권과 브라우저 통제권 회복
 
 크롬의 '조직에서 관리' 알림은 시스템에 심각한 바이러스가 침투했음을 뜻하는 것은 아니지만, <strong>내 개인 컴퓨터가 누군가가 정해놓은 외부 정책 프레임워크 안에 종속되어 있었음을 알리는 중요한 경고등</strong>입니다.
 
@@ -237,7 +237,7 @@ sudo rm -rf "/Library/Preferences/com.google.Chrome.plist"
 
 ---
 
-## ❓ 9. 자주 묻는 질문 (북마크 · 시스템 가속 · 관리자 권한)
+## 9. 자주 묻는 질문 (북마크 · 시스템 가속 · 관리자 권한)
 
 <strong>Q1. "관리자가 북마크를 설정함" 때문에 크롬 북마크 삭제가 안 됩니다.</strong><br />
 `chrome://policy` 화면에서 `ManagedBookmarks` 항목이 보인다면 회사/학교 계정 또는 외부 프로그램이 정책을 주입한 상태입니다. 4\~6단계의 레지스트리(Windows `Policies\Google\Chrome`) 또는 macOS 프로파일·plist를 초기화하면 관리 잠금이 풀려 북마크를 자유롭게 수정·삭제할 수 있습니다.

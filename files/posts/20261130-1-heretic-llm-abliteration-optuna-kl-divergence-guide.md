@@ -7,19 +7,19 @@ tags: ["Heretic", "LLM", "Abliteration", "ARA", "Optuna", "KLDivergence", "오�
 excerpt: "재학습(Fine-tuning) 없이 오픈웨이트 LLM의 거부 반응과 성향을 제어하는 Heretic의 ARA·Optuna·KL 발산 원리, 한계와 보안 시사점, 2026년 11월 저장소 아카이브 소식까지 한 번에 정리했습니다."
 ---
 
-> <strong>이 글의 위치</strong>: 오픈웨이트 LLM을 로컬이나 사내 테스트 환경에서 다루다 보면, 과도한 거부 응답(Over-refusal)이나 모델 내부의 안전 정렬(Alignment)이 실제로 어떤 구조로 작동하는지 궁금해지는 순간이 옵니다. 이 글은 특정 영상의 요약이 아니라, 그 중심에서 가장 널리 쓰인 오픈소스 도구 <strong>Heretic(`p-e-w/heretic`)의 기술적 원리와 의의, 그리고 2026년 11월 최신 동향</strong>을 정리한 기술 해설입니다.
+><strong>이 글의 위치</strong>: 오픈웨이트 LLM을 로컬이나 사내 테스트 환경에서 다루다 보면, 과도한 거부 응답(Over-refusal)이나 모델 내부의 안전 정렬(Alignment)이 실제로 어떤 구조로 작동하는지 궁금해지는 순간이 옵니다. 이 글은 특정 영상의 요약이 아니라, 그 중심에서 가장 널리 쓰인 오픈소스 도구 <strong>Heretic(`p-e-w/heretic`)의 기술적 원리와 의의, 그리고 2026년 11월 최신 동향</strong>을 정리한 기술 해설입니다.
 
-> <strong>기준일</strong>: 2026년 11월 30일 · Heretic 2.1.0(PyPI) 기준
+><strong>기준일</strong>: 2026년 11월 30일 · Heretic 2.1.0(PyPI) 기준
 
-> <strong>3줄 요약</strong>
+><strong>3줄 요약</strong>
 >
-> 1. <strong>재학습 없는 가중치 수정</strong>: Heretic은 파인튜닝이나 RLHF를 다시 돌리지 않고, 오픈웨이트 모델의 가중치를 수학적으로 최적화해 거부 반응·아첨·상투적 표현 같은 성향을 바꾸는 CLI 도구입니다. 2.x의 기본 방식은 <strong>ARA(Arbitrary-Rank Ablation)</strong>입니다.
-> 2. <strong>거부율과 KL 발산의 동시 최적화</strong>: <strong>Optuna</strong>가 100회의 트라이얼을 돌며 <strong>거부율(Refusal Rate)</strong>과 정상 프롬프트에 대한 <strong>KL 발산(KL Divergence)</strong>을 함께 낮추고, 파레토 최적(Pareto-optimal) 후보 중에서 균형점을 고릅니다.
-> 3. <strong>보안·거버넌스 시사점</strong>: 가중치 수준의 안전 정렬만으로는 서비스 정책을 통제할 수 없음을 보여 주며, 원작자(`p-e-w`)는 <strong>2026년 11월 28일 저장소를 읽기 전용(Archive)으로 전환</strong>했습니다.
+>1. <strong>재학습 없는 가중치 수정</strong>: Heretic은 파인튜닝이나 RLHF를 다시 돌리지 않고, 오픈웨이트 모델의 가중치를 수학적으로 최적화해 거부 반응·아첨·상투적 표현 같은 성향을 바꾸는 CLI 도구입니다. 2.x의 기본 방식은 <strong>ARA(Arbitrary-Rank Ablation)</strong>입니다.
+>2. <strong>거부율과 KL 발산의 동시 최적화</strong>: <strong>Optuna</strong>가 100회의 트라이얼을 돌며 <strong>거부율(Refusal Rate)</strong>과 정상 프롬프트에 대한 <strong>KL 발산(KL Divergence)</strong>을 함께 낮추고, 파레토 최적(Pareto-optimal) 후보 중에서 균형점을 고릅니다.
+>3. <strong>보안·거버넌스 시사점</strong>: 가중치 수준의 안전 정렬만으로는 서비스 정책을 통제할 수 없음을 보여 주며, 원작자(`p-e-w`)는 <strong>2026년 11월 28일 저장소를 읽기 전용(Archive)으로 전환</strong>했습니다.
 
 ---
 
-## 🔍 1. Heretic(`p-e-w/heretic`)이란 무엇인가
+## 1. Heretic(`p-e-w/heretic`)이란 무엇인가
 
 <strong>Heretic</strong>은 개발자 필립 에마누엘 바이드만(`Philipp Emanuel Weidmann`, GitHub ID: `p-e-w`)이 공개한 Python 기반 오픈소스 CLI 도구입니다. 라이선스는 <strong>AGPL-3.0</strong>이며, PyPI 패키지명은 `heretic-llm`입니다. 2026년 11월 30일 기준 GitHub 별(Star)은 약 4.4만 개, Hugging Face에는 Heretic으로 처리한 모델이 수천 개 공개되어 있습니다.
 
@@ -31,7 +31,7 @@ excerpt: "재학습(Fine-tuning) 없이 오픈웨이트 LLM의 거부 반응과 
 
 ---
 
-## ⚙️ 2. 핵심 기술 원리: ARA·Directional Ablation·Optuna
+## 2. 핵심 기술 원리: ARA·Directional Ablation·Optuna
 
 기존의 수동 검열 해제(Uncensoring / Abliteration) 방식은 연구자나 사용자가 직접 레이어를 찍어 가며 시행착오를 거쳐야 했고, 조금만 잘못 건드려도 모델의 논리력이나 코딩 능력이 급격히 무너지는(일명 *Lobotomization*) 문제가 잦았습니다. Heretic은 이 과정을 <strong>자동화된 최적화 파이프라인</strong>으로 바꿨습니다. 2.x에서는 <strong>ARA가 기본 modifier</strong>이고, 고전적인 Directional Ablation은 선택 가능한 대체 방식으로 남아 있습니다.
 
@@ -91,7 +91,7 @@ ARA는 거부 방향 벡터를 찾아 지우는 대신, <strong>Transformer 각 
 
 ---
 
-## 💻 3. 설치와 실행 흐름
+## 3. 설치와 실행 흐름
 
 Heretic은 Python 패키지(`heretic-llm`)로 배포되어 CLI 한 줄로 실행합니다. 실행 전 <strong>Python 3.10 이상</strong>과 <strong>PyTorch 2.6 이상</strong>이 필요하며, 모델 크기에 맞는 GPU VRAM이 있어야 합니다.
 
@@ -115,7 +115,7 @@ heretic Qwen/Qwen3-4B-Instruct-2507
 
 ---
 
-## 🛡️ 4. 기술적 의의와 한계·주의할 점
+## 4. 기술적 의의와 한계·주의할 점
 
 ### ① 표면적 정렬(Superficial Alignment)의 한계
 
@@ -138,7 +138,7 @@ heretic Qwen/Qwen3-4B-Instruct-2507
 
 ---
 
-## 📌 5. 최신 근황: 2026년 11월 28일 저장소 아카이브
+## 5. 최신 근황: 2026년 11월 28일 저장소 아카이브
 
 원작자 `p-e-w`는 <strong>2026년 11월 28일</strong>, GitHub 저장소(`p-e-w/heretic`, Issue #601 *"Farewell"*)를 공식적으로 <strong>아카이브(Read-only)</strong> 처리했습니다.
 
@@ -148,7 +148,7 @@ heretic Qwen/Qwen3-4B-Instruct-2507
 
 ---
 
-## ❓ 6. 자주 묻는 질문(FAQ)
+## 6. 자주 묻는 질문(FAQ)
 
 ### Q1. 저장소가 아카이브됐는데 지금도 설치·사용할 수 있나요?
 
@@ -168,21 +168,21 @@ Heretic 자체는 AGPL-3.0 오픈소스 도구이지만, 사용 목적과 기반
 
 ---
 
-## 🧭 7. 정리
+## 7. 정리
 
 Heretic은 <strong>재학습 없이도 가중치 수준의 행동 제어(ARA·Directional Ablation)와 Optuna·KL 발산 최적화를 결합해 모델의 성향을 정밀하게 바꿀 수 있음</strong>을 보여 준 대표적인 오픈소스 사례입니다. 오픈웨이트 모델의 내부 작동 원리와 안전 정렬의 취약 지점을 이해하려는 엔지니어·리서처에게는 모델 스티어링(Steering)의 구조를 한눈에 살펴볼 수 있는 좋은 레퍼런스입니다.
 
 동시에 이 도구는 <strong>가중치가 공개된 모델에서는 모델 자체의 거부 기능만으로 서비스를 보호할 수 없다</strong>는 교훈을 남겼습니다. 실서비스에서는 독립적인 가드레일과 권한 설계가 필수이며, 아카이브 이후에는 버전 고정과 포크 감사 같은 공급망 관리도 함께 고려해야 합니다.
 
-> <strong>참고 자료 및 함께 보면 좋은 글</strong>
+><strong>참고 자료 및 함께 보면 좋은 글</strong>
 >
-> - [GitHub — p-e-w/heretic (Read-only Archive)](https://github.com/p-e-w/heretic)
-> - [GitHub Issue #601 — Farewell (아카이브 배경)](https://github.com/p-e-w/heretic/issues/601)
-> - [GitHub PR #211 — Arbitrary-Rank Ablation (ARA) 소개](https://github.com/p-e-w/heretic/pull/211)
-> - [PyPI — heretic-llm 2.1.0](https://pypi.org/project/heretic-llm/)
-> - [Heretic 공식 문서 사이트](https://heretic-project.org/)
-> - [Arditi et al. 2024 — Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717)
-> - [Optuna — 하이퍼파라미터 최적화 프레임워크](https://optuna.org/)
-> - [참고 영상 — "AI 모델 완전탈옥시키는 미친 오픈소스.." (성공지식백과)](https://youtu.be/AqdUs3JGC3U)
-> - [자바 취약점 Java4Shell, 영향 확인과 해결 방법](/posts/20261118-1-java4shell-cve-2026-114938-security-advisory-guide/)
-> - [안티그래비티 없이 쓰는 제미나이 에이전트 기능과 Google Docs 공부법](/posts/20261129-1-gemini-agent-features-without-antigravity-google-docs-study-guide/)
+>- [GitHub — p-e-w/heretic (Read-only Archive)](https://github.com/p-e-w/heretic)
+>- [GitHub Issue #601 — Farewell (아카이브 배경)](https://github.com/p-e-w/heretic/issues/601)
+>- [GitHub PR #211 — Arbitrary-Rank Ablation (ARA) 소개](https://github.com/p-e-w/heretic/pull/211)
+>- [PyPI — heretic-llm 2.1.0](https://pypi.org/project/heretic-llm/)
+>- [Heretic 공식 문서 사이트](https://heretic-project.org/)
+>- [Arditi et al. 2024 — Refusal in Language Models Is Mediated by a Single Direction](https://arxiv.org/abs/2406.11717)
+>- [Optuna — 하이퍼파라미터 최적화 프레임워크](https://optuna.org/)
+>- [참고 영상 — "AI 모델 완전탈옥시키는 미친 오픈소스.." (성공지식백과)](https://youtu.be/AqdUs3JGC3U)
+>- [자바 취약점 Java4Shell, 영향 확인과 해결 방법](/posts/20261118-1-java4shell-cve-2026-114938-security-advisory-guide/)
+>- [안티그래비티 없이 쓰는 제미나이 에이전트 기능과 Google Docs 공부법](/posts/20261129-1-gemini-agent-features-without-antigravity-google-docs-study-guide/)

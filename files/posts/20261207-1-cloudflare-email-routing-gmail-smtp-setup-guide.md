@@ -7,19 +7,19 @@ tags: ["Cloudflare", "이메일라우팅", "도메인이메일", "GmailSMTP", "S
 excerpt: "Cloudflare Email Routing으로 도메인 이메일을 무료로 수신하고 Gmail SMTP로 발신하는 방법, 2027년 1월 Gmail Send as 종료 대안과 SPF·Catch-all·앱 비밀번호 보안 수칙을 정리합니다."
 ---
 
-> <strong>⚠️ 2027년 1월 변경 예고</strong>: Google은 2027년 1월부터 Gmail의 <strong>다른 주소에서 메일 보내기(Send as)</strong>를 Google Workspace로 호스팅되지 않은 서드파티 주소에 대해 종료한다고 공지했습니다. 따라서 이 글의 <strong>Gmail SMTP 발신 설정은 2026년 12월 기준으로만 유효</strong>합니다. 2027년 1월 이후 Gmail UI에서 맞춤 도메인으로 계속 발신하려면 Google Workspace(유료)가 필요하며, 그 외에는 Cloudflare Email Sending(베타), Resend·Brevo·Amazon SES 같은 도메인 DKIM 지원 SMTP를 데스크톱 클라이언트나 앱에서 사용해야 합니다. Cloudflare Email Routing을 이용한 <strong>수신</strong>은 계속 무료로 사용할 수 있습니다.
+><strong>2027년 1월 변경 예고</strong>: Google은 2027년 1월부터 Gmail의 <strong>다른 주소에서 메일 보내기(Send as)</strong>를 Google Workspace로 호스팅되지 않은 서드파티 주소에 대해 종료한다고 공지했습니다. 따라서 이 글의 <strong>Gmail SMTP 발신 설정은 2026년 12월 기준으로만 유효</strong>합니다. 2027년 1월 이후 Gmail UI에서 맞춤 도메인으로 계속 발신하려면 Google Workspace(유료)가 필요하며, 그 외에는 Cloudflare Email Sending(베타), Resend·Brevo·Amazon SES 같은 도메인 DKIM 지원 SMTP를 데스크톱 클라이언트나 앱에서 사용해야 합니다. Cloudflare Email Routing을 이용한 <strong>수신</strong>은 계속 무료로 사용할 수 있습니다.
 
-> <strong>이 글의 위치</strong>: 개인 블로그나 1인 프로젝트를 운영하면서 Google Workspace 같은 유료 메일 호스팅 없이 `contact@example.com` 형태의 도메인 이메일을 쓰고 싶은 분들을 위한 실전 가이드입니다. <strong>Cloudflare Email Routing(무료 수신 전달)</strong>과 <strong>Gmail SMTP(무료 발신 연동)</strong>를 처음부터 끝까지 따라 할 수 있도록 정리했으며, 실전에서 자주 겪는 <strong>SPF 충돌·Catch-all 스팸·앱 비밀번호 관리·DMARC 한계</strong> 같은 보안 포인트까지 함께 다룹니다.
+><strong>이 글의 위치</strong>: 개인 블로그나 1인 프로젝트를 운영하면서 Google Workspace 같은 유료 메일 호스팅 없이 `contact@example.com` 형태의 도메인 이메일을 쓰고 싶은 분들을 위한 실전 가이드입니다. <strong>Cloudflare Email Routing(무료 수신 전달)</strong>과 <strong>Gmail SMTP(무료 발신 연동)</strong>를 처음부터 끝까지 따라 할 수 있도록 정리했으며, 실전에서 자주 겪는 <strong>SPF 충돌·Catch-all 스팸·앱 비밀번호 관리·DMARC 한계</strong> 같은 보안 포인트까지 함께 다룹니다.
 
-> <strong>3줄 요약</strong>
+><strong>3줄 요약</strong>
 >
-> 1. <strong>무료 수신 구조</strong>: Cloudflare Email Routing을 켜면 `contact@example.com`으로 들어오는 메일을 별도 비용 없이 기존 개인 Gmail(`myname@gmail.com`)로 자동 전달할 수 있습니다.
-> 2. <strong>발신(답장) 연동</strong>: Cloudflare Email Routing은 수신 전용이므로, 도메인 주소로 직접 답장·발신하려면 Google 2단계 인증 후 <strong>16자리 앱 비밀번호</strong>를 발급해 Gmail의 <code>smtp.gmail.com</code>(포트 587, TLS)에 연결합니다. 단, Google은 <strong>2027년 1월부터 서드파티 주소의 Send as를 종료</strong>한다고 공지했으므로 그 이후에는 별도 발신 수단이 필요합니다.
-> 3. <strong>보안 필수 수칙</strong>: 스팸 방지를 위해 <strong>전체 수신(Catch-all)은 비활성화</strong>하고, 한 도메인에 <strong>SPF(<code>v=spf1</code>) 레코드는 반드시 1개만 유지</strong>하며, 무료 Gmail SMTP 발신 시 DKIM 정렬 한계를 고려해 DMARC 정책을 단계적으로 적용해야 합니다.
+>1. <strong>무료 수신 구조</strong>: Cloudflare Email Routing을 켜면 `contact@example.com`으로 들어오는 메일을 별도 비용 없이 기존 개인 Gmail(`myname@gmail.com`)로 자동 전달할 수 있습니다.
+>2. <strong>발신(답장) 연동</strong>: Cloudflare Email Routing은 수신 전용이므로, 도메인 주소로 직접 답장·발신하려면 Google 2단계 인증 후 <strong>16자리 앱 비밀번호</strong>를 발급해 Gmail의 <code>smtp.gmail.com</code>(포트 587, TLS)에 연결합니다. 단, Google은 <strong>2027년 1월부터 서드파티 주소의 Send as를 종료</strong>한다고 공지했으므로 그 이후에는 별도 발신 수단이 필요합니다.
+>3. <strong>보안 필수 수칙</strong>: 스팸 방지를 위해 <strong>전체 수신(Catch-all)은 비활성화</strong>하고, 한 도메인에 <strong>SPF(<code>v=spf1</code>) 레코드는 반드시 1개만 유지</strong>하며, 무료 Gmail SMTP 발신 시 DKIM 정렬 한계를 고려해 DMARC 정책을 단계적으로 적용해야 합니다.
 
 ---
 
-## 🔍 1. 전체 동작 구조와 시작 전 필수 확인
+## 1. 전체 동작 구조와 시작 전 필수 확인
 
 Cloudflare 도메인 이메일 연동은 <strong>수신(Cloudflare)</strong>과 <strong>발신(Gmail SMTP)</strong> 두 구간을 나눠서 이해하면 설정이 훨씬 명확해집니다. 아래 예시는 모두 독자 환경에 맞춰 `example.com`(내 도메인), `contact@example.com`(만들 주소), `myname@gmail.com`(기존 개인 Gmail)을 기준으로 설명합니다.
 
@@ -43,7 +43,7 @@ Cloudflare 도메인 이메일 연동은 <strong>수신(Cloudflare)</strong>과 
 
 ---
 
-## 📥 2. Cloudflare 이메일 라우팅(수신) 설정 4단계
+## 2. Cloudflare 이메일 라우팅(수신) 설정 4단계
 
 ### 1단계: 이메일 라우팅 진입 및 대상 주소 인증
 
@@ -79,11 +79,11 @@ Cloudflare 도메인 이메일 연동은 <strong>수신(Cloudflare)</strong>과 
 
 ---
 
-## 📤 3. Gmail SMTP 발신(답장) 연동 설정 (2026년 12월 기준)
+## 3. Gmail SMTP 발신(답장) 연동 설정 (2026년 12월 기준)
 
 Cloudflare Email Routing은 수신 전용이며, Cloudflare의 발신 서비스는 별도의 <strong>Email Sending</strong>(베타)입니다. 이 글에서는 Gmail UI에서 추가 비용 없이 답장하는 구성을 다루므로, 받은 메일에 답장할 때 개인 Gmail 주소가 노출되지 않으려면 Gmail의 <strong>다른 주소에서 메일 보내기(Send as)</strong> 기능을 연결해야 합니다.
 
-> <strong>⚠️ 2027년 1월 종료 예정</strong>: Google은 2027년 1월부터 Google Workspace로 호스팅되지 않은 서드파티 주소의 Send as를 종료합니다. 아래 설정은 2026년 12월 현재 유효하며, 2027년 1월 이후에는 8장의 대안을 사용해야 합니다.
+><strong>2027년 1월 종료 예정</strong>: Google은 2027년 1월부터 Google Workspace로 호스팅되지 않은 서드파티 주소의 Send as를 종료합니다. 아래 설정은 2026년 12월 현재 유효하며, 2027년 1월 이후에는 8장의 대안을 사용해야 합니다.
 
 ### 1단계: Google 2단계 인증 및 앱 비밀번호 발급
 
@@ -93,11 +93,11 @@ Cloudflare Email Routing은 수신 전용이며, Cloudflare의 발신 서비스�
 2. `https://myaccount.google.com/apppasswords`로 이동해 앱 이름(예: `Domain Mail SMTP`)을 입력하고 <strong>만들기</strong>를 누릅니다.
 3. 화면에 표시된 <strong>16자리 영문 앱 비밀번호</strong>를 복사합니다. 창을 닫으면 다시 조회할 수 없으며, <strong>Google 계정 비밀번호를 변경하면 기존 앱 비밀번호가 모두 폐기</strong>됩니다.
 
-> <strong>보안 수칙</strong>: Google은 앱 비밀번호보다 OAuth(Google 계정으로 로그인)를 권장합니다. 발급받은 16자리 앱 비밀번호는 메모장·노션·클라우드 문서에 평문으로 저장하지 마세요. Gmail SMTP 등록을 마친 뒤에는 클립보드를 비우고, 추후 유출이 의심되면 Google 계정 보안 페이지에서 해당 앱 비밀번호만 즉시 폐기(삭제)하면 됩니다.
+><strong>보안 수칙</strong>: Google은 앱 비밀번호보다 OAuth(Google 계정으로 로그인)를 권장합니다. 발급받은 16자리 앱 비밀번호는 메모장·노션·클라우드 문서에 평문으로 저장하지 마세요. Gmail SMTP 등록을 마친 뒤에는 클립보드를 비우고, 추후 유출이 의심되면 Google 계정 보안 페이지에서 해당 앱 비밀번호만 즉시 폐기(삭제)하면 됩니다.
 
 ### 2단계: Gmail에서 다른 이메일 주소(SMTP) 추가
 
-> <strong>전환 기간 주의</strong>: Google은 2026년 3\~4분기 전환 기간에 서드파티 주소의 신규 Send as 구성을 제한할 수 있습니다. 추가가 막히면 이미 설정된 계정을 유지하거나 8장의 대안을 검토하세요.
+><strong>전환 기간 주의</strong>: Google은 2026년 3\~4분기 전환 기간에 서드파티 주소의 신규 Send as 구성을 제한할 수 있습니다. 추가가 막히면 이미 설정된 계정을 유지하거나 8장의 대안을 검토하세요.
 
 1. PC 웹브라우저에서 Gmail을 열고 우측 상단 <strong>톱니바퀴(설정) ➔ 모든 설정 보기 ➔ 계정 및 가져오기</strong> 탭으로 이동합니다.
 2. <strong>다른 주소에서 메일 보내기</strong> 항목에서 <strong>다른 이메일 주소 추가</strong>를 클릭합니다.
@@ -119,14 +119,14 @@ Cloudflare Email Routing은 수신 전용이며, Cloudflare의 발신 서비스�
 </table>
 </div>
 
-> <strong>중요</strong>: Gmail SMTP로 보내면 봉투 발신자(Return-Path)가 <code>gmail.com</code>으로 유지되는 경우가 많아, <code>example.com</code>의 SPF/DKIM 정렬이 실패할 수 있습니다. 이는 4장의 DMARC 설명과 연결됩니다.
+><strong>중요</strong>: Gmail SMTP로 보내면 봉투 발신자(Return-Path)가 <code>gmail.com</code>으로 유지되는 경우가 많아, <code>example.com</code>의 SPF/DKIM 정렬이 실패할 수 있습니다. 이는 4장의 DMARC 설명과 연결됩니다.
 
 5. <strong>계정 추가</strong>를 누르면 `contact@example.com`으로 확인 메일이 발송됩니다. Cloudflare 라우팅을 거쳐 `myname@gmail.com` 받은편지함으로 도착한 확인 메일의 링크를 클릭하거나 <strong>확인 코드</strong>를 입력하면 연동이 끝납니다.
 6. 이후 Gmail에서 <strong>편지쓰기</strong>를 눌렀을 때 보낸사람(From) 드롭다운에서 `contact@example.com`을 선택할 수 있습니다. 항상 이 주소로 보내려면 <strong>Send mail as ➔ Make default</strong>로 기본 보낸사람을 바꾸고, <strong>Edit info ➔ Specify a different “reply to” address</strong>에서 답장 주소도 `contact@example.com`으로 지정하세요. From만 바꾸면 답장이 원래 Gmail 주소로 갈 수 있습니다.
 
 ---
 
-## 🛡️ 4. 꼭 챙겨야 할 보안·스팸 방지 핵심 4가지
+## 4. 꼭 챙겨야 할 보안·스팸 방지 핵심 4가지
 
 설정이 끝났더라도 메일 인증(SPF·DKIM·DMARC)과 주소 관리 방식을 잘못 잡으면 보낸 메일이 스팸함으로 빠지거나 보안 구멍이 생길 수 있습니다.
 
@@ -161,11 +161,11 @@ Cloudflare Email Routing은 수신 전용이며, Cloudflare의 발신 서비스�
   </div>
 </div>
 
-> <strong>DKIM 적용 범위</strong>: Cloudflare Email Routing의 DKIM 레코드(<code>cf2024-1._domainkey</code>)는 Cloudflare가 전달(포워딩)하는 메일에 서명하는 용도이며, Gmail SMTP로 보내는 발신 메일에는 적용되지 않습니다.
+><strong>DKIM 적용 범위</strong>: Cloudflare Email Routing의 DKIM 레코드(<code>cf2024-1._domainkey</code>)는 Cloudflare가 전달(포워딩)하는 메일에 서명하는 용도이며, Gmail SMTP로 보내는 발신 메일에는 적용되지 않습니다.
 
 ---
 
-## 🔧 5. 실전에서 가장 많이 막히는 오류 3가지 해결법
+## 5. 실전에서 가장 많이 막히는 오류 3가지 해결법
 
 ### 1) 라우팅 규칙을 만들었는데 테스트 메일이 안 오는 경우
 
@@ -191,7 +191,7 @@ SMTP 서버·포트·보안 연결 조합이 맞지 않을 때 발생합니다. 
 
 ---
 
-## ✅ 6. 설정 완료 최종 체크리스트
+## 6. 설정 완료 최종 체크리스트
 
 설정을 마쳤다면 아래 6가지를 순서대로 확인해 보세요.
 
@@ -204,7 +204,7 @@ SMTP 서버·포트·보안 연결 조합이 맞지 않을 때 발생합니다. 
 
 ---
 
-## ❓ 7. 자주 묻는 질문(FAQ)
+## 7. 자주 묻는 질문(FAQ)
 
 ### Q1. Cloudflare Email Routing은 정말 무료인가요?
 네. Cloudflare 무료 플랜에서 도메인당 라우팅 규칙 200개, 계정당 목적지 주소 200개(계정 내 모든 도메인 공유)를 제공하며, 수신 처리량은 무제한입니다. 별도의 메일함 저장 공간을 제공하는 서비스가 아니라 들어오는 메일을 기존 메일함으로 전달(포워딩)하는 방식이기 때문에 유지 비용이 들지 않습니다.
@@ -223,7 +223,7 @@ Google 보안 정책상 앱 비밀번호는 생성 직후 한 번만 표시되�
 
 ---
 
-## 🧭 8. 정리
+## 8. 정리
 
 Cloudflare Email Routing과 Gmail SMTP 조합은 <strong>2026년 12월까지</strong> 초기 비용 없이 도메인 이메일을 운영할 수 있는 실용적인 방법입니다. 다만 Gmail의 Send as가 2027년 1월 서드파티 주소에 대해 종료되므로, 그 이후에는 아래 대안으로 이전해야 합니다. 수신(Cloudflare Email Routing)은 계속 무료로 유지할 수 있습니다.
 
@@ -242,17 +242,17 @@ Cloudflare Email Routing과 Gmail SMTP 조합은 <strong>2026년 12월까지</st
 
 편의성만 보고 <strong>Catch-all을 열어 두거나, SPF 레코드 중복·DMARC 정책 충돌을 방치하면</strong> 오히려 스팸과 배달 실패로 이어지기 쉽습니다. 오늘 정리한 설정과 보안 체크리스트를 기준으로 점검해 보세요.
 
-> <strong>기준일</strong>: 2026년 12월 7일. Cloudflare Email Service 공식 문서(라우팅·DNS·한도·요금)와 Google 계정 앱 비밀번호·Gmail SMTP·Send as 변경 공지를 기준으로 작성했습니다. Gmail의 Send as는 2027년 1월 서드파티 주소에 대해 종료될 예정이며, 서비스 UI 명칭과 무료 한도는 정책 변경에 따라 달라질 수 있습니다.
+><strong>기준일</strong>: 2026년 12월 7일. Cloudflare Email Service 공식 문서(라우팅·DNS·한도·요금)와 Google 계정 앱 비밀번호·Gmail SMTP·Send as 변경 공지를 기준으로 작성했습니다. Gmail의 Send as는 2027년 1월 서드파티 주소에 대해 종료될 예정이며, 서비스 UI 명칭과 무료 한도는 정책 변경에 따라 달라질 수 있습니다.
 
-> <strong>참고 자료 및 함께 보면 좋은 글</strong>
+><strong>참고 자료 및 함께 보면 좋은 글</strong>
 >
-> - [Cloudflare Email Service 공식 문서](https://developers.cloudflare.com/email-service/)
-> - [Cloudflare Email Service 한도](https://developers.cloudflare.com/email-service/platform/limits/)
-> - [Cloudflare Email Service 요금](https://developers.cloudflare.com/email-service/platform/pricing/)
-> - [Google 계정 고객센터: 앱 비밀번호로 로그인하기](https://support.google.com/accounts/answer/185833?hl=ko)
-> - [Gmail 고객센터: 다른 주소나 별칭으로 이메일 보내기](https://support.google.com/mail/answer/22370?hl=ko)
-> - [Gmail 고객센터: 서드파티 이메일 계정 지원 변경사항](https://support.google.com/mail/answer/17101213?hl=ko)
-> - [Gmail 고객센터: 메일 주고받기 한도](https://support.google.com/mail/answer/22839?hl=ko)
-> - [Cloudflare 웹 성능 설정: 캐시·SSL·압축 실전 가이드](/posts/20261111-1-cloudflare-web-performance-cache-ssl-guide/)
-> - [Cloudflare Speed 추천 설정, 정적 블로그에서 실제로 달라진 것](/posts/20261114-1-cloudflare-speed-recommended-settings-static-blog/)
-> - [커스텀 도메인 이전 후 GSC 색인·리다이렉트·브레드크럼 실전 가이드](/posts/20261120-1-custom-domain-migration-gsc-indexing-breadcrumbs-guide/)
+>- [Cloudflare Email Service 공식 문서](https://developers.cloudflare.com/email-service/)
+>- [Cloudflare Email Service 한도](https://developers.cloudflare.com/email-service/platform/limits/)
+>- [Cloudflare Email Service 요금](https://developers.cloudflare.com/email-service/platform/pricing/)
+>- [Google 계정 고객센터: 앱 비밀번호로 로그인하기](https://support.google.com/accounts/answer/185833?hl=ko)
+>- [Gmail 고객센터: 다른 주소나 별칭으로 이메일 보내기](https://support.google.com/mail/answer/22370?hl=ko)
+>- [Gmail 고객센터: 서드파티 이메일 계정 지원 변경사항](https://support.google.com/mail/answer/17101213?hl=ko)
+>- [Gmail 고객센터: 메일 주고받기 한도](https://support.google.com/mail/answer/22839?hl=ko)
+>- [Cloudflare 웹 성능 설정: 캐시·SSL·압축 실전 가이드](/posts/20261111-1-cloudflare-web-performance-cache-ssl-guide/)
+>- [Cloudflare Speed 추천 설정, 정적 블로그에서 실제로 달라진 것](/posts/20261114-1-cloudflare-speed-recommended-settings-static-blog/)
+>- [커스텀 도메인 이전 후 GSC 색인·리다이렉트·브레드크럼 실전 가이드](/posts/20261120-1-custom-domain-migration-gsc-indexing-breadcrumbs-guide/)

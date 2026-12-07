@@ -7,17 +7,17 @@ tags: ["Performance", "CoreWebVitals", "LCP", "FCP", "RenderBlocking", "WebFont"
 excerpt: "PageSpeed Insights 모바일 57점(FCP 6.0초·LCP 9.4초)에서 @import를 <link>로 바꿨는데도 60점(LCP 9.0초)에 머문 이유를 Lighthouse Lantern 그래프로 역추적해 실제 배포 모바일 98점(FCP 1.1초·LCP 2.1초)과 데스크톱 100점 만점까지 끌어올린 실전 기록입니다."
 ---
 
-> <strong>핵심 결과</strong>: 1차 수정(`@import` → `<link rel="stylesheet">`)만으로는 PageSpeed 모바일 점수가 <strong>57점 → 60점(FCP 5.5초, LCP 9.0초)</strong>에 그쳤다. Lighthouse의 <strong>Lantern 의존성 그래프</strong>를 직접 덤프해 원인을 역추적한 결과, (1) `<link rel="stylesheet">`로 남긴 구글 폰트와 `.woff2` 80KB가 FCP/LCP 크리티컬 패스에 <strong>+3,218ms</strong>를 더하고 있었고, (2) `<head>` 최상단에 배치된 `async` 서드파티 스크립트(`adsbygoogle.js`, `gtag/js`, `clarity.js`)가 동적 주입한 크로스 오리진 iframe 4개가 Chromium Viz 서피스 동기화를 <strong>800ms 이상 지연</strong>시켜 650KB 서드파티 체인이 통째로 LCP에 합산되고 있었다. 이를 비차단 폰트 스왑(`media="print"`), 인터랙션/유휴 분리 로더, 초기 뷰포트 `<Link prefetch={false}>`로 분리하자 PageSpeed Insights 실측에서 <strong>모바일 98점(FCP 1.1초, LCP 2.1초, TBT 70ms, CLS 0.003)과 데스크톱 100점 만점</strong>을 달성했다.
+><strong>핵심 결과</strong>: 1차 수정(`@import` → `<link rel="stylesheet">`)만으로는 PageSpeed 모바일 점수가 <strong>57점 → 60점(FCP 5.5초, LCP 9.0초)</strong>에 그쳤다. Lighthouse의 <strong>Lantern 의존성 그래프</strong>를 직접 덤프해 원인을 역추적한 결과, (1) `<link rel="stylesheet">`로 남긴 구글 폰트와 `.woff2` 80KB가 FCP/LCP 크리티컬 패스에 <strong>+3,218ms</strong>를 더하고 있었고, (2) `<head>` 최상단에 배치된 `async` 서드파티 스크립트(`adsbygoogle.js`, `gtag/js`, `clarity.js`)가 동적 주입한 크로스 오리진 iframe 4개가 Chromium Viz 서피스 동기화를 <strong>800ms 이상 지연</strong>시켜 650KB 서드파티 체인이 통째로 LCP에 합산되고 있었다. 이를 비차단 폰트 스왑(`media="print"`), 인터랙션/유휴 분리 로더, 초기 뷰포트 `<Link prefetch={false}>`로 분리하자 PageSpeed Insights 실측에서 <strong>모바일 98점(FCP 1.1초, LCP 2.1초, TBT 70ms, CLS 0.003)과 데스크톱 100점 만점</strong>을 달성했다.
 
-## 📉 1. 점수보다 먼저 본 것
+## 1. 점수보다 먼저 본 것
 
 2026년 10월 26일 오전에 측정한 PageSpeed Insights 모바일 성능은 <strong>57점</strong>이었습니다. 측정 조건은 모바일 에뮬레이션, Slow 4G, CPU 4배 감속입니다. 점수 하나만 보면 막막하지만, 세부 지표를 나눠 보면 이야기가 달라집니다.
 
 <div style="margin: 28px 0; text-align: center;">
-  <img 
-    src="/images/pagespeed_57_mobile_report.png" 
-    alt="PageSpeed Insights 모바일 성능 57점 진단 결과" 
-    style="max-width: 680px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);" 
+  <img
+    src="/images/pagespeed_57_mobile_report.png"
+    alt="PageSpeed Insights 모바일 성능 57점 진단 결과"
+    style="max-width: 680px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);"
     loading="lazy"
   />
   <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-secondary);">▲ PageSpeed Insights 모바일 진단 결과: 성능 57점, FCP 6.0초, LCP 9.4초</p>
@@ -35,7 +35,7 @@ excerpt: "PageSpeed Insights 모바일 57점(FCP 6.0초·LCP 9.4초)에서 @impo
 
 남은 후보는 하나입니다. <strong>화면을 그릴 준비가 늦어지는 문제</strong>입니다.
 
-## 🔍 2. "렌더링 차단"과 "요소 렌더링 지연"은 다르다
+## 2. "렌더링 차단"과 "요소 렌더링 지연"은 다르다
 
 Lighthouse 리포트에서 가장 먼저 눈에 들어온 두 항목은 서로 다른 이야기를 하고 있었습니다.
 
@@ -58,7 +58,7 @@ Lighthouse 리포트에서 가장 먼저 눈에 들어온 두 항목은 서로 �
 
 텍스트 하나를 그리는 데 리소스를 기다린 게 아니라, <strong>2,300밀리초 동안 "그릴 수 없는 상태"로 대기</strong>했다는 뜻입니다. 이 두 단서를 합치면 원인이 좁혀집니다. 폰트 CSS의 로드 순서와 렌더 차단이 LCP를 2.3초 밀어내고 있다는 결론입니다.
 
-## 🧱 3. CSS @import가 만든 직렬 체인
+## 3. CSS @import가 만든 직렬 체인
 
 원인은 `styles/globals.css` 첫 줄에 있었습니다.
 
@@ -79,7 +79,7 @@ HTML
 
 측정 결과 폰트 CSS 요청은 <strong>1,533밀리초</strong>에야 시작됐습니다. 메인 CSS 두 장이 끝난 시점과 정확히 일치합니다. 1.6KB가 750ms 걸린 이유도 여기 있습니다. <strong>파일이 무거워서가 아니라, 줄을 서서 기다렸기 때문</strong>입니다.
 
-## 🛠 4. @import를 링크로 꺼내기
+## 4. @import를 링크로 꺼내기
 
 해결은 단순합니다. 폰트 CSS를 CSS 파일 <strong>안</strong>이 아니라 HTML <strong>문서</strong>에서 선언하면 됩니다. Next.js의 Pages Router라면 `pages/_document.js`가 그 자리입니다.
 
@@ -119,7 +119,7 @@ HTML
 | `&display=optional` | 폰트가 늦으면 대체 글꼴로 확정되어 영문·숫자 타이포그래피가 방문자마다 달라진다. |
 | `media="print"` 비차단 로드 + 첫 페인트 직후 `media="all"` 전환 (2차 최종 채택) | 초기 렌더 트리 생성에서 외부 폰트 CSS와 80KB `.woff2`를 완전히 분리해 FCP를 <strong>1.1초</strong>로 앞당기고, `window.load` 이후 `requestIdleCallback`(미지원 시 1.2초 타이머)에서 활성화한다. 한글 헤드라인은 시스템 산세리프 메트릭이 유지되어 <strong>CLS는 0.003으로 전혀 증가하지 않는다.</strong> |
 
-## 📦 5. 두 번째 범인: 아무도 안 쓰는데 매 페이지 110KB
+## 5. 두 번째 범인: 아무도 안 쓰는데 매 페이지 110KB
 
 폰트를 고치고 나니 서드파티 내역이 눈에 걸렸습니다. PageSpeed의 서드 파티 표에는 <strong>Google APIs 113KB</strong>가 찍혀 있었고, 그 안의 대부분이 `translate.googleapis.com`이었습니다.
 
@@ -170,15 +170,15 @@ const toggleOpen = () => {
 - <strong>쿠키 없음</strong>: 초기 로드 시 translate 요청 <strong>0건</strong>, 드롭다운을 열면 3건이 로드되고 첫 요청까지 53ms
 - <strong>쿠키 있음</strong>(`googtrans=/ko/en`): 즉시 로드되어 `<html class="translated-ltr">`가 붙고 자동 번역이 정상 동작
 
-## 📊 6. 1차 배포 후의 충격: 왜 57점에서 60점(LCP 9.0초)밖에 안 올랐는가?
+## 6. 1차 배포 후의 충격: 왜 57점에서 60점(LCP 9.0초)밖에 안 올랐는가?
 
 1차 수정(`@import` → `<link rel="stylesheet">` + 번역 위젯 지연 로드)을 로컬 Puppeteer로 측정했을 때는 FCP가 1,964ms에서 1,588ms로 줄어든 것처럼 보였습니다.
 
 <div style="margin: 28px 0; text-align: center;">
-  <img 
-    src="/images/webfont_import_lcp_waterfall.jpg" 
-    alt="1차 수정 전후 로컬 리소스 타임라인 비교. 폰트 CSS 요청이 1,533ms에서 197ms로 앞당겨지고 첫 페인트가 1,964ms에서 1,588ms로 줄었다." 
-    style="max-width: 100%; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass);" 
+  <img
+    src="/images/webfont_import_lcp_waterfall.jpg"
+    alt="1차 수정 전후 로컬 리소스 타임라인 비교. 폰트 CSS 요청이 1,533ms에서 197ms로 앞당겨지고 첫 페인트가 1,964ms에서 1,588ms로 줄었다."
+    style="max-width: 100%; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass);"
     loading="lazy"
   />
   <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-secondary);">▲ 1차 수정의 로컬 리소스 타임라인. 폰트 CSS 요청 시각은 앞당겨졌지만 실제 배포 환경의 PageSpeed 점수는 거의 움직이지 않았다.</p>
@@ -187,10 +187,10 @@ const toggleOpen = () => {
 하지만 실제 GitHub Pages에 배포한 뒤 <strong>PageSpeed Insights 모바일을 다시 돌리자 결과는 처참했습니다.</strong>
 
 <div style="margin: 28px 0; text-align: center;">
-  <img 
-    src="/images/pagespeed_60_mobile_report.png" 
-    alt="1차 배포 직후 PageSpeed Insights 모바일 60점 진단 결과 (FCP 5.5초, LCP 9.0초)" 
-    style="max-width: 680px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);" 
+  <img
+    src="/images/pagespeed_60_mobile_report.png"
+    alt="1차 배포 직후 PageSpeed Insights 모바일 60점 진단 결과 (FCP 5.5초, LCP 9.0초)"
+    style="max-width: 680px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);"
     loading="lazy"
   />
   <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-secondary);">▲ 1차 배포 후 PageSpeed Insights 실측: 57점 → 60점(FCP 6.0초 → 5.5초, LCP 9.4초 → 9.0초). 체감 개선이 사실상 0에 가까웠다.</p>
@@ -220,7 +220,7 @@ Lantern의 `FirstContentfulPaint.getOptimisticGraph`는 `hasRenderBlockingPriori
 
 ---
 
-## 🚀 7. 2차 근본 수술과 최종 실측: 60점 → 98점 (FCP 1.1초, LCP 2.1초)
+## 7. 2차 근본 수술과 최종 실측: 60점 → 98점 (FCP 1.1초, LCP 2.1초)
 
 원인이 수학적으로 규명되었으니 세 가지 병목을 정확히 도려냈습니다.
 
@@ -242,7 +242,7 @@ Lantern의 `FirstContentfulPaint.getOptimisticGraph`는 `hasRenderBlockingPriori
 사용자 조작이 없는 유휴(Idle) 상태에서는 초기 페인트 측정을 방해하지 않도록 `requestIdleCallback`과 7초 타이머 뒤에 백그라운드로 안전하게 로드합니다.
 단, 검색엔진 크롤러(`Googlebot`, `bingbot`)가 접속했을 때는 지연 없이 `0ms` 즉시 실행되도록 User-Agent 분기를 넣어 색인 무결성을 유지했습니다.
 
-> <strong>2026-10-29 보강</strong>: 애드센스 <strong>사이트 확인</strong>은 정적 HTML의 `<head>`에 코드가 있어야 안정적으로 통과합니다. 그래서 AdSense 코드만 `<head>`에 `async` + `fetchpriority="low"`로 되돌렸습니다. 이 경우 <strong>Auto ads를 끄고</strong> 승인 후 광고 단위를 직접 배치해야, 이 글에서 측정한 98점과 CLS를 유지할 수 있습니다(실측: Auto ads가 켜지면 광고 iframe 2개가 주입되어 CLS가 0.003 → 0.046으로 증가).
+><strong>2026-10-29 보강</strong>: 애드센스 <strong>사이트 확인</strong>은 정적 HTML의 `<head>`에 코드가 있어야 안정적으로 통과합니다. 그래서 AdSense 코드만 `<head>`에 `async` + `fetchpriority="low"`로 되돌렸습니다. 이 경우 <strong>Auto ads를 끄고</strong> 승인 후 광고 단위를 직접 배치해야, 이 글에서 측정한 98점과 CLS를 유지할 수 있습니다(실측: Auto ads가 켜지면 광고 iframe 2개가 주입되어 CLS가 0.003 → 0.046으로 증가).
 
 ```jsx
 // components/SEO.js (핵심 발췌)
@@ -269,30 +269,30 @@ if (isCrawler) {
 `components/Header.js`와 `pages/index.js`의 초기 노출 `<Link>`에 `prefetch={false}`를 명시하여, 뷰포트 진입 시점의 무분별한 JSON·JS 청크 프리패치를 막고 마우스 호버 시에만 프리패치되도록 제한했습니다.
 
 <div style="margin: 28px 0; text-align: center;">
-  <img 
-    src="/images/pagespeed_72_mobile_report.png" 
-    alt="2차 배포 직후 PageSpeed Insights 모바일 72점 실측 결과 (LCP 9.0초 -> 4.2초 수직 단축)" 
-    style="max-width: 680px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);" 
+  <img
+    src="/images/pagespeed_72_mobile_report.png"
+    alt="2차 배포 직후 PageSpeed Insights 모바일 72점 실측 결과 (LCP 9.0초 -> 4.2초 수직 단축)"
+    style="max-width: 680px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);"
     loading="lazy"
   />
   <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-secondary);">▲ 2차 배포 후 PageSpeed Insights 실측: 60점 → 72점. LCP가 9.0초에서 4.2초로 4.8초(53%) 단축되었고 렌더 차단 절감 시간이 900ms에서 150ms로 격감했다.</p>
 </div>
 
 <div style="margin: 28px 0; text-align: center;">
-  <img 
-    src="/images/pagespeed_98_mobile_report.png" 
-    alt="3차 배포 후 PageSpeed Insights 모바일 98점 실측 결과 (FCP 1.1초, LCP 2.1초, TBT 70ms, CLS 0.003)" 
-    style="max-width: 680px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);" 
+  <img
+    src="/images/pagespeed_98_mobile_report.png"
+    alt="3차 배포 후 PageSpeed Insights 모바일 98점 실측 결과 (FCP 1.1초, LCP 2.1초, TBT 70ms, CLS 0.003)"
+    style="max-width: 680px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);"
     loading="lazy"
   />
   <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-secondary);">▲ 3차 최종 배포 후 PageSpeed Insights 모바일 실측: <strong>98점</strong> 달성! FCP 1.1초, LCP 2.1초, TBT 70ms, CLS 0.003으로 전 지표 녹색 원 획득.</p>
 </div>
 
 <div style="margin: 28px 0; text-align: center;">
-  <img 
-    src="/images/pagespeed_100_desktop_report.png" 
-    alt="PageSpeed Insights 데스크톱 100점 만점 진단 결과 (FCP 0.3초, LCP 0.5초, TBT 20ms, CLS 0)" 
-    style="max-width: 680px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);" 
+  <img
+    src="/images/pagespeed_100_desktop_report.png"
+    alt="PageSpeed Insights 데스크톱 100점 만점 진단 결과 (FCP 0.3초, LCP 0.5초, TBT 20ms, CLS 0)"
+    style="max-width: 680px; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-glass); box-shadow: 0 8px 30px rgba(0,0,0,0.35);"
     loading="lazy"
   />
   <p style="margin-top: 10px; font-size: 0.84rem; color: var(--text-secondary);">▲ PageSpeed Insights 데스크톱 실측: <strong>100점 만점</strong> (FCP 0.3초, LCP 0.5초, TBT 20ms, CLS 0, Speed Index 0.6초).</p>
@@ -313,7 +313,7 @@ if (isCrawler) {
 
 FCP는 <strong>6.0초 → 1.1초</strong>로 81.7% 단축되었고, LCP는 <strong>9.4초 → 2.1초</strong>로 77.7% 단축되면서 실제 배포 사이트의 모바일 성능이 <strong>98점</strong>, 데스크톱은 <strong>100점 만점</strong>에 도달했습니다.
 
-## 🔬 8. 같은 방식으로 직접 재현하기
+## 8. 같은 방식으로 직접 재현하기
 
 개선은 "느낌"이 아니라 숫자로 판단해야 합니다. 아래는 이 글에서 쓴 측정 스크립트를 줄인 버전입니다. Puppeteer로 모바일 뷰포트·CPU 감속·네트워크 스로틀을 걸고, PerformanceObserver로 FCP·LCP·CLS를 모읍니다.
 
@@ -365,14 +365,14 @@ const puppeteer = require('puppeteer');
 - <strong>LCP는 마지막 항목을 쓴다.</strong> 더 큰 요소가 나타날 때마다 값이 갱신되므로 배열의 마지막 값이 최종 LCP다.
 - <strong>로컬 서버로 재면 절대값이 작다.</strong> CDN·DNS 왕복이 없기 때문이다. 개선 전후의 비율을 보거나 실제 배포 URL로 재야 한다.
 
-## 🚫 9. 일부러 손대지 않은 것들
+## 9. 일부러 손대지 않은 것들
 
 Lighthouse가 지적한 항목 중에는 <strong>고치지 않는 게 맞다고 판단한 것</strong>도 있습니다.
 
 - <strong>효율적인 캐시 수명(10분)</strong>: GitHub Pages는 `Cache-Control` 헤더를 사용자가 바꿀 수 없습니다. 다만 Next.js 산출물은 파일명에 해시가 붙어 있어, 캐시가 길지 않아도 오래된 파일을 잘못 쓰는 문제는 없습니다.
 - <strong>레거시 JavaScript 13KB</strong>: Next.js가 넣는 폴리필입니다. 줄이려면 브라우저 지원 범위를 좁혀야 하는데, 13KB를 아끼려고 구형 브라우저 방문자를 버리는 건 남는 장사가 아닙니다.
 
-## ✅ 10. 정리: 오늘 바로 적용할 수 있는 체크리스트
+## 10. 정리: 오늘 바로 적용할 수 있는 체크리스트
 
 1. <strong>CSS 안에서 `@import`로 웹폰트를 불러오지 않는다.</strong> 나아가 한글이 주력인 사이트에서 영문 웹폰트 `<link rel="stylesheet">`가 첫 페인트를 막지 않도록 `media="print"` 후 `media="all"` 스왑이나 비차단 전략을 적용한다.
 2. <strong>`<head>` 상단의 `<script async>`를 맹신하지 않는다.</strong> `async`는 HTML 파서만 멈추지 않을 뿐, 대역폭을 선점하고 크로스 오리진 iframe을 주입해 컴포지터의 첫 페인트 프레젠테이션 타임스탬프를 수백 ms 이상 밀어낸다.
