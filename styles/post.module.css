@@ -947,6 +947,10 @@
   }
 }
 
+.content :global(.mermaid foreignObject) {
+  overflow: visible;
+}
+
 .content :global(.mermaid span),
 .content :global(.mermaid p),
 .content :global(.mermaid div),
@@ -954,12 +958,20 @@
 .content :global(.mermaid .edgeLabel),
 .content :global(.mermaid .cluster-label) {
   color: #f1f5f9 !important;
-  font-weight: 600;
+  font-weight: 500;
+}
+
+.content :global(.mermaid p) {
+  margin: 0 !important;
+  line-height: 1.45;
 }
 
 .content :global(.mermaid .edgeLabel .labelBkg),
 .content :global(.mermaid .edgeLabel p) {
   background-color: #181e2c !important;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
 }
 
 :global(html.light) .content :global(.mermaid span),
