@@ -20,10 +20,6 @@ concurrency:
   group: "pages"
   cancel-in-progress: true
 
-# Suppress runner transition warning cleanly
-env:
-  ACTIONS_RUNNER_FORCE_NODE24: true
-
 jobs:
   build-and-deploy:
     environment:
@@ -34,22 +30,36 @@ jobs:
     steps:
       # 1. 소스 체크아웃 (전체 히스토리 보존하여 정확한 git log lastmod 추출)
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      # 2. 가장 검증된 Node.js 22 Active LTS 환경 설정 (프로젝트 안전성 최우선)
+      # 2. Node.js 26 Active LTS 환경 설정
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '26'
           cache: 'npm'
 
       # 3. 의존성 설치
       - name: Install dependencies
         run: npm ci
 
-      # 4. 정적 사이트 빌드
+      # 4. 단위 테스트 실행
+      - name: Run tests
+        run: npm test
+
+      # 5. Next.js 빌드 캐시 복원
+      - name: Cache Next.js build
+        uses: actions/cache@v6
+        with:
+          path: .next/cache
+          key: ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-${{ hashFiles('pages/**', 'components/**', 'lib/**', 'styles/**') }}
+          restore-keys: |
+            ${{ runner.os }}-nextjs-${{ hashFiles('package-lock.json') }}-
+            ${{ runner.os }}-nextjs-
+
+      # 6. 정적 사이트 빌드
       - name: Build
         run: npm run build
         env:
@@ -59,27 +69,27 @@ jobs:
           GA_SERVICE_ACCOUNT_KEY: ${{ secrets.GA_SERVICE_ACCOUNT_KEY }}
           GA_PROPERTY_ID: ${{ secrets.GA_PROPERTY_ID }}
 
-      # 5. GitHub Pages 환경 설정
+      # 7. GitHub Pages 환경 설정
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
-      # 6. 빌드 파일 진단
+      # 8. 빌드 파일 진단
       - name: Show built files
         run: |
           echo "Files in out:"
           ls -la out || true
           du -sh out || true
 
-      # 7. 빌드 결과물 아티팩트 업로드
+      # 9. 빌드 결과물 아티팩트 업로드
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./out
 
-      # 8. GitHub Pages 정식 배포
+      # 10. GitHub Pages 정식 배포
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
       # 9. 검색엔진 실시간 자동 핑 (IndexNow: Bing, Naver, Yandex, Seznam, Yep)
       #    ⚠️ Google 은 IndexNow 미지원 → Google 색인은 Search Console 수동 요청만 가능.
