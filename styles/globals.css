@@ -5,6 +5,7 @@
  */
 
 :root {
+  color-scheme: dark;
   /* HSL Color System - Dark Theme (Default) */
   --bg-primary: hsl(224, 25%, 8%);      /* Deep Slate Near-Black */
   --bg-secondary: hsl(224, 20%, 12%);   /* Card/Panel Slate */
@@ -41,6 +42,7 @@
 
 /* Light Theme Overrides */
 :root.light {
+  color-scheme: light;
   --bg-primary: hsl(220, 20%, 97%);      /* Soft Light Slate Gray */
   --bg-secondary: hsl(0, 0%, 100%);      /* Pure White */
   --bg-tertiary: hsl(220, 15%, 92%);     /* Slightly Darker for Hover */
@@ -55,6 +57,7 @@
   
   /* Bright Accent Adjustments for Light Contrast */
   --accent-light: hsl(263, 75%, 55%);
+  --accent-secondary: hsl(199, 89%, 34%);
   --accent-gradient: linear-gradient(135deg, hsl(263, 75%, 55%), hsl(190, 85%, 45%));
 }
 

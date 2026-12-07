@@ -21,6 +21,10 @@
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
 }
 
+:global(html.light) .heroBanner {
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+}
+
 .heroBanner::before {
   content: '';
   position: absolute;
@@ -181,6 +185,65 @@
   box-shadow: 0 12px 30px rgba(217, 119, 6, 0.2);
 }
 
+/* Light Mode TOP 3 Podium: 메탈릭 대각선 그라데이션 + 고대비 테두리 */
+:global(html.light) .podiumCard {
+  background: #ffffff;
+  border-width: 1.5px;
+}
+
+:global(html.light) .podiumCard1 {
+  background: linear-gradient(155deg, #fde68a 0%, #fef3c7 36%, #fffbeb 74%, #ffffff 100%);
+  border-color: rgba(217, 119, 6, 0.52);
+  box-shadow: 0 8px 24px rgba(217, 119, 6, 0.16);
+}
+:global(html.light) .podiumCard1:hover {
+  background: linear-gradient(155deg, #fcd34d 0%, #fef3c7 40%, #fffbeb 76%, #ffffff 100%);
+  border-color: #d97706;
+  box-shadow: 0 14px 30px rgba(217, 119, 6, 0.25);
+}
+
+:global(html.light) .podiumCard2 {
+  background: linear-gradient(155deg, #cbd5e1 0%, #e2e8f0 36%, #f1f5f9 74%, #ffffff 100%);
+  border-color: rgba(71, 85, 105, 0.48);
+  box-shadow: 0 8px 24px rgba(71, 85, 105, 0.16);
+}
+:global(html.light) .podiumCard2:hover {
+  background: linear-gradient(155deg, #94a3b8 0%, #e2e8f0 40%, #f1f5f9 76%, #ffffff 100%);
+  border-color: #475569;
+  box-shadow: 0 14px 30px rgba(71, 85, 105, 0.24);
+}
+
+:global(html.light) .podiumCard3 {
+  background: linear-gradient(155deg, #fdba74 0%, #ffedd5 36%, #fff7ed 74%, #ffffff 100%);
+  border-color: rgba(194, 65, 12, 0.48);
+  box-shadow: 0 8px 24px rgba(194, 65, 12, 0.15);
+}
+:global(html.light) .podiumCard3:hover {
+  background: linear-gradient(155deg, #fb923c 0%, #ffedd5 40%, #fff7ed 76%, #ffffff 100%);
+  border-color: #c2410c;
+  box-shadow: 0 14px 30px rgba(194, 65, 12, 0.23);
+}
+
+:global(html.light) .podiumRankBadge {
+  padding: 3px 10px;
+  border-radius: 9999px;
+}
+
+:global(html.light) .podiumCard1 .podiumRankBadge {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+:global(html.light) .podiumCard2 .podiumRankBadge {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(71, 85, 105, 0.32);
+}
+
+:global(html.light) .podiumCard3 .podiumRankBadge {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(194, 65, 12, 0.32);
+}
+
 .podiumTopRow {
   display: flex;
   align-items: center;
@@ -199,9 +262,9 @@
 .rank1Color { color: #fbbf24; }
 :global(html.light) .rank1Color { color: #92400e; }
 .rank2Color { color: #cbd5e1; }
-:global(html.light) .rank2Color { color: #334155; }
+:global(html.light) .rank2Color { color: #1e293b; }
 .rank3Color { color: #d97706; }
-:global(html.light) .rank3Color { color: #92400e; }
+:global(html.light) .rank3Color { color: #9a3412; }
 
 .changePill {
   display: inline-flex;

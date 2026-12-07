@@ -186,6 +186,12 @@
   margin-bottom: 28px;
 }
 
+:global(html.light) .content pre {
+  background-color: #f6f8fa;
+  border-color: rgba(15, 23, 42, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
 .content code {
   background-color: rgba(255, 255, 255, 0.05);
   padding: 3px 6px;
@@ -199,6 +205,11 @@
   overflow-wrap: anywhere;
 }
 
+:global(html.light) .content code {
+  background-color: #eef2f6;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
 .content pre code {
   background: none;
   padding: 0;
@@ -209,6 +220,12 @@
   word-break: normal;
 }
 
+:global(html.light) .content pre code {
+  background: none;
+  border: none;
+  color: #1e293b;
+}
+
 .content blockquote {
   margin: 32px 0;
   padding: 8px 24px;
@@ -217,6 +234,10 @@
   border-radius: 0 12px 12px 0;
   font-style: italic;
   color: var(--text-primary);
+}
+
+:global(html.light) .content blockquote {
+  background-color: rgba(15, 23, 42, 0.03);
 }
 
 .content blockquote p {
@@ -279,6 +300,12 @@
   letter-spacing: -0.01em;
 }
 
+:global(html.light) .tableResponsiveWrapper th,
+:global(html.light) .content :global(.table-responsive-wrapper) th,
+:global(html.light) .content table th {
+  background-color: #f1f5f9;
+}
+
 .tableResponsiveWrapper th:first-child,
 .tableResponsiveWrapper td:first-child,
 .content :global(.table-responsive-wrapper) th:first-child,
@@ -306,6 +333,12 @@
 .content :global(.table-responsive-wrapper) tr:hover td,
 .content table tr:hover td {
   background-color: rgba(255, 255, 255, 0.02);
+}
+
+:global(html.light) .tableResponsiveWrapper tr:hover td,
+:global(html.light) .content :global(.table-responsive-wrapper) tr:hover td,
+:global(html.light) .content table tr:hover td {
+  background-color: rgba(15, 23, 42, 0.025);
 }
 
 /* 🖥️ PC/데스크톱(769px 이상): 100% 꽉 채운 균등 분할 */
@@ -708,6 +741,25 @@
   color: #10b981;
 }
 
+:global(html.light) .copyCodeBtn {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #334155;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+:global(html.light) .copyCodeBtn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+  border-color: var(--accent-light);
+}
+
+:global(html.light) .copyCodeBtnCopied {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(5, 150, 105, 0.45);
+  color: #047857;
+}
+
 /* 3. Social Share Bar (Unified High-End Tech Magazine Layout) */
 .shareSection {
   margin: 40px 0 32px 0;
@@ -799,6 +851,24 @@
   border-color: #ffffff;
   color: #ffffff;
   box-shadow: 0 6px 18px rgba(255, 255, 255, 0.2);
+}
+
+:global(html.light) .shareSection {
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+
+:global(html.light) .shareBtn {
+  background: rgba(15, 23, 42, 0.03);
+}
+
+:global(html.light) .shareBtn:hover {
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+}
+
+:global(html.light) .shareBtnX:hover {
+  border-color: #0f172a;
+  color: #0f172a;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
 }
 
 /* 5. Threads */

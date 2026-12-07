@@ -5,20 +5,32 @@
   height: 100vh;
   pointer-events: none;
   z-index: 40;
+  transition: opacity 0.3s ease;
 }
 
-.toggleBtn {
+.canvasSubtle {
+  opacity: 0.62;
+}
+
+.controlWrap {
   position: fixed;
   top: 84px;
   right: 20px;
-  z-index: 60;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.toggleBtn {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 6px 13px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(15, 23, 42, 0.76);
+  background: rgba(15, 23, 42, 0.78);
   color: #e2e8f0;
   font-family: inherit;
   font-size: 0.76rem;
@@ -26,14 +38,26 @@
   letter-spacing: 0.01em;
   line-height: 1;
   cursor: pointer;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
   transition: background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.15s ease;
 }
 
 .toggleBtnOff {
   opacity: 0.72;
+}
+
+.toggleBtn:hover {
+  background: rgba(30, 41, 59, 0.92);
+  border-color: rgba(255, 255, 255, 0.34);
+  transform: translateY(-1px);
+}
+
+.toggleBtn:focus-visible,
+.chip:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
 }
 
 .toggleDot {
@@ -49,48 +73,124 @@
   box-shadow: none;
 }
 
-.toggleBtn:hover {
-  background: rgba(30, 41, 59, 0.88);
-  border-color: rgba(255, 255, 255, 0.32);
-  transform: translateY(-1px);
+.panel {
+  width: min(286px, calc(100vw - 28px));
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid var(--border-glass-active);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.toggleBtn:focus-visible {
-  outline: 2px solid var(--accent-light);
-  outline-offset: 2px;
+.panelTopRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.groupTitle {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #94a3b8;
+  letter-spacing: 0.02em;
+  padding-left: 2px;
+}
+
+.chipGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.chip:hover {
+  background: rgba(138, 43, 226, 0.22);
+  border-color: rgba(192, 132, 252, 0.5);
+}
+
+.chipActive {
+  background: var(--accent-gradient);
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 700;
 }
 
 :global(:root.light) .toggleBtn {
-  background: rgba(255, 255, 255, 0.86);
+  background: rgba(255, 255, 255, 0.88);
   color: #334155;
   border-color: rgba(15, 23, 42, 0.14);
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
 }
 
-:global(:root.light) .toggleBtn:hover {
-  background: rgba(255, 255, 255, 0.98);
-  border-color: rgba(15, 23, 42, 0.24);
+:global(:root.light) .panel {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 16px 38px rgba(15, 23, 42, 0.16);
+}
+
+:global(:root.light) .groupTitle {
+  color: #64748b;
+}
+
+:global(:root.light) .chip {
+  background: rgba(15, 23, 42, 0.04);
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #334155;
+}
+
+:global(:root.light) .chipActive {
+  color: #ffffff;
 }
 
 @media (max-width: 640px) {
-  .toggleBtn {
+  .controlWrap {
     top: 78px;
     right: 14px;
+  }
+
+  .toggleBtn {
     padding: 5px 11px;
     font-size: 0.74rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .canvas,
-  .toggleBtn {
+  .canvas {
     display: none;
   }
 }
 
 @media print {
   .canvas,
-  .toggleBtn {
+  .controlWrap {
     display: none;
   }
 }

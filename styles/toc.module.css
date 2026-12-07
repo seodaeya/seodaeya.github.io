@@ -293,3 +293,33 @@
     display: flex;
   }
 }
+
+/* Light Mode Overrides for Mobile Floating Pills & Drawer */
+:global(html.light) .mobileHomePill {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: #059669;
+  color: #047857;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+}
+
+:global(html.light) .mobileFloatingPill {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(124, 58, 237, 0.45);
+  color: #0f172a;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+}
+
+:global(html.light) .pillProgressBadge {
+  color: #6d28d9;
+  background: rgba(124, 58, 237, 0.12);
+  border-color: rgba(124, 58, 237, 0.3);
+}
+
+:global(html.light) .drawerHandleBar {
+  background: rgba(15, 23, 42, 0.2);
+}
+
+:global(html.light) .mobileTocCloseBtn {
+  background: rgba(15, 23, 42, 0.06);
+  color: #334155;
+}

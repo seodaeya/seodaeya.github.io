@@ -3,6 +3,7 @@ import Header from './Header';
 import Footer from './Footer';
 import CoupangSideBanner from './CoupangSideBanner';
 import FloatingBookmarkBanner from './FloatingBookmarkBanner';
+import SeasonalEffect from './SeasonalEffect';
 import { isAdminNoAds } from '@/lib/adPolicy';
 import { COUPANG_AFFILIATE_PAUSED } from '@/lib/coupangWidget';
 import styles from '@/styles/layout.module.css';
@@ -32,6 +33,7 @@ export default function Layout({ children }) {
       */}
       <CoupangSideBanner />
       <FloatingBookmarkBanner />
+      <SeasonalEffect />
     </>
   );
 }

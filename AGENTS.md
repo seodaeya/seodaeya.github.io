@@ -33,3 +33,9 @@
 - **When finishing a task** (when `docs/agent-log.md` exists):
   - Append a new entry at the bottom of `docs/agent-log.md` (§7 format: `[YYYY-MM-DD] sender → receiver`, thread ID, status, summary, evidence, next action, cautions) and update the matching status row in `docs/agent-threads.md` (§2).
   - **Append-only**: Never delete or overwrite historical entries.
+
+## 7. Skill Maintenance (Global Agent Skills)
+- **Source of truth**: `~/.gemini/config/skills/`. OpenCode loads it via the `skills` array in `~/.config/opencode/opencode.json`; `docs/scripts/*.mjs` are local symlinks into that tree.
+- **Before editing a skill**, read `docs/skills-audit.md` (known gaps, exact file locations, status) and `~/.gemini/config/skills/README.md` (inventory and test commands).
+- **Legacy copies**: `~/.gemini/skills/{wrangler,workers-best-practices,web-perf}` are synced mirrors, not the source. Edit `config/skills` first, then sync; do not let the two diverge.
+- **Do not** add a new skill without a `SKILL.md`, a concrete `description`, and at least one verification command. Keep long command catalogs in `references/`, not in `SKILL.md`.

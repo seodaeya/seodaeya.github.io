@@ -1,21 +1,34 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useRouter } from 'next/router';
 import styles from '@/styles/seasonalEffect.module.css';
 
-const STORAGE_KEY = 'nard-seasonal-effect';
-const WEATHER_CACHE_KEY = 'nard-local-weather-v1';
-const WEATHER_CACHE_TTL_MS = 30 * 60 * 1000; // 30분 캐시
-const DEFAULT_COORDS = { lat: 37.5665, lon: 126.978 }; // 서울 기본 폴백
+const PREF_KEY = 'nard-effect-pref-v2';
+const WEATHER_CACHE_KEY = 'nard-local-weather-v2';
+const WEATHER_CACHE_TTL_MS = 20 * 60 * 1000; // 20분 캐시
+const DEFAULT_COORDS = { lat: 37.5665, lon: 126.978 };
 
-const EFFECT_META = {
-  rain: { name: '비', icon: '🌧️' },
-  winter: { name: '겨울', icon: '❄️' },
-  spring: { name: '봄', icon: '🌸' },
-  summer: { name: '여름', icon: '✨' },
-  autumn: { name: '가을', icon: '🍂' },
-};
+const WEATHER_EFFECTS = [
+  { id: 'sunny', label: '맑음', icon: '☀️' },
+  { id: 'clear-night', label: '밤하늘', icon: '🌙' },
+  { id: 'cloudy', label: '흐림', icon: '☁️' },
+  { id: 'fog', label: '안개', icon: '🌫️' },
+  { id: 'rain', label: '비', icon: '🌧️' },
+  { id: 'thunder', label: '번개', icon: '⛈️' },
+  { id: 'snow', label: '눈', icon: '❄️' },
+];
 
-/** 기상학적 보편 계절 기간(봄 3~5월, 여름 6~8월, 가을 9~11월, 겨울 12~2월) */
+const SEASON_EFFECTS = [
+  { id: 'spring', label: '봄 · 벚꽃', icon: '🌸' },
+  { id: 'summer', label: '여름 · 반딧불', icon: '✨' },
+  { id: 'autumn', label: '가을 · 낙엽', icon: '🍂' },
+  { id: 'winter', label: '겨울 · 눈', icon: '❄️' },
+];
+
+const EFFECT_MAP = Object.fromEntries(
+  [...WEATHER_EFFECTS, ...SEASON_EFFECTS].map((item) => [item.id, item])
+);
+
 function getCurrentSeason() {
   const month = new Date().getMonth() + 1;
   if (month >= 3 && month <= 5) return 'spring';
@@ -24,29 +37,48 @@ function getCurrentSeason() {
   return 'winter';
 }
 
-/** WMO 기상 코드를 효과 모드로 매핑 (비/눈 우선, 그 외 계절 기본값) */
-function mapWeatherCodeToMode(code, fallbackSeason) {
-  const c = Number(code);
-  if (!Number.isFinite(c)) return fallbackSeason;
-  // 눈 · 진눈깨비 · 눈보라
-  if ((c >= 71 && c <= 77) || c === 85 || c === 86) return 'winter';
-  // 이슬비 · 비 · 소나기 · 뇌우
-  if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || (c >= 95 && c <= 99)) return 'rain';
-  return fallbackSeason;
+function mapOpenMeteoToEffect(current) {
+  const code = Number(current?.weather_code);
+  const rainMm = Number(current?.rain || 0) + Number(current?.showers || 0);
+  const snowCm = Number(current?.snowfall || 0);
+  const isDay = current?.is_day !== 0;
+
+  if (!Number.isFinite(code)) return null;
+  if (code >= 95 && code <= 99) return 'thunder';
+  if (snowCm > 0 || (code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
+  if (rainMm > 0 || (code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
+  if (code === 45 || code === 48) return 'fog';
+  if (code === 2 || code === 3) return 'cloudy';
+  if (code === 0 || code === 1) return isDay ? 'sunny' : 'clear-night';
+  return null;
 }
 
-function readCachedWeatherMode() {
+function mapWttrToEffect(cc) {
+  if (!cc) return null;
+  const code = Number(cc.weatherCode);
+  const precip = Number(cc.precipMM || 0);
+  const desc = String(cc.weatherDesc?.[0]?.value || '').toLowerCase();
+
+  if (desc.includes('thunder') || [200, 386, 389, 392, 395].includes(code)) return 'thunder';
+  if (desc.includes('snow') || desc.includes('blizzard') || desc.includes('sleet')) return 'snow';
+  if (precip > 0 || desc.includes('rain') || desc.includes('drizzle') || desc.includes('shower')) {
+    return 'rain';
+  }
+  if (desc.includes('fog') || desc.includes('mist')) return 'fog';
+  return null;
+}
+
+function readCachedWeather() {
   try {
     const raw = window.localStorage.getItem(WEATHER_CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (
       parsed &&
-      typeof parsed.mode === 'string' &&
-      EFFECT_META[parsed.mode] &&
+      EFFECT_MAP[parsed.effect] &&
       Date.now() - Number(parsed.ts || 0) < WEATHER_CACHE_TTL_MS
     ) {
-      return parsed.mode;
+      return parsed.effect;
     }
   } catch {
     // 무시
@@ -54,11 +86,11 @@ function readCachedWeatherMode() {
   return null;
 }
 
-function writeCachedWeatherMode(mode) {
+function writeCachedWeather(effect) {
   try {
     window.localStorage.setItem(
       WEATHER_CACHE_KEY,
-      JSON.stringify({ mode, ts: Date.now() })
+      JSON.stringify({ effect, ts: Date.now() })
     );
   } catch {
     // 무시
@@ -79,7 +111,6 @@ async function fetchJsonWithTimeout(url, timeoutMs = 4500) {
   }
 }
 
-/** 위치 권한 팝업 없이 IP 기반으로 접속자 현지 좌표를 조회한다. */
 async function resolveClientCoords() {
   const geo = await fetchJsonWithTimeout('https://get.geojs.io/v1/ip/geo.json');
   if (geo?.latitude && geo?.longitude) {
@@ -98,16 +129,27 @@ async function resolveClientCoords() {
   return DEFAULT_COORDS;
 }
 
-async function fetchLocalWeatherMode(fallbackSeason) {
+async function fetchLiveLocalEffect(fallbackSeason) {
   const { lat, lon } = await resolveClientCoords();
-  const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=weather_code&timezone=auto`;
-  const data = await fetchJsonWithTimeout(weatherUrl);
-  const code = data?.current?.weather_code;
-  if (typeof code !== 'number') return fallbackSeason;
-  return mapWeatherCodeToMode(code, fallbackSeason);
+  const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=weather_code,rain,showers,snowfall,is_day&timezone=auto`;
+  const omData = await fetchJsonWithTimeout(omUrl);
+  const omEffect = mapOpenMeteoToEffect(omData?.current);
+
+  // 비·눈·번개·안개처럼 확실한 기상 현상이면 즉시 채택
+  if (omEffect && ['rain', 'snow', 'thunder', 'fog'].includes(omEffect)) {
+    return omEffect;
+  }
+
+  // Open-Meteo가 맑음/흐림일 때 wttr.in 실시간 관측으로 약한 비/눈 교차 확인
+  const wttrUrl = `https://wttr.in/${lat.toFixed(3)},${lon.toFixed(3)}?format=j1`;
+  const wttrData = await fetchJsonWithTimeout(wttrUrl, 3500);
+  const wttrEffect = mapWttrToEffect(wttrData?.current_condition?.[0]);
+  if (wttrEffect) return wttrEffect;
+
+  return omEffect || fallbackSeason;
 }
 
-function createParticle(width, height, mode, randomY = false) {
+function createParticle(width, height, effect, randomY = false) {
   const base = {
     x: Math.random() * width,
     y: randomY ? Math.random() * height : -16 - Math.random() * 48,
@@ -116,17 +158,18 @@ function createParticle(width, height, mode, randomY = false) {
     spin: (Math.random() - 0.5) * 0.03,
   };
 
-  if (mode === 'rain') {
+  if (effect === 'rain' || effect === 'thunder') {
+    const heavy = effect === 'thunder';
     return {
       ...base,
-      len: 11 + Math.random() * 12,
-      vy: 6.5 + Math.random() * 4.5,
-      vx: -1.1 - Math.random() * 0.7,
-      alpha: 0.22 + Math.random() * 0.28,
-      width: 0.9 + Math.random() * 0.7,
+      len: (heavy ? 15 : 11) + Math.random() * 12,
+      vy: (heavy ? 9 : 6.5) + Math.random() * 4.5,
+      vx: (heavy ? -1.8 : -1.1) - Math.random() * 0.7,
+      alpha: (heavy ? 0.28 : 0.22) + Math.random() * 0.28,
+      width: (heavy ? 1.1 : 0.9) + Math.random() * 0.7,
     };
   }
-  if (mode === 'winter') {
+  if (effect === 'snow' || effect === 'winter') {
     return {
       ...base,
       r: 1.1 + Math.random() * 2.4,
@@ -136,7 +179,7 @@ function createParticle(width, height, mode, randomY = false) {
       alpha: 0.38 + Math.random() * 0.52,
     };
   }
-  if (mode === 'spring') {
+  if (effect === 'spring') {
     return {
       ...base,
       r: 3.2 + Math.random() * 3.0,
@@ -146,7 +189,7 @@ function createParticle(width, height, mode, randomY = false) {
       alpha: 0.45 + Math.random() * 0.4,
     };
   }
-  if (mode === 'autumn') {
+  if (effect === 'autumn') {
     const palette = ['#f97316', '#ea580c', '#dc2626', '#d97706'];
     return {
       ...base,
@@ -158,7 +201,42 @@ function createParticle(width, height, mode, randomY = false) {
       color: palette[Math.floor(Math.random() * palette.length)],
     };
   }
-  // summer: fireflies floating softly
+  if (effect === 'cloudy' || effect === 'fog') {
+    return {
+      ...base,
+      x: Math.random() * width,
+      y:
+        effect === 'cloudy'
+          ? 20 + Math.random() * Math.min(height * 0.36, 260)
+          : height * (0.52 + Math.random() * 0.48),
+      rx: (effect === 'fog' ? 140 : 95) + Math.random() * 140,
+      ry: (effect === 'fog' ? 42 : 34) + Math.random() * 38,
+      vx: (effect === 'fog' ? 0.14 : 0.22) + Math.random() * 0.22,
+      alpha: (effect === 'fog' ? 0.08 : 0.065) + Math.random() * 0.06,
+    };
+  }
+  if (effect === 'clear-night') {
+    return {
+      ...base,
+      x: Math.random() * width,
+      y: Math.random() * (height * 0.7),
+      r: 0.8 + Math.random() * 1.6,
+      alpha: 0.25 + Math.random() * 0.65,
+      twinkle: 0.8 + Math.random() * 2.2,
+    };
+  }
+  if (effect === 'sunny') {
+    return {
+      ...base,
+      x: width * (0.45 + Math.random() * 0.55),
+      y: Math.random() * (height * 0.55),
+      r: 14 + Math.random() * 32,
+      vx: -0.08 - Math.random() * 0.12,
+      vy: 0.05 + Math.random() * 0.1,
+      alpha: 0.04 + Math.random() * 0.06,
+    };
+  }
+  // summer: fireflies
   return {
     ...base,
     y: Math.random() * height,
@@ -171,43 +249,50 @@ function createParticle(width, height, mode, randomY = false) {
 }
 
 /**
- * 블로그 메인 화면 전용 현지 날씨·계절 자동 전환 Canvas 효과.
- * - 접속자 현지 날씨(IP 기반 좌표 → Open-Meteo, 30분 캐시)가 비/눈이면 해당 날씨 효과를 우선 노출.
- * - 맑음·흐림 또는 API 미응답 시 현재 월 기준 보편 계절 효과(봄·여름·가을·겨울)로 자동 폴백.
+ * 블로그 전역(메인·글·영상) 현지 날씨 & 계절 효과 컨트롤러.
+ * - 기본값 'auto': 접속자 현지 날씨(Open-Meteo + wttr.in 교차 확인, 20분 캐시)를 자동 표현.
+ * - 사용자는 우측 상단 패널에서 '날씨 효과 7종' 또는 '계절 효과 4종'을 직접 선택하거나 OFF 가능.
  */
 export default function SeasonalEffect() {
+  const router = useRouter();
   const canvasRef = useRef(null);
-  const [mode, setMode] = useState(null);
-  const [enabled, setEnabled] = useState(true);
+  const wrapRef = useRef(null);
+
+  const [mounted, setMounted] = useState(false);
+  const [pref, setPref] = useState('auto'); // 'auto' | 'off' | effectId
+  const [autoEffect, setAutoEffect] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const isReadingPage =
+    router.pathname.startsWith('/posts/') || router.pathname.startsWith('/videos/');
 
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
+    setMounted(true);
 
     const fallbackSeason = getCurrentSeason();
-    const cached = readCachedWeatherMode();
-    setMode(cached || fallbackSeason);
+    const cached = readCachedWeather();
+    setAutoEffect(cached || fallbackSeason);
 
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === 'off') {
-        setEnabled(false);
-      } else if (saved === 'on') {
-        setEnabled(true);
-      } else {
-        setEnabled(!prefersReduced);
+      const saved = window.localStorage.getItem(PREF_KEY);
+      if (saved === 'auto' || saved === 'off' || EFFECT_MAP[saved]) {
+        setPref(saved);
+      } else if (prefersReduced) {
+        setPref('off');
       }
     } catch {
-      setEnabled(!prefersReduced);
+      if (prefersReduced) setPref('off');
     }
 
     if (cached) return undefined;
 
     let cancelled = false;
-    fetchLocalWeatherMode(fallbackSeason).then((resolvedMode) => {
+    fetchLiveLocalEffect(fallbackSeason).then((resolved) => {
       if (cancelled) return;
-      writeCachedWeatherMode(resolvedMode);
-      setMode(resolvedMode);
+      writeCachedWeather(resolved);
+      setAutoEffect(resolved);
     });
 
     return () => {
@@ -215,8 +300,29 @@ export default function SeasonalEffect() {
     };
   }, []);
 
+  // 패널 바깥 클릭 및 Esc 닫기
   useEffect(() => {
-    if (!enabled || !mode) return undefined;
+    if (!menuOpen) return undefined;
+    const onPointerDown = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
+
+  const activeEffect = pref === 'off' ? null : pref === 'auto' ? autoEffect : pref;
+
+  useEffect(() => {
+    if (!activeEffect) return undefined;
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
     const ctx = canvas.getContext('2d');
@@ -227,6 +333,8 @@ export default function SeasonalEffect() {
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
     let rafId = null;
     let tick = 0;
+    let flashAlpha = 0;
+    let shootingStar = null;
 
     const resize = () => {
       width = window.innerWidth;
@@ -239,9 +347,19 @@ export default function SeasonalEffect() {
 
     resize();
 
-    const baseCount = mode === 'rain' ? (width <= 768 ? 38 : 68) : width <= 768 ? 26 : 46;
+    const isMobile = width <= 768;
+    const countMap = {
+      rain: isMobile ? 38 : 66,
+      thunder: isMobile ? 48 : 82,
+      cloudy: isMobile ? 6 : 10,
+      fog: isMobile ? 7 : 11,
+      sunny: isMobile ? 8 : 12,
+      'clear-night': isMobile ? 32 : 58,
+    };
+    const baseCount = countMap[activeEffect] || (isMobile ? 26 : 44);
+
     const particles = Array.from({ length: baseCount }, () =>
-      createParticle(width, height, mode, true)
+      createParticle(width, height, activeEffect, true)
     );
     const ripples = [];
 
@@ -272,17 +390,27 @@ export default function SeasonalEffect() {
       ctx.clearRect(0, 0, width, height);
       const isLight = document.documentElement.classList.contains('light');
 
+      // 햇살 배경 글로우 (sunny)
+      if (activeEffect === 'sunny') {
+        const grad = ctx.createRadialGradient(width * 0.88, 60, 10, width * 0.88, 60, Math.max(width, height) * 0.42);
+        grad.addColorStop(0, isLight ? 'rgba(251, 191, 36, 0.22)' : 'rgba(253, 224, 71, 0.14)');
+        grad.addColorStop(0.5, isLight ? 'rgba(251, 191, 36, 0.06)' : 'rgba(253, 224, 71, 0.04)');
+        grad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+      }
+
       for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i];
 
-        if (mode === 'rain') {
+        if (activeEffect === 'rain' || activeEffect === 'thunder') {
           p.x += p.vx;
           p.y += p.vy;
           if (p.y > height + 8) {
             if (ripples.length < 18 && Math.random() < 0.35) {
               ripples.push({ x: p.x, r: 2, maxR: 12 + Math.random() * 8, alpha: 0.32 });
             }
-            particles[i] = createParticle(width, height, 'rain', false);
+            particles[i] = createParticle(width, height, activeEffect, false);
             continue;
           }
           if (p.x < -20) p.x = width + 20;
@@ -298,36 +426,83 @@ export default function SeasonalEffect() {
           continue;
         }
 
+        if (activeEffect === 'cloudy' || activeEffect === 'fog') {
+          p.x += p.vx;
+          if (p.x - p.rx > width) p.x = -p.rx;
+          const grad = ctx.createRadialGradient(p.x, p.y, 4, p.x, p.y, p.rx);
+          const rgb = isLight ? '100, 116, 139' : '203, 213, 225';
+          grad.addColorStop(0, `rgba(${rgb}, ${p.alpha.toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${rgb}, 0)`);
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.scale(1, p.ry / p.rx);
+          ctx.beginPath();
+          ctx.arc(0, 0, p.rx, 0, Math.PI * 2);
+          ctx.fillStyle = grad;
+          ctx.fill();
+          ctx.restore();
+          continue;
+        }
+
+        if (activeEffect === 'clear-night') {
+          const a = p.alpha * (0.45 + 0.55 * Math.abs(Math.sin(tick * p.twinkle + p.phase)));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = isLight
+            ? `rgba(71, 85, 105, ${(a * 0.45).toFixed(2)})`
+            : `rgba(226, 232, 240, ${a.toFixed(2)})`;
+          ctx.fill();
+          continue;
+        }
+
+        if (activeEffect === 'sunny') {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < -p.r || p.y > height + p.r) {
+            particles[i] = createParticle(width, height, 'sunny', false);
+            particles[i].y = Math.random() * height * 0.35;
+          }
+          const a = p.alpha * (0.65 + 0.35 * Math.sin(tick + p.phase));
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = isLight
+            ? `rgba(251, 191, 36, ${(a * 1.4).toFixed(3)})`
+            : `rgba(254, 240, 138, ${a.toFixed(3)})`;
+          ctx.fill();
+          continue;
+        }
+
+        // snow / winter / spring / autumn / summer
         p.x += p.vx + Math.sin(tick + p.phase) * p.sway;
         p.y += p.vy;
         p.angle += p.spin;
 
-        if (mode === 'summer') {
+        if (activeEffect === 'summer') {
           if (p.y < -12) {
             p.y = height + 12;
             p.x = Math.random() * width;
           }
         } else if (p.y > height + 12) {
-          particles[i] = createParticle(width, height, mode, false);
+          particles[i] = createParticle(width, height, activeEffect, false);
           continue;
         }
         if (p.x < -16) p.x = width + 16;
         if (p.x > width + 16) p.x = -16;
 
-        if (mode === 'winter') {
+        if (activeEffect === 'snow' || activeEffect === 'winter') {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = isLight
             ? `rgba(100, 116, 139, ${(p.alpha * 0.45).toFixed(2)})`
             : `rgba(241, 245, 249, ${p.alpha.toFixed(2)})`;
           ctx.fill();
-        } else if (mode === 'spring' || mode === 'autumn') {
+        } else if (activeEffect === 'spring' || activeEffect === 'autumn') {
           ctx.save();
           ctx.translate(p.x, p.y);
           ctx.rotate(p.angle);
           ctx.globalAlpha = p.alpha;
           ctx.fillStyle =
-            mode === 'spring'
+            activeEffect === 'spring'
               ? isLight
                 ? '#f472b6'
                 : '#fbcfe8'
@@ -347,7 +522,33 @@ export default function SeasonalEffect() {
         }
       }
 
-      if (mode === 'rain') {
+      // 별똥별 (clear-night)
+      if (activeEffect === 'clear-night') {
+        if (!shootingStar && Math.random() < 0.004) {
+          shootingStar = {
+            x: width * (0.3 + Math.random() * 0.6),
+            y: height * (0.05 + Math.random() * 0.25),
+            vx: -7 - Math.random() * 4,
+            vy: 3.5 + Math.random() * 2,
+            life: 1,
+          };
+        }
+        if (shootingStar) {
+          ctx.beginPath();
+          ctx.moveTo(shootingStar.x, shootingStar.y);
+          ctx.lineTo(shootingStar.x - shootingStar.vx * 5, shootingStar.y - shootingStar.vy * 5);
+          ctx.strokeStyle = `rgba(248, 250, 252, ${(shootingStar.life * 0.65).toFixed(2)})`;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          shootingStar.x += shootingStar.vx;
+          shootingStar.y += shootingStar.vy;
+          shootingStar.life -= 0.03;
+          if (shootingStar.life <= 0) shootingStar = null;
+        }
+      }
+
+      // 빗방울 하단 물결 & 은은한 번개 섬광
+      if (activeEffect === 'rain' || activeEffect === 'thunder') {
         for (let i = ripples.length - 1; i >= 0; i -= 1) {
           const rp = ripples[i];
           rp.r += 0.45;
@@ -364,7 +565,17 @@ export default function SeasonalEffect() {
           ctx.lineWidth = 1;
           ctx.stroke();
         }
-      } else if (mode === 'winter') {
+        if (activeEffect === 'thunder') {
+          if (flashAlpha <= 0.01 && Math.random() < 0.004) {
+            flashAlpha = 0.22;
+          }
+          if (flashAlpha > 0.01) {
+            ctx.fillStyle = `rgba(226, 232, 240, ${flashAlpha.toFixed(3)})`;
+            ctx.fillRect(0, 0, width, height);
+            flashAlpha *= 0.86;
+          }
+        }
+      } else if (activeEffect === 'snow' || activeEffect === 'winter') {
         drawSnowBank(isLight);
       }
 
@@ -386,41 +597,111 @@ export default function SeasonalEffect() {
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', handleVisibility);
     };
-  }, [enabled, mode]);
+  }, [activeEffect]);
 
-  if (!mode || typeof document === 'undefined') return null;
+  if (!mounted || typeof document === 'undefined') return null;
 
-  const meta = EFFECT_META[mode] || EFFECT_META.winter;
+  const currentMeta = activeEffect ? EFFECT_MAP[activeEffect] : null;
+  const isOn = Boolean(activeEffect);
 
-  const handleToggle = () => {
-    setEnabled((prev) => {
-      const next = !prev;
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next ? 'on' : 'off');
-      } catch {
-        // 무시
-      }
-      return next;
-    });
+  const selectPref = (nextPref) => {
+    setPref(nextPref);
+    setMenuOpen(false);
+    try {
+      window.localStorage.setItem(PREF_KEY, nextPref);
+    } catch {
+      // 무시
+    }
   };
 
   return createPortal(
     <>
-      {enabled && <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />}
-      <button
-        type="button"
-        className={`${styles.toggleBtn} ${enabled ? '' : styles.toggleBtnOff}`}
-        onClick={handleToggle}
-        aria-pressed={enabled}
-        aria-label={`${meta.name} 배경 효과 ${enabled ? '끄기' : '켜기'}`}
-      >
-        <span aria-hidden="true">{meta.icon}</span>
-        <span>Effect {enabled ? 'ON' : 'OFF'}</span>
-        <span
-          className={`${styles.toggleDot} ${enabled ? '' : styles.toggleDotOff}`}
+      {isOn && (
+        <canvas
+          ref={canvasRef}
+          className={`${styles.canvas} ${isReadingPage ? styles.canvasSubtle : ''}`}
           aria-hidden="true"
         />
-      </button>
+      )}
+
+      <div ref={wrapRef} className={styles.controlWrap}>
+        <button
+          type="button"
+          className={`${styles.toggleBtn} ${isOn ? '' : styles.toggleBtnOff}`}
+          onClick={() => setMenuOpen((prev) => !prev)}
+          aria-expanded={menuOpen}
+          aria-haspopup="true"
+          aria-label="날씨·계절 배경 효과 설정 열기"
+        >
+          <span aria-hidden="true">{currentMeta ? currentMeta.icon : '✨'}</span>
+          <span>
+            {isOn
+              ? pref === 'auto'
+                ? `${currentMeta.label} · 자동`
+                : currentMeta.label
+              : 'Effect OFF'}
+          </span>
+          <span
+            className={`${styles.toggleDot} ${isOn ? '' : styles.toggleDotOff}`}
+            aria-hidden="true"
+          />
+        </button>
+
+        {menuOpen && (
+          <div className={styles.panel} role="dialog" aria-label="날씨 및 계절 효과 선택">
+            <div className={styles.panelTopRow}>
+              <button
+                type="button"
+                className={`${styles.chip} ${pref === 'auto' ? styles.chipActive : ''}`}
+                onClick={() => selectPref('auto')}
+              >
+                📍 현지 자동
+              </button>
+              <button
+                type="button"
+                className={`${styles.chip} ${pref === 'off' ? styles.chipActive : ''}`}
+                onClick={() => selectPref('off')}
+              >
+                ⏹ Effect OFF
+              </button>
+            </div>
+
+            <div className={styles.group}>
+              <span className={styles.groupTitle}>🌤️ 날씨 효과</span>
+              <div className={styles.chipGrid}>
+                {WEATHER_EFFECTS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`${styles.chip} ${pref === item.id ? styles.chipActive : ''}`}
+                    onClick={() => selectPref(item.id)}
+                  >
+                    <span aria-hidden="true">{item.icon}</span>
+                    <span>{item.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className={styles.group}>
+              <span className={styles.groupTitle}>🗓️ 계절 효과</span>
+              <div className={styles.chipGrid}>
+                {SEASON_EFFECTS.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`${styles.chip} ${pref === item.id ? styles.chipActive : ''}`}
+                    onClick={() => selectPref(item.id)}
+                  >
+                    <span aria-hidden="true">{item.icon}</span>
+                    <span>{item.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
     </>,
     document.body
   );
