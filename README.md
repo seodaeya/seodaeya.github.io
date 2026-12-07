@@ -154,10 +154,10 @@ seodaeya.github.io
 
 | 분류 | 기술 / 라이브러리 | 적용 목적 |
 | :--- | :--- | :--- |
-| **Framework** | **Next.js 15 (Pages Router)** | SSG 정적 사이트 생성 (`output: 'export'`), Trailing Slash 최적화 |
+| **Framework** | **Next.js 16 (Pages Router)** | SSG 정적 사이트 생성 (`output: 'export'`), Turbopack 빌드, Trailing Slash 최적화 |
 | **Core UI** | **React 19, TypeScript** | 컴포넌트 기반 아키텍처 및 정적 타입 안정성 |
 | **Styling** | **Tailwind CSS v4, LightningCSS, CSS Modules** | 네온 그라디언트 & 프리미엄 글래스모피즘 테마 |
-| **Visualization** | **Mermaid v11, Three.js** | 인터랙티브 아키텍처 다이어그램 및 3D 지식 그래프 |
+| **Visualization** | **Mermaid v12, Three.js** | 인터랙티브 아키텍처 다이어그램 및 3D 지식 그래프 |
 | **Markdown** | **Gray-Matter, Marked** | YAML 프론트매터 파싱 및 커스텀 렌더러 파이프라인 |
 | **Serverless** | **Cloudflare Workers (Wrangler)** | 쇼핑몰 API 암호화 서명 및 서버리스 마이크로서비스 |
 | **Calendar Sync** | **Google Identity Services (OAuth2)** | 브라우저 인메모리 토큰 및 Google Calendar API 동기화 |
@@ -180,7 +180,7 @@ seodaeya.github.io
 ## 💻 로컬 개발 및 빌드 방법
 
 ### 1. 사전 요구 사항
-* Node.js 20 이상 (Node.js 22 LTS 권장)
+* Node.js 24 이상 (Node.js 26 LTS 권장, `.nvmrc` 기준)
 * npm 10 이상
 
 ### 2. 의존성 설치
@@ -204,7 +204,7 @@ Cloudflare Worker 헬퍼 및 구글 캘린더 연동·쿼터 가드레일 로직
 ```bash
 npm run build
 ```
-모든 메타데이터 생성 스크립트(`latest-posts`, `trending-posts`, `categories`, `sitemap`, `rss`)가 차례로 실행된 후 Next.js 정적 산출물이 `out/` 폴더에 생성됩니다.
+모든 메타데이터 생성 스크립트(`latest-posts`, `trending-posts`, `categories`, `sitemap`, `rss`)가 차례로 실행된 후 Next.js 정적 산출물이 `out/` 폴더에 생성됩니다. 빌드 결과는 `python3 -m http.server 3000 -d out` 또는 `npx serve out`으로 확인합니다. (`next start`는 `output: 'export'`와 호환되지 않습니다.)
 
 ---
 
