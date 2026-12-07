@@ -135,17 +135,6 @@ async function fetchLiveLocalEffect(fallbackSeason) {
   const omData = await fetchJsonWithTimeout(omUrl);
   const omEffect = mapOpenMeteoToEffect(omData?.current);
 
-  // 비·눈·번개·안개처럼 확실한 기상 현상이면 즉시 채택
-  if (omEffect && ['rain', 'snow', 'thunder', 'fog'].includes(omEffect)) {
-    return omEffect;
-  }
-
-  // Open-Meteo가 맑음/흐림일 때 wttr.in 실시간 관측으로 약한 비/눈 교차 확인
-  const wttrUrl = `https://wttr.in/${lat.toFixed(3)},${lon.toFixed(3)}?format=j1`;
-  const wttrData = await fetchJsonWithTimeout(wttrUrl, 3500);
-  const wttrEffect = mapWttrToEffect(wttrData?.current_condition?.[0]);
-  if (wttrEffect) return wttrEffect;
-
   return omEffect || fallbackSeason;
 }
 
@@ -380,11 +369,19 @@ export default function SeasonalEffect() {
       ctx.fill();
     };
 
-    const render = () => {
+    let lastFrameAt = 0;
+    const render = (now = 0) => {
       if (document.visibilityState === 'hidden') {
         rafId = null;
         return;
       }
+
+      // 모바일(<768px)에서는 ~30fps로 스로틀링해 메인 스레드·배터리 부하 절감
+      if (width < 768 && now - lastFrameAt < 33) {
+        rafId = window.requestAnimationFrame(render);
+        return;
+      }
+      lastFrameAt = now;
 
       tick += 0.015;
       ctx.clearRect(0, 0, width, height);
