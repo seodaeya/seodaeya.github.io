@@ -1,4 +1,5 @@
 import { Html, Head, Main, NextScript } from 'next/document';
+import { ADMIN_NOADS_DURATION_MS, ADMIN_NOADS_KEY } from '@/lib/adminNoAds.mjs';
 
 export default function Document() {
   return (
@@ -10,7 +11,7 @@ export default function Document() {
         {/* Monetag 개별 존 2종 (Vignette + In-Page Push, OnClick Popunder 제외 · 운영자 ?isAdmin=true 차단) */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var k='nard-admin-noads';var u=new URL(window.location.href);var found=null;u.searchParams.forEach(function(v,key){if(key.toLowerCase()==='isadmin'){found={key:key,val:String(v).toLowerCase()};}});if(found){if(found.val==='true'||found.val==='1'){localStorage.setItem(k,'true');}else if(found.val==='false'||found.val==='0'){localStorage.removeItem(k);}u.searchParams.delete(found.key);window.history.replaceState(null,'',u.pathname+(u.search||'')+(u.hash||''));}if(localStorage.getItem(k)==='true')return;}catch(e){}var zones=[{zone:'12439896',src:'https://n6wxm.com/vignette.min.js'},{zone:'12439898',src:'https://nap5k.com/tag.min.js'}];var target=document.head||document.documentElement;zones.forEach(function(z){var s=document.createElement('script');s.dataset.zone=z.zone;s.src=z.src;s.async=true;s.setAttribute('data-cfasync','false');target.appendChild(s);});})();`,
+            __html: `(function(){try{var k=${JSON.stringify(ADMIN_NOADS_KEY)};var u=new URL(window.location.href);var found=null;u.searchParams.forEach(function(v,key){if(key.toLowerCase()==='isadmin'){found={key:key,val:String(v).toLowerCase()};}});if(found){if(found.val==='true'||found.val==='1'){localStorage.setItem(k,String(Date.now()+${ADMIN_NOADS_DURATION_MS}));}else if(found.val==='false'||found.val==='0'){localStorage.removeItem(k);}u.searchParams.delete(found.key);window.history.replaceState(null,'',u.pathname+(u.search||'')+(u.hash||''));}var expiresAt=Number(localStorage.getItem(k));if(Number.isSafeInteger(expiresAt)&&expiresAt>Date.now())return;localStorage.removeItem(k);}catch(e){}var zones=[{zone:'12439896',src:'https://n6wxm.com/vignette.min.js'},{zone:'12439898',src:'https://nap5k.com/tag.min.js'}];var target=document.head||document.documentElement;zones.forEach(function(z){var s=document.createElement('script');s.dataset.zone=z.zone;s.src=z.src;s.async=true;s.setAttribute('data-cfasync','false');target.appendChild(s);});})();`,
           }}
         />
 
