@@ -2,7 +2,7 @@ import { Html, Head, Main, NextScript } from 'next/document';
 
 export default function Document() {
   return (
-    <Html lang="ko">
+    <Html lang="ko" data-scroll-behavior="smooth">
       <Head>
         {/* Google AdSense Account Verification Meta (Script is conditionally loaded in SEO.js only on indexable pages) */}
         <meta name="google-adsense-account" content="ca-pub-9646087317436086" />
