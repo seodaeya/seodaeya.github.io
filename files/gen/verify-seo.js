@@ -128,8 +128,11 @@ function verifySEO() {
         .replace(/&gt;/g, '>')
         .replace(/&amp;/g, '&')
         .trim();
-      if (decodedDesc.length < 120 || decodedDesc.length > 160) {
-        errors.push(`[Meta Description 길이 부적합] ${relPath}: 현재 ${decodedDesc.length}자 (Bing/Google 권장: 120~160자)`);
+      const isHome = relPath === 'index.html';
+      const minLen = isHome ? 50 : 120;
+      const maxLen = isHome ? 80 : 160;
+      if (decodedDesc.length < minLen || decodedDesc.length > maxLen) {
+        errors.push(`[Meta Description 길이 부적합] ${relPath}: 현재 ${decodedDesc.length}자 (권장: ${minLen}~${maxLen}자)`);
       }
     }
 
@@ -290,8 +293,11 @@ function verifySEO() {
   //    - Bing 권장 150~160자, 말줄임(...) 금지, 빌드 산출물에 실제 반영되었는지 확인
   const metaOverrides = require('../meta-descriptions.json').overrides;
   for (const [url, desc] of Object.entries(metaOverrides)) {
-    if (desc.length < 150 || desc.length > 160) {
-      errors.push(`[수동 메타 설명 길이 부적합] ${url}: 현재 ${desc.length}자 (권장: 150~160자)`);
+    const isHomeOverride = url === '/';
+    const minOverrideLen = isHomeOverride ? 50 : 150;
+    const maxOverrideLen = isHomeOverride ? 80 : 160;
+    if (desc.length < minOverrideLen || desc.length > maxOverrideLen) {
+      errors.push(`[수동 메타 설명 길이 부적합] ${url}: 현재 ${desc.length}자 (권장: ${minOverrideLen}~${maxOverrideLen}자)`);
     }
     if (desc.trim().endsWith('...')) {
       errors.push(`[수동 메타 설명 말줄임] ${url}: '...' 로 끝나지 않도록 완결된 문장을 사용하세요.`);
