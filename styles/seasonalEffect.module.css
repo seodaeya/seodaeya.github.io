@@ -150,6 +150,12 @@
   box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
 }
 
+:global(:root.light) .toggleBtn:hover {
+  background: #ffffff;
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.24);
+}
+
 :global(:root.light) .panel {
   background: rgba(255, 255, 255, 0.96);
   border-color: rgba(15, 23, 42, 0.14);
@@ -166,8 +172,18 @@
   color: #334155;
 }
 
-:global(:root.light) .chipActive {
+:global(:root.light) .chip:hover {
+  background: rgba(109, 40, 217, 0.1);
+  border-color: rgba(109, 40, 217, 0.35);
+  color: #4c1d95;
+}
+
+:global(:root.light) .chipActive,
+:global(:root.light) .chipActive:hover {
+  background: var(--accent-gradient);
+  border-color: transparent;
   color: #ffffff;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
 }
 
 @media (max-width: 640px) {
