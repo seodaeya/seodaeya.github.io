@@ -609,10 +609,27 @@ export default function SeasonalEffect() {
   const currentMeta = activeEffect ? EFFECT_MAP[activeEffect] : null;
   const isOn = Boolean(activeEffect);
 
+  const isAuto = mode === 'auto';
+
   const toggleEnabled = () => {
     const nextEnabled = !enabled;
     setEnabled(nextEnabled);
     writeSavedPref({ enabled: nextEnabled, mode });
+  };
+
+  const toggleAutoMode = () => {
+    if (isAuto) {
+      const manualId = activeEffect || getCurrentSeason();
+      setEnabled(true);
+      setMode(manualId);
+      if (WEATHER_ID_SET.has(manualId)) setActiveTab('weather');
+      else setActiveTab('season');
+      writeSavedPref({ enabled: true, mode: manualId });
+    } else {
+      setEnabled(true);
+      setMode('auto');
+      writeSavedPref({ enabled: true, mode: 'auto' });
+    }
   };
 
   const selectMode = (nextMode) => {
@@ -648,9 +665,7 @@ export default function SeasonalEffect() {
           <span aria-hidden="true">{currentMeta ? currentMeta.icon : '✨'}</span>
           <span>
             {isOn
-              ? mode === 'auto'
-                ? `${currentMeta.label} · 자동`
-                : currentMeta.label
+              ? `${currentMeta.label} · ${isAuto ? '자동' : '수동'}`
               : 'Effect OFF'}
           </span>
           <span
@@ -676,15 +691,27 @@ export default function SeasonalEffect() {
               </button>
             </div>
 
-            {/* 자동 모드 (비·번개·눈 우선 / 기본 계절) */}
-            <button
-              type="button"
-              className={`${styles.chip} ${styles.autoChip} ${enabled && mode === 'auto' ? styles.chipActive : ''}`}
-              onClick={() => selectMode('auto')}
-            >
-              <span>📍 자동</span>
-              <span className={styles.autoHint}>비·번개·눈 우선 · 기본 계절</span>
-            </button>
+            {/* 자동 / 수동 모드 토글 스위치 (특정 효과 선택 시 자동 수동 전환) */}
+            <div className={styles.switchRow}>
+              <div className={styles.switchLabelGroup}>
+                <span className={styles.switchLabel}>
+                  {isAuto ? '자동 모드' : '수동 모드'}
+                </span>
+                <span className={styles.autoHint}>
+                  {isAuto ? '비·번개·눈 우선 · 기본 계절' : '직접 선택한 효과 고정'}
+                </span>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={enabled && isAuto}
+                aria-label="자동 모드 켜기 또는 수동 전환"
+                className={`${styles.switchTrack} ${enabled && isAuto ? styles.switchTrackOn : ''}`}
+                onClick={toggleAutoMode}
+              >
+                <span className={styles.switchThumb} />
+              </button>
+            </div>
 
             {/* 계절 / 날씨 세그먼트 토글 */}
             <div className={styles.segmentToggle} role="tablist" aria-label="효과 분류 전환">
@@ -713,7 +740,7 @@ export default function SeasonalEffect() {
                 <button
                   key={item.id}
                   type="button"
-                  className={`${styles.chip} ${enabled && mode === item.id ? styles.chipActive : ''}`}
+                  className={`${styles.chip} ${enabled && !isAuto && mode === item.id ? styles.chipActive : ''}`}
                   onClick={() => selectMode(item.id)}
                 >
                   <span aria-hidden="true">{item.icon}</span>
