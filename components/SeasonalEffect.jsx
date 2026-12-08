@@ -14,7 +14,6 @@ const WEATHER_EFFECTS = [
   { id: 'thunder', label: '번개', icon: '⛈️' },
   { id: 'snow', label: '눈', icon: '❄️' },
   { id: 'sunny', label: '맑음', icon: '☀️' },
-  { id: 'clear-night', label: '밤하늘', icon: '🌙' },
 ];
 
 const SEASON_EFFECTS = [
