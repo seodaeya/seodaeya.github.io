@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/router';
+import { resolveEffectPreference } from '@/lib/effectPreference';
 import styles from '@/styles/seasonalEffect.module.css';
 
 const PREF_KEY = 'nard-effect-pref-v3';
@@ -66,11 +67,14 @@ function readSavedPref() {
       const parsed = JSON.parse(raw);
       const enabled = parsed?.enabled !== false;
       const mode = parsed?.mode === 'auto' || EFFECT_MAP[parsed?.mode] ? parsed.mode : 'auto';
-      return { enabled, mode };
+      // 효과를 직접 고른 기존 저장값은 명시적 동의로 간주 (explicit 필드 도입 이전 데이터)
+      const explicit = parsed?.explicit === true || (enabled && mode !== 'auto');
+      return { enabled, mode, explicit };
     }
     const legacy = window.localStorage.getItem(LEGACY_PREF_KEY);
-    if (legacy === 'off') return { enabled: false, mode: 'auto' };
-    if (legacy === 'auto' || EFFECT_MAP[legacy]) return { enabled: true, mode: legacy };
+    if (legacy === 'off') return { enabled: false, mode: 'auto', explicit: false };
+    if (legacy === 'auto') return { enabled: true, mode: 'auto', explicit: false };
+    if (EFFECT_MAP[legacy]) return { enabled: true, mode: legacy, explicit: true };
   } catch {
     // 무시
   }
@@ -300,6 +304,7 @@ function createParticle(width, height, effect, randomY = false) {
  * 블로그 전역(메인·글·영상) 현지 날씨 & 계절 효과 컨트롤러.
  * - 기본값 'auto': 접속자 현지 날씨(Open-Meteo + wttr.in 교차 확인, 20분 캐시)를 자동 표현.
  * - 사용자는 우측 상단 패널에서 '날씨 효과 7종' 또는 '계절 효과 4종'을 직접 선택하거나 OFF 가능.
+ * - prefers-reduced-motion 이 켜져 있으면 사용자가 직접 켜기 전까지 효과를 재생하지 않는다.
  */
 export default function SeasonalEffect() {
   const router = useRouter();
@@ -309,7 +314,8 @@ export default function SeasonalEffect() {
   const [mounted, setMounted] = useState(false);
   const [enabled, setEnabled] = useState(true);
   const [mode, setMode] = useState('auto'); // 'auto' | effectId
-  const [activeTab, setActiveTab] = useState('season'); // 'season' | 'weather'
+  const [activeTab, setActiveTab] = useState('season'); // 'season' | 'weather' | 'theme'
+  const [reducedMotionBlocked, setReducedMotionBlocked] = useState(false);
   const [autoEffect, setAutoEffect] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -326,14 +332,13 @@ export default function SeasonalEffect() {
 
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const saved = readSavedPref();
-    if (saved) {
-      setEnabled(saved.enabled);
-      setMode(saved.mode);
-      if (WEATHER_ID_SET.has(saved.mode)) setActiveTab('weather');
-      else if (THEME_ID_SET.has(saved.mode)) setActiveTab('theme');
-    } else if (prefersReduced) {
-      setEnabled(false);
-    }
+    const resolved = resolveEffectPreference(saved, prefersReduced);
+
+    setEnabled(resolved.enabled);
+    setMode(resolved.mode);
+    setReducedMotionBlocked(resolved.blockedByReducedMotion);
+    if (WEATHER_ID_SET.has(resolved.mode)) setActiveTab('weather');
+    else if (THEME_ID_SET.has(resolved.mode)) setActiveTab('theme');
 
     if (cached) return undefined;
 
@@ -741,10 +746,13 @@ export default function SeasonalEffect() {
   const toggleEnabled = () => {
     const nextEnabled = !enabled;
     setEnabled(nextEnabled);
-    writeSavedPref({ enabled: nextEnabled, mode });
+    setReducedMotionBlocked(false);
+    // 켜는 행동만 '애니메이션을 원한다'는 명시적 동의로 저장한다.
+    writeSavedPref({ enabled: nextEnabled, mode, explicit: nextEnabled });
   };
 
   const toggleAutoMode = () => {
+    setReducedMotionBlocked(false);
     if (isAuto) {
       const manualId = activeEffect || getCurrentSeason();
       setEnabled(true);
@@ -752,21 +760,22 @@ export default function SeasonalEffect() {
       if (WEATHER_ID_SET.has(manualId)) setActiveTab('weather');
       else if (THEME_ID_SET.has(manualId)) setActiveTab('theme');
       else setActiveTab('season');
-      writeSavedPref({ enabled: true, mode: manualId });
+      writeSavedPref({ enabled: true, mode: manualId, explicit: true });
     } else {
       setEnabled(true);
       setMode('auto');
-      writeSavedPref({ enabled: true, mode: 'auto' });
+      writeSavedPref({ enabled: true, mode: 'auto', explicit: true });
     }
   };
 
   const selectMode = (nextMode) => {
     setEnabled(true);
     setMode(nextMode);
+    setReducedMotionBlocked(false);
     if (WEATHER_ID_SET.has(nextMode)) setActiveTab('weather');
     else if (THEME_ID_SET.has(nextMode)) setActiveTab('theme');
     else if (nextMode !== 'auto') setActiveTab('season');
-    writeSavedPref({ enabled: true, mode: nextMode });
+    writeSavedPref({ enabled: true, mode: nextMode, explicit: true });
     setMenuOpen(false);
   };
 
@@ -840,6 +849,12 @@ export default function SeasonalEffect() {
                 </button>
               </div>
             </div>
+
+            {reducedMotionBlocked && (
+              <p className={styles.reducedHint} role="note">
+                동작 줄이기 설정이 켜져 있어 효과를 껐습니다. 직접 켜면 이 선택이 유지됩니다.
+              </p>
+            )}
 
             {/* 계절 / 날씨 / 테마 세그먼트 토글 */}
             <div className={styles.segmentToggle} role="tablist" aria-label="효과 분류 전환">

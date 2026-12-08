@@ -150,6 +150,22 @@
   transform: translateX(15px);
 }
 
+.reducedHint {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+:global(:root.light) .reducedHint {
+  background: rgba(15, 23, 42, 0.06);
+  color: #475569;
+}
+
 .autoChip {
   width: 100%;
   justify-content: space-between;
