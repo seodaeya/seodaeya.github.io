@@ -87,24 +87,94 @@
   gap: 10px;
 }
 
-.panelTopRow {
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 2px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.switchLabel {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #f1f5f9;
+}
+
+.switchTrack {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.35);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.switchTrackOn {
+  background: var(--accent-gradient);
+}
+
+.switchThumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.switchTrackOn .switchThumb {
+  transform: translateX(18px);
+}
+
+.autoChip {
+  width: 100%;
+  justify-content: space-between;
+  padding: 7px 10px;
+}
+
+.autoHint {
+  font-size: 0.66rem;
+  opacity: 0.78;
+  font-weight: 500;
+}
+
+.segmentToggle {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.groupTitle {
-  font-size: 0.7rem;
-  font-weight: 800;
+.segmentBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
   color: #94a3b8;
-  letter-spacing: 0.02em;
-  padding-left: 2px;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.segmentBtnActive {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f8fafc;
 }
 
 .chipGrid {
@@ -162,8 +232,35 @@
   box-shadow: 0 16px 38px rgba(15, 23, 42, 0.16);
 }
 
-:global(:root.light) .groupTitle {
+:global(:root.light) .switchRow {
+  border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+:global(:root.light) .switchLabel {
+  color: #0f172a;
+}
+
+:global(:root.light) .switchTrack {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+:global(:root.light) .switchTrackOn {
+  background: var(--accent-gradient);
+}
+
+:global(:root.light) .segmentToggle {
+  background: rgba(15, 23, 42, 0.05);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+:global(:root.light) .segmentBtn {
   color: #64748b;
+}
+
+:global(:root.light) .segmentBtnActive {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
 }
 
 :global(:root.light) .chip {

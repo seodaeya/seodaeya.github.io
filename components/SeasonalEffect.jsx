@@ -3,19 +3,18 @@ import { createPortal } from 'react-dom';
 import { useRouter } from 'next/router';
 import styles from '@/styles/seasonalEffect.module.css';
 
-const PREF_KEY = 'nard-effect-pref-v2';
-const WEATHER_CACHE_KEY = 'nard-local-weather-v2';
+const PREF_KEY = 'nard-effect-pref-v3';
+const LEGACY_PREF_KEY = 'nard-effect-pref-v2';
+const WEATHER_CACHE_KEY = 'nard-local-weather-v3';
 const WEATHER_CACHE_TTL_MS = 20 * 60 * 1000; // 20분 캐시
 const DEFAULT_COORDS = { lat: 37.5665, lon: 126.978 };
 
 const WEATHER_EFFECTS = [
-  { id: 'sunny', label: '맑음', icon: '☀️' },
-  { id: 'clear-night', label: '밤하늘', icon: '🌙' },
-  { id: 'cloudy', label: '흐림', icon: '☁️' },
-  { id: 'fog', label: '안개', icon: '🌫️' },
   { id: 'rain', label: '비', icon: '🌧️' },
   { id: 'thunder', label: '번개', icon: '⛈️' },
   { id: 'snow', label: '눈', icon: '❄️' },
+  { id: 'sunny', label: '맑음', icon: '☀️' },
+  { id: 'clear-night', label: '밤하늘', icon: '🌙' },
 ];
 
 const SEASON_EFFECTS = [
@@ -25,6 +24,7 @@ const SEASON_EFFECTS = [
   { id: 'winter', label: '겨울 · 눈', icon: '❄️' },
 ];
 
+const WEATHER_ID_SET = new Set(WEATHER_EFFECTS.map((item) => item.id));
 const EFFECT_MAP = Object.fromEntries(
   [...WEATHER_EFFECTS, ...SEASON_EFFECTS].map((item) => [item.id, item])
 );
@@ -37,35 +37,43 @@ function getCurrentSeason() {
   return 'winter';
 }
 
-function mapOpenMeteoToEffect(current) {
+// 눈에 띄는 기상 현상(번개·눈·비)만 날씨 효과로 채택, 그 외에는 null 반환 → 계절 효과 기본 적용
+function mapOpenMeteoToProminentWeather(current) {
   const code = Number(current?.weather_code);
   const rainMm = Number(current?.rain || 0) + Number(current?.showers || 0);
   const snowCm = Number(current?.snowfall || 0);
-  const isDay = current?.is_day !== 0;
 
   if (!Number.isFinite(code)) return null;
   if (code >= 95 && code <= 99) return 'thunder';
   if (snowCm > 0 || (code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow';
   if (rainMm > 0 || (code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return 'rain';
-  if (code === 45 || code === 48) return 'fog';
-  if (code === 2 || code === 3) return 'cloudy';
-  if (code === 0 || code === 1) return isDay ? 'sunny' : 'clear-night';
   return null;
 }
 
-function mapWttrToEffect(cc) {
-  if (!cc) return null;
-  const code = Number(cc.weatherCode);
-  const precip = Number(cc.precipMM || 0);
-  const desc = String(cc.weatherDesc?.[0]?.value || '').toLowerCase();
-
-  if (desc.includes('thunder') || [200, 386, 389, 392, 395].includes(code)) return 'thunder';
-  if (desc.includes('snow') || desc.includes('blizzard') || desc.includes('sleet')) return 'snow';
-  if (precip > 0 || desc.includes('rain') || desc.includes('drizzle') || desc.includes('shower')) {
-    return 'rain';
+function readSavedPref() {
+  try {
+    const raw = window.localStorage.getItem(PREF_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const enabled = parsed?.enabled !== false;
+      const mode = parsed?.mode === 'auto' || EFFECT_MAP[parsed?.mode] ? parsed.mode : 'auto';
+      return { enabled, mode };
+    }
+    const legacy = window.localStorage.getItem(LEGACY_PREF_KEY);
+    if (legacy === 'off') return { enabled: false, mode: 'auto' };
+    if (legacy === 'auto' || EFFECT_MAP[legacy]) return { enabled: true, mode: legacy };
+  } catch {
+    // 무시
   }
-  if (desc.includes('fog') || desc.includes('mist')) return 'fog';
   return null;
+}
+
+function writeSavedPref(next) {
+  try {
+    window.localStorage.setItem(PREF_KEY, JSON.stringify(next));
+  } catch {
+    // 무시
+  }
 }
 
 function readCachedWeather() {
@@ -131,11 +139,11 @@ async function resolveClientCoords() {
 
 async function fetchLiveLocalEffect(fallbackSeason) {
   const { lat, lon } = await resolveClientCoords();
-  const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=weather_code,rain,showers,snowfall,is_day&timezone=auto`;
+  const omUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=weather_code,rain,showers,snowfall&timezone=auto`;
   const omData = await fetchJsonWithTimeout(omUrl);
-  const omEffect = mapOpenMeteoToEffect(omData?.current);
+  const prominentWeather = mapOpenMeteoToProminentWeather(omData?.current);
 
-  return omEffect || fallbackSeason;
+  return prominentWeather || fallbackSeason;
 }
 
 function createParticle(width, height, effect, randomY = false) {
@@ -248,7 +256,9 @@ export default function SeasonalEffect() {
   const wrapRef = useRef(null);
 
   const [mounted, setMounted] = useState(false);
-  const [pref, setPref] = useState('auto'); // 'auto' | 'off' | effectId
+  const [enabled, setEnabled] = useState(true);
+  const [mode, setMode] = useState('auto'); // 'auto' | effectId
+  const [activeTab, setActiveTab] = useState('season'); // 'season' | 'weather'
   const [autoEffect, setAutoEffect] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -264,15 +274,13 @@ export default function SeasonalEffect() {
     setAutoEffect(cached || fallbackSeason);
 
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    try {
-      const saved = window.localStorage.getItem(PREF_KEY);
-      if (saved === 'auto' || saved === 'off' || EFFECT_MAP[saved]) {
-        setPref(saved);
-      } else if (prefersReduced) {
-        setPref('off');
-      }
-    } catch {
-      if (prefersReduced) setPref('off');
+    const saved = readSavedPref();
+    if (saved) {
+      setEnabled(saved.enabled);
+      setMode(saved.mode);
+      if (WEATHER_ID_SET.has(saved.mode)) setActiveTab('weather');
+    } else if (prefersReduced) {
+      setEnabled(false);
     }
 
     if (cached) return undefined;
@@ -308,7 +316,7 @@ export default function SeasonalEffect() {
     };
   }, [menuOpen]);
 
-  const activeEffect = pref === 'off' ? null : pref === 'auto' ? autoEffect : pref;
+  const activeEffect = !enabled ? null : mode === 'auto' ? autoEffect : mode;
 
   useEffect(() => {
     if (!activeEffect) return undefined;
@@ -601,15 +609,22 @@ export default function SeasonalEffect() {
   const currentMeta = activeEffect ? EFFECT_MAP[activeEffect] : null;
   const isOn = Boolean(activeEffect);
 
-  const selectPref = (nextPref) => {
-    setPref(nextPref);
-    setMenuOpen(false);
-    try {
-      window.localStorage.setItem(PREF_KEY, nextPref);
-    } catch {
-      // 무시
-    }
+  const toggleEnabled = () => {
+    const nextEnabled = !enabled;
+    setEnabled(nextEnabled);
+    writeSavedPref({ enabled: nextEnabled, mode });
   };
+
+  const selectMode = (nextMode) => {
+    setEnabled(true);
+    setMode(nextMode);
+    if (WEATHER_ID_SET.has(nextMode)) setActiveTab('weather');
+    else if (nextMode !== 'auto') setActiveTab('season');
+    writeSavedPref({ enabled: true, mode: nextMode });
+    setMenuOpen(false);
+  };
+
+  const visibleEffects = activeTab === 'weather' ? WEATHER_EFFECTS : SEASON_EFFECTS;
 
   return createPortal(
     <>
@@ -633,7 +648,7 @@ export default function SeasonalEffect() {
           <span aria-hidden="true">{currentMeta ? currentMeta.icon : '✨'}</span>
           <span>
             {isOn
-              ? pref === 'auto'
+              ? mode === 'auto'
                 ? `${currentMeta.label} · 자동`
                 : currentMeta.label
               : 'Effect OFF'}
@@ -645,56 +660,66 @@ export default function SeasonalEffect() {
         </button>
 
         {menuOpen && (
-          <div className={styles.panel} role="dialog" aria-label="날씨 및 계절 효과 선택">
-            <div className={styles.panelTopRow}>
+          <div className={styles.panel} role="dialog" aria-label="날씨 및 계절 효과 설정">
+            {/* 상단 효과 ON/OFF 토글 스위치 */}
+            <div className={styles.switchRow}>
+              <span className={styles.switchLabel}>배경 효과</span>
               <button
                 type="button"
-                className={`${styles.chip} ${pref === 'auto' ? styles.chipActive : ''}`}
-                onClick={() => selectPref('auto')}
+                role="switch"
+                aria-checked={enabled}
+                aria-label="배경 효과 켜기 또는 끄기"
+                className={`${styles.switchTrack} ${enabled ? styles.switchTrackOn : ''}`}
+                onClick={toggleEnabled}
               >
-                📍 현지 자동
-              </button>
-              <button
-                type="button"
-                className={`${styles.chip} ${pref === 'off' ? styles.chipActive : ''}`}
-                onClick={() => selectPref('off')}
-              >
-                ⏹ Effect OFF
+                <span className={styles.switchThumb} />
               </button>
             </div>
 
-            <div className={styles.group}>
-              <span className={styles.groupTitle}>🌤️ 날씨 효과</span>
-              <div className={styles.chipGrid}>
-                {WEATHER_EFFECTS.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`${styles.chip} ${pref === item.id ? styles.chipActive : ''}`}
-                    onClick={() => selectPref(item.id)}
-                  >
-                    <span aria-hidden="true">{item.icon}</span>
-                    <span>{item.label}</span>
-                  </button>
-                ))}
-              </div>
+            {/* 자동 모드 (비·번개·눈 우선 / 기본 계절) */}
+            <button
+              type="button"
+              className={`${styles.chip} ${styles.autoChip} ${enabled && mode === 'auto' ? styles.chipActive : ''}`}
+              onClick={() => selectMode('auto')}
+            >
+              <span>📍 자동</span>
+              <span className={styles.autoHint}>비·번개·눈 우선 · 기본 계절</span>
+            </button>
+
+            {/* 계절 / 날씨 세그먼트 토글 */}
+            <div className={styles.segmentToggle} role="tablist" aria-label="효과 분류 전환">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'season'}
+                className={`${styles.segmentBtn} ${activeTab === 'season' ? styles.segmentBtnActive : ''}`}
+                onClick={() => setActiveTab('season')}
+              >
+                🗓️ 계절 효과
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'weather'}
+                className={`${styles.segmentBtn} ${activeTab === 'weather' ? styles.segmentBtnActive : ''}`}
+                onClick={() => setActiveTab('weather')}
+              >
+                ⛈️ 날씨 효과
+              </button>
             </div>
 
-            <div className={styles.group}>
-              <span className={styles.groupTitle}>🗓️ 계절 효과</span>
-              <div className={styles.chipGrid}>
-                {SEASON_EFFECTS.map((item) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    className={`${styles.chip} ${pref === item.id ? styles.chipActive : ''}`}
-                    onClick={() => selectPref(item.id)}
-                  >
-                    <span aria-hidden="true">{item.icon}</span>
-                    <span>{item.label}</span>
-                  </button>
-                ))}
-              </div>
+            <div className={styles.chipGrid}>
+              {visibleEffects.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`${styles.chip} ${enabled && mode === item.id ? styles.chipActive : ''}`}
+                  onClick={() => selectMode(item.id)}
+                >
+                  <span aria-hidden="true">{item.icon}</span>
+                  <span>{item.label}</span>
+                </button>
+              ))}
             </div>
           </div>
         )}
