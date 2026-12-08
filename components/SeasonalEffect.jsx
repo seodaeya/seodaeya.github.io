@@ -23,10 +23,20 @@ const SEASON_EFFECTS = [
   { id: 'winter', label: '겨울 · 눈', icon: '❄️' },
 ];
 
+const THEME_EFFECTS = [
+  { id: 'matrix', label: '매트릭스', icon: '💻' },
+  { id: 'starfield', label: '별똥별', icon: '🌠' },
+  { id: 'bubbles', label: '비눗방울', icon: '🫧' },
+  { id: 'confetti', label: '컨페티', icon: '🎉' },
+];
+
 const WEATHER_ID_SET = new Set(WEATHER_EFFECTS.map((item) => item.id));
+const THEME_ID_SET = new Set(THEME_EFFECTS.map((item) => item.id));
 const EFFECT_MAP = Object.fromEntries(
-  [...WEATHER_EFFECTS, ...SEASON_EFFECTS].map((item) => [item.id, item])
+  [...WEATHER_EFFECTS, ...SEASON_EFFECTS, ...THEME_EFFECTS].map((item) => [item.id, item])
 );
+
+const MATRIX_CHARS = '01ABCDEF<>/+*=#$';
 
 function getCurrentSeason() {
   const month = new Date().getMonth() + 1;
@@ -211,14 +221,56 @@ function createParticle(width, height, effect, randomY = false) {
       alpha: (effect === 'fog' ? 0.08 : 0.065) + Math.random() * 0.06,
     };
   }
-  if (effect === 'clear-night') {
+  if (effect === 'starfield') {
     return {
       ...base,
       x: Math.random() * width,
-      y: Math.random() * (height * 0.7),
-      r: 0.8 + Math.random() * 1.6,
-      alpha: 0.25 + Math.random() * 0.65,
-      twinkle: 0.8 + Math.random() * 2.2,
+      y: Math.random() * (height * 0.78),
+      r: 0.9 + Math.random() * 1.7,
+      alpha: 0.3 + Math.random() * 0.65,
+      twinkle: 1.0 + Math.random() * 2.4,
+    };
+  }
+  if (effect === 'matrix') {
+    const len = 5 + Math.floor(Math.random() * 6);
+    const chars = Array.from({ length: len }, () => MATRIX_CHARS[Math.floor(Math.random() * MATRIX_CHARS.length)]);
+    return {
+      ...base,
+      x: Math.floor(Math.random() * Math.max(1, Math.floor(width / 18))) * 18 + 9,
+      y: randomY ? Math.random() * height : -len * 16 - Math.random() * 120,
+      vy: 1.8 + Math.random() * 2.2,
+      size: 12 + Math.floor(Math.random() * 3),
+      chars,
+      alpha: 0.32 + Math.random() * 0.35,
+    };
+  }
+  if (effect === 'bubbles') {
+    const tints = ['139, 92, 246', '56, 189, 248', '236, 72, 153', '52, 211, 153'];
+    return {
+      ...base,
+      x: Math.random() * width,
+      y: randomY ? Math.random() * height : height + 20 + Math.random() * 60,
+      r: 6 + Math.random() * 14,
+      vy: -(0.45 + Math.random() * 0.75),
+      vx: (Math.random() - 0.5) * 0.3,
+      sway: 0.4 + Math.random() * 0.6,
+      alpha: 0.22 + Math.random() * 0.28,
+      tint: tints[Math.floor(Math.random() * tints.length)],
+    };
+  }
+  if (effect === 'confetti') {
+    const colors = ['#8b5cf6', '#06b6d4', '#f59e0b', '#ec4899', '#10b981'];
+    return {
+      ...base,
+      w: 5 + Math.random() * 4,
+      h: 3 + Math.random() * 3,
+      vy: 0.9 + Math.random() * 1.1,
+      vx: (Math.random() - 0.5) * 0.8,
+      sway: 0.5 + Math.random() * 0.8,
+      flip: Math.random() * Math.PI * 2,
+      flipSpeed: 0.04 + Math.random() * 0.06,
+      alpha: 0.55 + Math.random() * 0.35,
+      color: colors[Math.floor(Math.random() * colors.length)],
     };
   }
   if (effect === 'sunny') {
@@ -278,6 +330,7 @@ export default function SeasonalEffect() {
       setEnabled(saved.enabled);
       setMode(saved.mode);
       if (WEATHER_ID_SET.has(saved.mode)) setActiveTab('weather');
+      else if (THEME_ID_SET.has(saved.mode)) setActiveTab('theme');
     } else if (prefersReduced) {
       setEnabled(false);
     }
@@ -347,10 +400,11 @@ export default function SeasonalEffect() {
     const countMap = {
       rain: isMobile ? 38 : 66,
       thunder: isMobile ? 48 : 82,
-      cloudy: isMobile ? 6 : 10,
-      fog: isMobile ? 7 : 11,
       sunny: isMobile ? 8 : 12,
-      'clear-night': isMobile ? 32 : 58,
+      matrix: isMobile ? 22 : 42,
+      starfield: isMobile ? 34 : 62,
+      bubbles: isMobile ? 16 : 28,
+      confetti: isMobile ? 24 : 44,
     };
     const baseCount = countMap[activeEffect] || (isMobile ? 26 : 44);
 
@@ -448,14 +502,86 @@ export default function SeasonalEffect() {
           continue;
         }
 
-        if (activeEffect === 'clear-night') {
-          const a = p.alpha * (0.45 + 0.55 * Math.abs(Math.sin(tick * p.twinkle + p.phase)));
+        if (activeEffect === 'starfield') {
+          const a = p.alpha * (0.42 + 0.58 * Math.abs(Math.sin(tick * p.twinkle + p.phase)));
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = isLight
-            ? `rgba(71, 85, 105, ${(a * 0.45).toFixed(2)})`
+            ? `rgba(79, 70, 229, ${(a * 0.55).toFixed(2)})`
             : `rgba(226, 232, 240, ${a.toFixed(2)})`;
           ctx.fill();
+          continue;
+        }
+
+        if (activeEffect === 'matrix') {
+          p.y += p.vy;
+          if (p.y - p.chars.length * (p.size + 2) > height) {
+            particles[i] = createParticle(width, height, activeEffect, false);
+            continue;
+          }
+          if (Math.random() < 0.08) {
+            const idx = Math.floor(Math.random() * p.chars.length);
+            p.chars[idx] = MATRIX_CHARS[Math.floor(Math.random() * MATRIX_CHARS.length)];
+          }
+          ctx.font = `600 ${p.size}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+          for (let c = 0; c < p.chars.length; c += 1) {
+            const cy = p.y - c * (p.size + 2);
+            if (cy < -16 || cy > height + 16) continue;
+            const fade = (1 - c / p.chars.length) * p.alpha;
+            if (c === 0) {
+              ctx.fillStyle = isLight
+                ? `rgba(13, 148, 136, ${(fade * 1.25).toFixed(2)})`
+                : `rgba(167, 243, 208, ${(fade * 1.35).toFixed(2)})`;
+            } else {
+              ctx.fillStyle = isLight
+                ? `rgba(15, 118, 110, ${(fade * 0.72).toFixed(2)})`
+                : `rgba(52, 211, 153, ${fade.toFixed(2)})`;
+            }
+            ctx.fillText(p.chars[c], p.x, cy);
+          }
+          continue;
+        }
+
+        if (activeEffect === 'bubbles') {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(tick * 1.4 + p.phase) * p.sway * 0.45;
+          if (p.y < -p.r * 2) {
+            particles[i] = createParticle(width, height, activeEffect, false);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.tint}, ${(p.alpha * (isLight ? 0.35 : 0.25)).toFixed(3)})`;
+          ctx.fill();
+          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = `rgba(${p.tint}, ${(p.alpha * (isLight ? 1.15 : 0.95)).toFixed(2)})`;
+          ctx.stroke();
+          // 반사광 하이라이트
+          ctx.beginPath();
+          ctx.arc(p.x - p.r * 0.3, p.y - p.r * 0.3, p.r * 0.26, Math.PI * 1.1, Math.PI * 1.65);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${(p.alpha * 1.25).toFixed(2)})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          continue;
+        }
+
+        if (activeEffect === 'confetti') {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(tick * 2 + p.phase) * p.sway * 0.55;
+          p.angle += p.spin;
+          p.flip += p.flipSpeed;
+          if (p.y > height + 16) {
+            particles[i] = createParticle(width, height, activeEffect, false);
+            continue;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.scale(1, Math.max(0.2, Math.abs(Math.cos(p.flip))));
+          ctx.globalAlpha = p.alpha * (isLight ? 0.85 : 0.95);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
           continue;
         }
 
@@ -526,27 +652,29 @@ export default function SeasonalEffect() {
         }
       }
 
-      // 별똥별 (clear-night)
-      if (activeEffect === 'clear-night') {
-        if (!shootingStar && Math.random() < 0.004) {
+      // 별똥별 (starfield)
+      if (activeEffect === 'starfield') {
+        if (!shootingStar && Math.random() < 0.015) {
           shootingStar = {
-            x: width * (0.3 + Math.random() * 0.6),
-            y: height * (0.05 + Math.random() * 0.25),
-            vx: -7 - Math.random() * 4,
-            vy: 3.5 + Math.random() * 2,
+            x: width * (0.3 + Math.random() * 0.65),
+            y: height * (0.04 + Math.random() * 0.28),
+            vx: -7.5 - Math.random() * 4.5,
+            vy: 3.5 + Math.random() * 2.2,
             life: 1,
           };
         }
         if (shootingStar) {
           ctx.beginPath();
           ctx.moveTo(shootingStar.x, shootingStar.y);
-          ctx.lineTo(shootingStar.x - shootingStar.vx * 5, shootingStar.y - shootingStar.vy * 5);
-          ctx.strokeStyle = `rgba(248, 250, 252, ${(shootingStar.life * 0.65).toFixed(2)})`;
-          ctx.lineWidth = 1.4;
+          ctx.lineTo(shootingStar.x - shootingStar.vx * 5.5, shootingStar.y - shootingStar.vy * 5.5);
+          ctx.strokeStyle = isLight
+            ? `rgba(79, 70, 229, ${(shootingStar.life * 0.72).toFixed(2)})`
+            : `rgba(248, 250, 252, ${(shootingStar.life * 0.8).toFixed(2)})`;
+          ctx.lineWidth = 1.6;
           ctx.stroke();
           shootingStar.x += shootingStar.vx;
           shootingStar.y += shootingStar.vy;
-          shootingStar.life -= 0.03;
+          shootingStar.life -= 0.028;
           if (shootingStar.life <= 0) shootingStar = null;
         }
       }
@@ -622,6 +750,7 @@ export default function SeasonalEffect() {
       setEnabled(true);
       setMode(manualId);
       if (WEATHER_ID_SET.has(manualId)) setActiveTab('weather');
+      else if (THEME_ID_SET.has(manualId)) setActiveTab('theme');
       else setActiveTab('season');
       writeSavedPref({ enabled: true, mode: manualId });
     } else {
@@ -635,12 +764,18 @@ export default function SeasonalEffect() {
     setEnabled(true);
     setMode(nextMode);
     if (WEATHER_ID_SET.has(nextMode)) setActiveTab('weather');
+    else if (THEME_ID_SET.has(nextMode)) setActiveTab('theme');
     else if (nextMode !== 'auto') setActiveTab('season');
     writeSavedPref({ enabled: true, mode: nextMode });
     setMenuOpen(false);
   };
 
-  const visibleEffects = activeTab === 'weather' ? WEATHER_EFFECTS : SEASON_EFFECTS;
+  const visibleEffects =
+    activeTab === 'weather'
+      ? WEATHER_EFFECTS
+      : activeTab === 'theme'
+      ? THEME_EFFECTS
+      : SEASON_EFFECTS;
 
   return createPortal(
     <>
@@ -706,7 +841,7 @@ export default function SeasonalEffect() {
               </div>
             </div>
 
-            {/* 계절 / 날씨 세그먼트 토글 */}
+            {/* 계절 / 날씨 / 테마 세그먼트 토글 */}
             <div className={styles.segmentToggle} role="tablist" aria-label="효과 분류 전환">
               <button
                 type="button"
@@ -715,7 +850,7 @@ export default function SeasonalEffect() {
                 className={`${styles.segmentBtn} ${activeTab === 'season' ? styles.segmentBtnActive : ''}`}
                 onClick={() => setActiveTab('season')}
               >
-                🗓️ 계절 효과
+                🗓️ 계절
               </button>
               <button
                 type="button"
@@ -724,7 +859,16 @@ export default function SeasonalEffect() {
                 className={`${styles.segmentBtn} ${activeTab === 'weather' ? styles.segmentBtnActive : ''}`}
                 onClick={() => setActiveTab('weather')}
               >
-                ⛈️ 날씨 효과
+                ⛈️ 날씨
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'theme'}
+                className={`${styles.segmentBtn} ${activeTab === 'theme' ? styles.segmentBtnActive : ''}`}
+                onClick={() => setActiveTab('theme')}
+              >
+                ✨ 테마
               </button>
             </div>
 
