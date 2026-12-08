@@ -87,36 +87,41 @@
   gap: 10px;
 }
 
-.switchRow {
+.switchBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2px 2px 4px;
+  gap: 10px;
+  padding: 2px 2px 8px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.switchLabelGroup {
+.switchItem {
+  flex: 1;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.switchDivider {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .switchLabel {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   color: #f1f5f9;
-}
-
-.autoHint {
-  font-size: 0.66rem;
-  color: #94a3b8;
-  font-weight: 500;
+  white-space: nowrap;
 }
 
 .switchTrack {
   position: relative;
-  width: 40px;
-  height: 22px;
+  flex-shrink: 0;
+  width: 34px;
+  height: 19px;
   padding: 0;
   border: none;
   border-radius: 9999px;
@@ -131,10 +136,10 @@
 
 .switchThumb {
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 16px;
-  height: 16px;
+  top: 2.5px;
+  left: 2.5px;
+  width: 14px;
+  height: 14px;
   border-radius: 9999px;
   background: #ffffff;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
@@ -142,7 +147,7 @@
 }
 
 .switchTrackOn .switchThumb {
-  transform: translateX(18px);
+  transform: translateX(15px);
 }
 
 .autoChip {
@@ -244,8 +249,12 @@
   box-shadow: 0 16px 38px rgba(15, 23, 42, 0.16);
 }
 
-:global(:root.light) .switchRow {
+:global(:root.light) .switchBar {
   border-bottom-color: rgba(15, 23, 42, 0.1);
+}
+
+:global(:root.light) .switchDivider {
+  background: rgba(15, 23, 42, 0.12);
 }
 
 :global(:root.light) .switchLabel {

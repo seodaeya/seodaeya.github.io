@@ -676,41 +676,35 @@ export default function SeasonalEffect() {
 
         {menuOpen && (
           <div className={styles.panel} role="dialog" aria-label="날씨 및 계절 효과 설정">
-            {/* 상단 효과 ON/OFF 토글 스위치 */}
-            <div className={styles.switchRow}>
-              <span className={styles.switchLabel}>배경 효과</span>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={enabled}
-                aria-label="배경 효과 켜기 또는 끄기"
-                className={`${styles.switchTrack} ${enabled ? styles.switchTrackOn : ''}`}
-                onClick={toggleEnabled}
-              >
-                <span className={styles.switchThumb} />
-              </button>
-            </div>
-
-            {/* 자동 / 수동 모드 토글 스위치 (특정 효과 선택 시 자동 수동 전환) */}
-            <div className={styles.switchRow}>
-              <div className={styles.switchLabelGroup}>
-                <span className={styles.switchLabel}>
-                  {isAuto ? '자동 모드' : '수동 모드'}
-                </span>
-                <span className={styles.autoHint}>
-                  {isAuto ? '비·번개·눈 우선 · 기본 계절' : '직접 선택한 효과 고정'}
-                </span>
+            {/* 한 줄 통합 토글 바: 효과 ON/OFF + 자동(수동) ON/OFF */}
+            <div className={styles.switchBar}>
+              <div className={styles.switchItem}>
+                <span className={styles.switchLabel}>효과</span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={enabled}
+                  aria-label="배경 효과 켜기 또는 끄기"
+                  className={`${styles.switchTrack} ${enabled ? styles.switchTrackOn : ''}`}
+                  onClick={toggleEnabled}
+                >
+                  <span className={styles.switchThumb} />
+                </button>
               </div>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={enabled && isAuto}
-                aria-label="자동 모드 켜기 또는 수동 전환"
-                className={`${styles.switchTrack} ${enabled && isAuto ? styles.switchTrackOn : ''}`}
-                onClick={toggleAutoMode}
-              >
-                <span className={styles.switchThumb} />
-              </button>
+              <div className={styles.switchDivider} aria-hidden="true" />
+              <div className={styles.switchItem}>
+                <span className={styles.switchLabel}>{isAuto ? '자동' : '수동'}</span>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={enabled && isAuto}
+                  aria-label="자동 모드 켜기 또는 수동 전환"
+                  className={`${styles.switchTrack} ${enabled && isAuto ? styles.switchTrackOn : ''}`}
+                  onClick={toggleAutoMode}
+                >
+                  <span className={styles.switchThumb} />
+                </button>
+              </div>
             </div>
 
             {/* 계절 / 날씨 세그먼트 토글 */}
