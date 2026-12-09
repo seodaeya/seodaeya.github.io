@@ -7,6 +7,8 @@ tags: ["초등학생의자", "어린이의자", "유어체어스", "띵크의자
 excerpt: "기존 무회전 모델을 둘째에게 물려주고 첫째용으로 유어체어스 띵크 메쉬 의자(기본 타입)를 재구매했습니다. 장기 사용으로 확인한 내구성, 키 140cm 기준 조립과 발받침 장착 과정, 무회전과 기본 타입의 산만함 차이까지 솔직하게 비교합니다."
 ---
 
+<p style="margin: 0 0 24px 0; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border-glass-active); background: var(--bg-secondary); color: var(--accent-secondary); font-size: 1.08rem; font-weight: 700; line-height: 1.6;">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+
 ><strong>이 글의 위치</strong>: 아이가 초등학교에 다니면서 기존에 쓰던 <strong>유어체어스 띵크 메쉬 의자(무회전 타입)</strong>는 둘째에게 물려주고, 첫째용으로 <strong>동일 제품(기본 타입 · 발받침 포함)</strong>을 재구매해 직접 조립했습니다. 이 글은 재구매를 결심한 이유(장기 내구성 검증), 개봉부터 조립까지의 실제 순서, 그리고 무회전·기본 타입을 함께 쓰며 느낀 솔직한 후기를 사진과 함께 정리한 기록입니다.
 
 ><strong>3줄 요약</strong>
@@ -262,13 +264,16 @@ excerpt: "기존 무회전 모델을 둘째에게 물려주고 첫째용으로 �
 아이가 자라는 동안 한 번 더 위치를 바꿀 수 있다는 점은 분명한 장점입니다. 다만 볼트를 다시 조여야 하는 방식과 발받침대가 별도로 움직이는 점은 미리 알고 사는 편이 좋고, <strong>회전 여부 옵션을 고를 때는 무회전 타입을 선택하는 쪽이 덜 산만해 더 만족스러울 것</strong>입니다.
 
 <div class="coupang-box">
-  <strong style="display: block; margin-bottom: 12px; color: var(--text-primary);"> 본문에서 조립·비교한 제품 바로보기</strong>
+  <strong style="display: block; margin-bottom: 12px; color: var(--text-primary);">본문에서 조립·비교한 제품 바로보기</strong>
   <ul style="margin: 0; padding-left: 20px; list-style-type: disc;">
+    <li style="margin-bottom: 8px;">
+      <a href="https://naver.me/5kPSoXUk" target="_blank" rel="nofollow sponsored noopener noreferrer">네이버 쇼핑: 유어체어스 띵크 메쉬 초등학생 의자 (기본 / 무회전 · 발받침 옵션)</a>
+    </li>
     <li style="margin-bottom: 0;">
-      <a href="https://link.coupang.com/a/iRaG9BkaMm" target="_blank" rel="nofollow sponsored noopener noreferrer">유어체어스 띵크 메쉬 초등학생 의자 (기본 / 무회전 · 발받침 옵션)</a>
+      <a href="https://link.coupang.com/a/iRaG9BkaMm" target="_blank" rel="nofollow sponsored noopener noreferrer">쿠팡: 유어체어스 띵크 메쉬 초등학생 의자 (기본 / 무회전 · 발받침 옵션)</a>
     </li>
   </ul>
-  <p style="margin-top: 16px; margin-bottom: 0; font-size: 0.8rem; color: var(--text-muted);">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p style="margin-top: 16px; margin-bottom: 0; font-size: 0.8rem; color: var(--text-muted);">이 포스팅은 네이버 쇼핑 커넥트 및 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 </div>
 
 <blockquote>
