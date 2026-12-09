@@ -13,23 +13,57 @@ export default function About() {
       <div style={{ maxWidth: '820px', margin: '0 auto', padding: '2.5rem 1rem', color: 'var(--text-primary)', lineHeight: '1.85' }}>
         
         {/* Header Title Area */}
-        <header style={{ marginBottom: '2.5rem', borderBottom: '1px solid var(--border-glass)', paddingBottom: '1.5rem' }}>
-          <span className="category-badge" style={{ marginBottom: '12px' }}>BRAND PHILOSOPHY</span>
-          <h1 style={{ 
-            fontSize: '2.4rem', 
-            fontWeight: '900', 
-            margin: '8px 0 16px 0',
-            letterSpacing: '-0.02em',
-            background: 'var(--accent-gradient)',
-            WebkitBackgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-            backgroundClip: 'text'
+        <header style={{
+          marginBottom: '2.5rem',
+          borderBottom: '1px solid var(--border-glass)',
+          paddingBottom: '1.75rem',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: '24px'
+        }}>
+          <div style={{ flex: '1 1 360px' }}>
+            <span className="category-badge" style={{ marginBottom: '12px' }}>BRAND PHILOSOPHY</span>
+            <h1 style={{ 
+              fontSize: '2.4rem', 
+              fontWeight: '900', 
+              margin: '8px 0 16px 0',
+              letterSpacing: '-0.02em',
+              background: 'var(--accent-gradient)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text'
+            }}>
+              여전히, 나는 사람이다.
+            </h1>
+            <p style={{ fontSize: '1.15rem', color: 'var(--text-secondary)', margin: 0, fontWeight: '500' }}>
+              완벽한 알고리즘의 세상 속에서, 서툴지만 뜨겁게 살아가는 사람의 기록
+            </p>
+          </div>
+          <div style={{
+            flexShrink: 0,
+            background: '#f7f9fb',
+            borderRadius: '18px',
+            padding: '10px',
+            border: '1px solid var(--border-glass)',
+            boxShadow: '0 10px 28px rgba(0, 0, 0, 0.16)'
           }}>
-            여전히, 나는 사람이다.
-          </h1>
-          <p style={{ fontSize: '1.15rem', color: 'var(--text-secondary)', margin: 0, fontWeight: '500' }}>
-            완벽한 알고리즘의 세상 속에서, 서툴지만 뜨겁게 살아가는 사람의 기록
-          </p>
+            <img
+              src="/images/nardlog-brand-logo.webp"
+              alt="NaRD LOG — Rule Destroyer Log 공식 브랜드 로고"
+              width="740"
+              height="680"
+              loading="eager"
+              decoding="async"
+              style={{
+                display: 'block',
+                width: '168px',
+                height: 'auto',
+                borderRadius: '10px'
+              }}
+            />
+          </div>
         </header>
 
         {/* Emotionally Resonant Opening Statement Box */}
