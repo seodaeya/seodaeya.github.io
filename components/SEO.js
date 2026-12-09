@@ -104,7 +104,9 @@ export default function SEO({
       'url': `${SITE_URL}/about/`,
       'sameAs': [
         'https://github.com/seodaeya',
-        'https://www.youtube.com/@Na.R.D.'
+        'https://www.youtube.com/@Na.R.D.',
+        'https://www.instagram.com/nard_log/',
+        'https://www.threads.com/@nard_log'
       ]
     }
   };
@@ -145,7 +147,9 @@ export default function SEO({
         'url': `${SITE_URL}/about/`,
         'sameAs': [
           'https://github.com/seodaeya',
-          'https://www.youtube.com/@Na.R.D.'
+          'https://www.youtube.com/@Na.R.D.',
+          'https://www.instagram.com/nard_log/',
+          'https://www.threads.com/@nard_log'
         ]
       },
       'publisher': {

@@ -65,6 +65,12 @@ export default function Contact() {
             YouTube — <a href="https://www.youtube.com/@Na.R.D." target="_blank" rel="noopener noreferrer" style={linkStyle}>@Na.R.D.</a>
             {' '}(영상으로 남긴 기록)
           </li>
+          <li style={{ marginBottom: '0.5rem' }}>
+            Instagram — <a href="https://www.instagram.com/nard_log/" target="_blank" rel="noopener noreferrer" style={linkStyle}>@nard_log</a>
+          </li>
+          <li style={{ marginBottom: '0.5rem' }}>
+            Threads — <a href="https://www.threads.com/@nard_log" target="_blank" rel="noopener noreferrer" style={linkStyle}>@nard_log</a>
+          </li>
         </ul>
 
         <h2 style={h2Style}>5. 운영자</h2>

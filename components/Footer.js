@@ -38,6 +38,24 @@ export default function Footer() {
             </li>
             <li>
               <a 
+                href="https://www.instagram.com/nard_log/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                Instagram (@nard_log)
+              </a>
+            </li>
+            <li>
+              <a 
+                href="https://www.threads.com/@nard_log" 
+                target="_blank" 
+                rel="noopener noreferrer"
+              >
+                Threads (@nard_log)
+              </a>
+            </li>
+            <li>
+              <a 
                 href="https://github.com/seodaeya" 
                 target="_blank" 
                 rel="noopener noreferrer"

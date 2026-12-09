@@ -244,6 +244,16 @@ export default function About() {
               </a>{' '}
               (영상 아카이브 연동)
             </li>
+            <li style={{ marginBottom: '8px' }}><strong>Instagram:</strong>{' '}
+              <a href="https://www.instagram.com/nard_log/" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-light)', textDecoration: 'underline' }}>
+                @nard_log
+              </a>
+            </li>
+            <li style={{ marginBottom: '8px' }}><strong>Threads:</strong>{' '}
+              <a href="https://www.threads.com/@nard_log" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-light)', textDecoration: 'underline' }}>
+                @nard_log
+              </a>
+            </li>
             <li style={{ marginBottom: '8px' }}><strong>Email:</strong>{' '}
               <a href="mailto:seodaeya@gmail.com" style={{ color: 'var(--accent-light)', textDecoration: 'underline' }}>
                 seodaeya@gmail.com

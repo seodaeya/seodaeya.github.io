@@ -18,6 +18,8 @@
 
 * **라이브 블로그**: [https://nardlog.com](https://nardlog.com)
 * **공식 유튜브 채널**: [@Na.R.D.](https://www.youtube.com/@Na.R.D.)
+* **Instagram**: [@nard_log](https://www.instagram.com/nard_log/)
+* **Threads**: [@nard_log](https://www.threads.com/@nard_log)
 
 ---
 
