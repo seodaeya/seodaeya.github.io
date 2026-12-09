@@ -7,7 +7,7 @@ tags: ["초등학생의자", "어린이의자", "유어체어스", "띵크의자
 excerpt: "기존 무회전 모델을 둘째에게 물려주고 첫째용으로 유어체어스 띵크 메쉬 의자(기본 타입)를 재구매했습니다. 장기 사용으로 확인한 내구성, 키 140cm 기준 조립과 발받침 장착 과정, 무회전과 기본 타입의 산만함 차이까지 솔직하게 비교합니다."
 ---
 
-<p style="margin: 0 0 24px 0; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border-glass-active); background: var(--bg-secondary); color: var(--accent-secondary); font-size: 1.08rem; font-weight: 700; line-height: 1.6;">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+<p style="margin: 0 0 18px 0; color: var(--accent-secondary); font-size: 1.05rem; font-weight: 700; line-height: 1.55;">이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
 
 ><strong>이 글의 위치</strong>: 아이가 초등학교에 다니면서 기존에 쓰던 <strong>유어체어스 띵크 메쉬 의자(무회전 타입)</strong>는 둘째에게 물려주고, 첫째용으로 <strong>동일 제품(기본 타입 · 발받침 포함)</strong>을 재구매해 직접 조립했습니다. 이 글은 재구매를 결심한 이유(장기 내구성 검증), 개봉부터 조립까지의 실제 순서, 그리고 무회전·기본 타입을 함께 쓰며 느낀 솔직한 후기를 사진과 함께 정리한 기록입니다.
 

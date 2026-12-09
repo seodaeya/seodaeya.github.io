@@ -316,10 +316,10 @@ export default function SEO({
 
       {/* Favicon & Theme Color */}
       <meta name="theme-color" content="#0f172a" />
-      <link rel="icon" href="/favicon.ico" sizes="any" />
-      <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
-      <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+      <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2" />
+      <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=2" />
+      <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
+      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
 
       {/* JSON-LD Schema Markup */}
       <script

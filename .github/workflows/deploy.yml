@@ -21,10 +21,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -86,7 +83,15 @@ jobs:
         with:
           path: ./out
 
-      # 10. GitHub Pages 정식 배포
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+
+    steps:
+      # 10. GitHub Pages 정식 배포 (별도 Job 분리로 artifact 메타데이터 레이스 컨디션 차단)
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
@@ -95,7 +100,15 @@ jobs:
       #    ⚠️ Google 은 IndexNow 미지원 → Google 색인은 Search Console 수동 요청만 가능.
       #    전량이 아닌 "직전 커밋 대비 변경분"만 제출해 검색엔진 신호의 노이즈를 막는다.
       #    push 이벤트에서만 실행한다(schedule/dispatch 는 콘텐츠 변경이 없음).
+      - name: Checkout for IndexNow
+        if: github.event_name == 'push'
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
       - name: Submit changed URLs to IndexNow
         if: github.event_name == 'push'
-        run: node files/gen/submit-indexnow.js --base "${{ github.event.before }}"
+        run: |
+          npm install --no-save gray-matter
+          node files/gen/submit-indexnow.js --base "${{ github.event.before }}"
         continue-on-error: true
