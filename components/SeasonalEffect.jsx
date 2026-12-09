@@ -376,6 +376,14 @@ export default function SeasonalEffect() {
   const activeEffect = !enabled ? null : mode === 'auto' ? autoEffect : mode;
 
   useEffect(() => {
+    if (!mounted || typeof window === 'undefined') return;
+    document.documentElement.dataset.activeEffect = activeEffect || '';
+    window.dispatchEvent(
+      new CustomEvent('nard-effect-change', { detail: { effect: activeEffect || null } })
+    );
+  }, [mounted, activeEffect]);
+
+  useEffect(() => {
     if (!activeEffect) return undefined;
     const canvas = canvasRef.current;
     if (!canvas) return undefined;

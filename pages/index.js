@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
@@ -7,6 +8,10 @@ import SEO from '@/components/SEO';
 import contentUtils from '@/lib/content';
 import { useReadPostsSet, isContentRead } from '@/lib/readingHistory';
 import styles from '@/styles/home.module.css';
+
+const SearchSeasonalFX = dynamic(() => import('@/components/SearchSeasonalFX'), {
+  ssr: false,
+});
 
 const { createPlainExcerpt, createRichExcerpt } = contentUtils;
 
@@ -95,6 +100,7 @@ export async function getStaticProps() {
 
 export default function Home({ allPosts = [], allVideos = [], trendingData = { updatedAt: '', posts: [] } }) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchActivity, setSearchActivity] = useState(0);
   const [selectedCategory, setSelectedCategory] = useState('ALL');
   const [visiblePostCount, setVisiblePostCount] = useState(6);
   const [visibleVideoCount, setVisibleVideoCount] = useState(6);
@@ -209,18 +215,25 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
         {/* 2. Interactive Search Bar */}
         <section className={styles.searchSection}>
           <div className={styles.searchInputWrapper}>
+            <SearchSeasonalFX value={searchQuery} activityCount={searchActivity} />
             <input 
               type="text" 
               placeholder="제목, 내용, 태그로 검색해 보세요 (예: Gemini, 보안, 모션데스크, DIY)..." 
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setSearchActivity((c) => c + 1);
+              }}
               className={styles.searchInput}
               aria-label="블로그 콘텐츠 검색"
             />
             {searchQuery ? (
               <button 
                 type="button" 
-                onClick={() => setSearchQuery('')}
+                onClick={() => {
+                  setSearchQuery('');
+                  setSearchActivity((c) => c + 1);
+                }}
                 style={{
                   position: 'absolute',
                   right: '16px',
