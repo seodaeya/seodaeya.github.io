@@ -22,7 +22,7 @@ export async function getStaticProps() {
       const filePath = path.join(postsDir, filename);
       const fileContents = fs.readFileSync(filePath, 'utf8');
       const { data, content } = matter(fileContents);
-      if (data.noindex === true) return null; // noindex 콘텐츠는 홈 목록에서 제외
+      // noindex: true 콘텐츠도 블로그 방문자가 홈 목록에서 열람할 수 있도록 포함 (검색엔진 색인은 페이지 자체의 noindex 메타로 제어)
       
       return {
         title: data.title || filename.replace('.md', ''),
@@ -44,7 +44,7 @@ export async function getStaticProps() {
       const filePath = path.join(videosDir, filename);
       const fileContents = fs.readFileSync(filePath, 'utf8');
       const { data, content } = matter(fileContents);
-      if (data.noindex === true) return null; // noindex 콘텐츠는 홈 목록에서 제외
+      // noindex: true 콘텐츠도 블로그 방문자가 홈 목록에서 열람할 수 있도록 포함 (검색엔진 색인은 페이지 자체의 noindex 메타로 제어)
       
       return {
         title: data.title || filename.replace('.md', ''),

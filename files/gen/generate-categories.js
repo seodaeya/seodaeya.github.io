@@ -36,8 +36,7 @@ const generateCategories = () => {
         const content = fs.readFileSync(filePath, "utf-8");
         const { data } = matter(content);
 
-        // noindex: true 콘텐츠는 색인 대상이 아니므로 목록에서도 제외한다
-        if (data.noindex === true) return;
+        // noindex: true 콘텐츠도 카테고리 UI 목록에서는 열람 가능하도록 포함 (검색엔진 색인은 페이지 자체 noindex 메타로 제어)
 
         if (data.category) {
             if (!categories[data.category]) {
