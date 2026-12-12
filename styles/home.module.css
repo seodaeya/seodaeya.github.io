@@ -117,11 +117,15 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--youtube-red);
+  color: #f87171;
   font-weight: 700;
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+
+:global(html.light) .badgeYouTube {
+  color: var(--youtube-red);
 }
 
 .badgeIcon {

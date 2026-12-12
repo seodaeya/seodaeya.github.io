@@ -59,6 +59,7 @@
   --accent-light: hsl(263, 75%, 55%);
   --accent-secondary: hsl(199, 89%, 34%);
   --accent-gradient: linear-gradient(135deg, hsl(263, 75%, 55%), hsl(190, 85%, 45%));
+  --youtube-red: #b91c1c; /* red-700: WCAG AA > 6.0:1 on light surfaces */
 }
 
 /* Screen reader only utility for accessible heading hierarchy */
