@@ -74,8 +74,8 @@ async function queryGA4Range(analyticsDataClient, propertyId, startDate, endDate
   // trailing slash 유무(`/posts/slug` vs `/posts/slug/`)가 별도 행으로 내려올 수 있으므로 슬러그 단위로 합산
   const viewsBySlug = new Map();
   response.rows.forEach((row) => {
-    const pagePath = row.dimensionValues[0].value;
-    const views = parseInt(row.metricValues[0].value, 10) || 0;
+    const pagePath = row.dimensionValues?.[0]?.value || '';
+    const views = parseInt(row.metricValues?.[0]?.value, 10) || 0;
     const match = pagePath.match(/\/posts\/([^\/\?#]+)/);
     if (match && match[1]) {
       const slug = match[1];

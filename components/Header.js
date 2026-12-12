@@ -175,6 +175,7 @@ export default function Header() {
               >
                 <Link
                   href="/bookmarks/"
+                  prefetch={false}
                   className={styles.dropdownItem}
                   onClick={() => setIsServicesOpen(false)}
                 >
@@ -471,6 +472,7 @@ export default function Header() {
                 </Link>
                 <Link 
                   href="/bookmarks/" 
+                  prefetch={false}
                   className={`${styles.mobileServiceItem} ${isBookmarksActive ? styles.activeMobileNavLink : ''}`}
                   onClick={() => setIsMobileMenuOpen(false)}
                 >

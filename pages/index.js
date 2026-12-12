@@ -106,6 +106,7 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
   const [visibleVideoCount, setVisibleVideoCount] = useState(6);
   const [isLeaderboardOpen, setIsLeaderboardOpen] = useState(false);
   const [isInfoTooltipOpen, setIsInfoTooltipOpen] = useState(false);
+  const [isFeaturedVideoPlaying, setIsFeaturedVideoPlaying] = useState(false);
   const tooltipRef = useRef(null);
   const readSet = useReadPostsSet();
 
@@ -424,12 +425,66 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
           <section className="glass-card">
             <div className={styles.featuredShowcase}>
               <div className="video-wrapper">
-                <iframe
-                  src={`https://www.youtube.com/embed/${featuredVideo.videoId}`}
-                  title={featuredVideo.title}
-                  loading="lazy"
-                  allowFullScreen
-                ></iframe>
+                {isFeaturedVideoPlaying ? (
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${featuredVideo.videoId}?autoplay=1`}
+                    title={featuredVideo.title}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  ></iframe>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setIsFeaturedVideoPlaying(true)}
+                    aria-label={`${featuredVideo.title} 영상 재생`}
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      width: '100%',
+                      height: '100%',
+                      padding: 0,
+                      border: 0,
+                      background: '#000',
+                      cursor: 'pointer',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <img
+                      src={`https://i.ytimg.com/vi/${featuredVideo.videoId}/hqdefault.jpg`}
+                      alt={featuredVideo.title}
+                      width="480"
+                      height="360"
+                      loading="lazy"
+                      decoding="async"
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        opacity: 0.9,
+                      }}
+                    />
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        position: 'absolute',
+                        width: '68px',
+                        height: '48px',
+                        borderRadius: '14px',
+                        background: 'rgba(239, 68, 68, 0.92)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        boxShadow: '0 8px 24px rgba(0, 0, 0, 0.45)',
+                      }}
+                    >
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="#ffffff">
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </span>
+                  </button>
+                )}
               </div>
               <div className={styles.showcaseContent}>
                 <span className={styles.badgeYouTube}>

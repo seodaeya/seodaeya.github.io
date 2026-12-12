@@ -62,6 +62,7 @@ export default function FloatingBookmarkBanner() {
       )}
       <Link
         href="/bookmarks/"
+        prefetch={false}
         className={styles.libraryLink}
         aria-label={`북마크 서재 열기 (${bookmarkCount}편 저장됨)`}
       >
