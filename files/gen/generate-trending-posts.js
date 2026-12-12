@@ -48,24 +48,73 @@ function getKstInfo() {
   };
 }
 
-// 1. GA4 실시간 / 누적 페이지뷰 조회 (현재 + 전월 말일 기준 스냅샷 동시 조회)
+const GA4_TIMEOUT_MS = 15000; // 60초 기본 gRPC 타임아웃 대신 15초 Fail-Fast로 빠른 재시도 유도
+const GA4_BASELINE_CACHE_DIR = path.join(process.cwd(), '.next', 'cache');
+
+function readCachedMonthlyBaseline(kstInfo) {
+  if (process.env.GA4_FORCE_REFRESH === 'true') return null;
+  const cachePath = path.join(GA4_BASELINE_CACHE_DIR, `ga4-baseline-${kstInfo.month}.json`);
+  try {
+    if (!fs.existsSync(cachePath)) return null;
+    const parsed = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+    if (
+      parsed &&
+      parsed.month === kstInfo.month &&
+      parsed.baselineEndDateYmd === kstInfo.baselineEndDateYmd &&
+      Array.isArray(parsed.posts) &&
+      parsed.posts.length > 0
+    ) {
+      return parsed.posts;
+    }
+  } catch {
+    // 손상된 캐시는 무시하고 재조회
+  }
+  return null;
+}
+
+function writeCachedMonthlyBaseline(kstInfo, posts) {
+  if (!Array.isArray(posts) || posts.length === 0) return;
+  try {
+    fs.mkdirSync(GA4_BASELINE_CACHE_DIR, { recursive: true });
+    const cachePath = path.join(GA4_BASELINE_CACHE_DIR, `ga4-baseline-${kstInfo.month}.json`);
+    fs.writeFileSync(
+      cachePath,
+      JSON.stringify({
+        month: kstInfo.month,
+        baselineEndDateYmd: kstInfo.baselineEndDateYmd,
+        cachedAt: new Date().toISOString(),
+        posts,
+      }),
+      'utf8'
+    );
+  } catch {
+    // 캐시 쓰기 실패는 빌드에 영향 없음
+  }
+}
+
+// 1. GA4 실시간 / 누적 페이지뷰 조회 (15초 Fail-Fast 타임아웃 + BEGINS_WITH 프리픽스 필터)
 async function queryGA4Range(analyticsDataClient, propertyId, startDate, endDate) {
-  const [response] = await analyticsDataClient.runReport({
-    property: `properties/${propertyId}`,
-    dateRanges: [{ startDate, endDate }],
-    dimensions: [{ name: 'pagePath' }],
-    metrics: [{ name: 'screenPageViews' }],
-    dimensionFilter: {
-      filter: {
-        fieldName: 'pagePath',
-        stringFilter: {
-          matchType: 'CONTAINS',
-          value: '/posts/',
+  const [response] = await analyticsDataClient.runReport(
+    {
+      property: `properties/${propertyId}`,
+      dateRanges: [{ startDate, endDate }],
+      dimensions: [{ name: 'pagePath' }],
+      metrics: [{ name: 'screenPageViews' }],
+      dimensionFilter: {
+        filter: {
+          fieldName: 'pagePath',
+          stringFilter: {
+            matchType: 'BEGINS_WITH',
+            value: '/posts/',
+          },
         },
       },
+      limit: 250,
     },
-    limit: 250,
-  });
+    {
+      timeout: GA4_TIMEOUT_MS,
+    }
+  );
 
   if (!response.rows || response.rows.length === 0) {
     return [];
@@ -107,18 +156,29 @@ async function fetchRealGA4RankingsWithRetry(kstInfo, maxRetries = 3) {
 
   const { BetaAnalyticsDataClient } = require('@google-analytics/data');
   const analyticsDataClient = new BetaAnalyticsDataClient({ credentials });
+  const cachedBaseline = readCachedMonthlyBaseline(kstInfo);
 
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
       console.log(`
 ======================================================================`);
-      console.log(`📊 [GA4 API] Fetching real-time + baseline (${kstInfo.baselineEndDateYmd}) pageviews (Attempt ${attempt}/${maxRetries})...`);
+      console.log(
+        cachedBaseline
+          ? `📊 [GA4 API] Fetching real-time pageviews (baseline ${kstInfo.baselineEndDateYmd} reused from .next/cache, Attempt ${attempt}/${maxRetries})...`
+          : `📊 [GA4 API] Fetching real-time + baseline (${kstInfo.baselineEndDateYmd}) pageviews (Attempt ${attempt}/${maxRetries})...`
+      );
       console.log(`======================================================================`);
 
-      const [currentPosts, baselinePosts] = await Promise.all([
-        queryGA4Range(analyticsDataClient, propertyId, '365daysAgo', 'today'),
-        queryGA4Range(analyticsDataClient, propertyId, kstInfo.baselineStartDateYmd, kstInfo.baselineEndDateYmd),
-      ]);
+      const [currentPosts, baselinePosts] = cachedBaseline
+        ? [await queryGA4Range(analyticsDataClient, propertyId, '365daysAgo', 'today'), cachedBaseline]
+        : await Promise.all([
+            queryGA4Range(analyticsDataClient, propertyId, '365daysAgo', 'today'),
+            queryGA4Range(analyticsDataClient, propertyId, kstInfo.baselineStartDateYmd, kstInfo.baselineEndDateYmd),
+          ]);
+
+      if (!cachedBaseline && baselinePosts.length > 0) {
+        writeCachedMonthlyBaseline(kstInfo, baselinePosts);
+      }
 
       if (currentPosts.length === 0) {
         console.log('ℹ️ [GA4] Returned 0 rows for /posts/ in last 365 days. Using fallback.');
@@ -140,7 +200,7 @@ async function fetchRealGA4RankingsWithRetry(kstInfo, maxRetries = 3) {
     } catch (e) {
       console.error(`⚠️ [GA4 API] Attempt ${attempt} failed:`, e.message);
       if (attempt < maxRetries) {
-        const delay = Math.pow(2, attempt) * 1000;
+        const delay = attempt * 1500;
         console.log(`⏳ Waiting ${delay}ms before next retry...`);
         await new Promise(res => setTimeout(res, delay));
       }
