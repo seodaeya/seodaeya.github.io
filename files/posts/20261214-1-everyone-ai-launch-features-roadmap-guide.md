@@ -101,7 +101,7 @@ excerpt: "2026년 12월 15일 오전 10시 정식 오픈되는 국가 AI '모두
 <tr><th align="left">프로그램</th><th align="left">운영 내용 및 대상</th></tr>
 </thead>
 <tbody>
-<tr><td><strong>모두의 AI 국민체험단</strong></td><td><strong>2026년 12월 15일\~30일(16일간)</strong> 운영. 답변의 정확성·편향성·안전성·활용성을 점검하는 <strong>'모두의 AI 감정사'</strong>(AI안전지킴이 80명)와 일반 국민 누구나 우수 활용 사례를 발굴하는 <strong>'모두의 AI 칭찬왕'</strong>으로 나뉘어 피드백을 수집</td></tr>
+<tr><td><strong>모두의 AI 국민체험단</strong></td><td><strong>2026년 12월 15일&#126;30일(16일간)</strong> 운영. 답변의 정확성·편향성·안전성·활용성을 점검하는 <strong>'모두의 AI 감정사'</strong>(AI안전지킴이 80명)와 일반 국민 누구나 우수 활용 사례를 발굴하는 <strong>'모두의 AI 칭찬왕'</strong>으로 나뉘어 피드백을 수집</td></tr>
 <tr><td><strong>AI 국민교실</strong></td><td>고령층·장애인 등 디지털 취약계층이 소외되지 않도록 전국 <strong>AI디지털배움터·평생학습관</strong> 등 지역 생활권 시설을 거점으로 현장 활용 교육 프로그램 운영</td></tr>
 </tbody>
 </table>
