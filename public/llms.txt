@@ -15,7 +15,8 @@
 - [소개](https://nardlog.com/about/): 블로그 철학 및 운영자(NaRD) 프로필
 - [문의](https://nardlog.com/contact/): 콘텐츠 오류 정정 및 인용·제휴 안내
 
-## AI & Intelligence (26)
+## AI & Intelligence (27)
+- [모두의 AI 출시 총정리: 에이닷올·톡톡박사·이음큐브 기능과 계획](https://nardlog.com/posts/20261214-1-everyone-ai-launch-features-roadmap-guide/) (2026-12-14): 2026년 12월 15일 오전 10시 정식 오픈되는 국가 AI '모두의 AI(모두아이)'의 공식 누리집·발표 내용과 SKT 에이닷올·카카오 톡톡박사·KT 이음큐브별 사용 가능 기능, 무료 범위, 국민체험단·AI 국민교실 일정, 2027년 로드맵까지 정리합니다.
 - [피클(Pickle) AI 비서란? 전화·예약 실행 원리부터 보안 논란까지](https://nardlog.com/posts/20261202-1-pickle-ai-agent-features-security-enclave-controversy-guide/) (2026-12-02): 전화 대행·예매·쇼핑까지 대신 처리하며 국내에서 돌풍을 일으킨 실행형 AI 비서 피클(Pickle)의 핵심 기능, 하네스 엔지니어링·CUA 동작 원리, 엔클레이브(TEE) 보안 구조와 세션 쿠키 논란, 플랫폼 차단 갈등까지 한 번에 정리합니다.
 - [모두의 AI란? 12월 15일 출시, SKT·카카오·KT 에이전트 비교](https://nardlog.com/posts/20261201-1-everyone-ai-korea-national-agent-skt-kakao-kt-guide/) (2026-12-01): 2026년 12월 15일 출시되는 국가 AI '모두의 AI'의 핵심 팩트와 SKT 에이닷올·카카오·KT 이음큐브 3사 비교, 46개 공공 서비스 연계 계획, 글로벌 AI와의 역할 분담, 출시 후 확인할 체크리스트까지 정리합니다.
 - [Heretic이란? 재학습 없이 LLM 거부 반응을 제어하는 원리와 한계](https://nardlog.com/posts/20261130-1-heretic-llm-abliteration-optuna-kl-divergence-guide/) (2026-11-30): 재학습(Fine-tuning) 없이 오픈웨이트 LLM의 거부 반응과 성향을 제어하는 Heretic의 ARA·Optuna·KL 발산 원리, 한계와 보안 시사점, 2026년 11월 저장소 아카이브 소식까지 한 번에 정리했습니다.

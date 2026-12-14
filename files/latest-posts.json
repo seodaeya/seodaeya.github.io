@@ -1,5 +1,11 @@
 [
   {
+    "title": "모두의 AI 출시 총정리: 에이닷올·톡톡박사·이음큐브 기능과 계획",
+    "category": "AI & Intelligence",
+    "file": "posts/20261214-1-everyone-ai-launch-features-roadmap-guide.md",
+    "date": "20261214"
+  },
+  {
     "title": "애드센스 대안 Monetag(모네태그) 가이드: 가입·설치·정산 총정리",
     "category": "Dev & Software",
     "file": "posts/20261207-2-monetag-adsense-alternative-setup-payout-guide.md",
@@ -51,12 +57,6 @@
     "title": "NGINX 취약점 NGINX2Root, 영향 확인과 패치 방법",
     "category": "Dev & Software",
     "file": "posts/20261120-2-nginx2root-cve-2026-123007-security-advisory-guide.md",
-    "date": "20261120"
-  },
-  {
-    "title": "도메인 변경 후 서치콘솔 색인·탐색경로 급락 해결: 301과 주소 변경 실전",
-    "category": "Dev & Software",
-    "file": "posts/20261120-1-custom-domain-migration-gsc-indexing-breadcrumbs-guide.md",
     "date": "20261120"
   }
 ]

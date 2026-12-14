@@ -1,6 +1,19 @@
 {
   "AI & Intelligence": [
     {
+      "title": "모두의 AI 출시 총정리: 에이닷올·톡톡박사·이음큐브 기능과 계획",
+      "file": "posts/20261214-1-everyone-ai-launch-features-roadmap-guide.md",
+      "tags": [
+        "모두의AI",
+        "모두아이",
+        "에이닷올",
+        "톡톡박사",
+        "이음큐브",
+        "정부AI",
+        "AI에이전트"
+      ]
+    },
+    {
       "title": "피클(Pickle) AI 비서란? 전화·예약 실행 원리부터 보안 논란까지",
       "file": "posts/20261202-1-pickle-ai-agent-features-security-enclave-controversy-guide.md",
       "tags": [
