@@ -13,6 +13,16 @@ export default function Footer() {
             AI가 세상을 분석하고 답할 때, 한 사람의 시선으로 바라보고 경험한 이야기들을 남깁니다.
             기술, 일상, 그리고 지극히 주관적인 생각들의 기록.
           </p>
+          <div style={{ marginTop: '14px' }}>
+            <iframe
+              src="https://github.com/sponsors/seodaeya/button"
+              title="Sponsor seodaeya"
+              height="32"
+              width="114"
+              loading="lazy"
+              style={{ border: 0, borderRadius: '6px', display: 'block' }}
+            />
+          </div>
         </div>
 
         <div className={styles.footerLinks}>

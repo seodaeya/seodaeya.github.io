@@ -8,7 +8,28 @@ export default function Sponsor({ title = "따뜻한 커피 한 잔으로 응원
   const [isQrOpen, setIsQrOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  if (COUPANG_AFFILIATE_PAUSED) return null;
+  if (COUPANG_AFFILIATE_PAUSED) {
+    return (
+      <section className={styles.sponsorCard} aria-label="GitHub Sponsors 후원하기">
+        <div className={styles.sponsorHeader}>
+          <h3 className={styles.sponsorTitle}>{title}</h3>
+        </div>
+        <p className={styles.sponsorDesc}>
+          {desc || "이 글이 도움이 되셨나요? GitHub Sponsors 후원은 오픈소스 프로젝트와 기술·일상 기록을 꾸준히 이어가는 데 큰 힘이 됩니다."}
+        </p>
+        <div className={styles.githubCardFrame}>
+          <iframe
+            src="https://github.com/sponsors/seodaeya/card"
+            title="Sponsor seodaeya"
+            height="225"
+            width="600"
+            loading="lazy"
+            className={styles.githubCardIframe}
+          />
+        </div>
+      </section>
+    );
+  }
 
   const handleCopyLink = () => {
     if (navigator.clipboard) {
