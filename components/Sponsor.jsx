@@ -29,11 +29,11 @@ export default function Sponsor({ title = "따뜻한 커피 한 잔으로 응원
       </p>
 
       {/* Official GitHub Sponsors Card */}
-      <div className={styles.githubCardFrame} style={{ marginBottom: '20px' }}>
+      <div className={styles.githubCardFrame}>
         <iframe
           src="https://github.com/sponsors/seodaeya/card"
           title="Sponsor seodaeya"
-          height="225"
+          height="96"
           width="600"
           loading="lazy"
           className={styles.githubCardIframe}
