@@ -676,8 +676,11 @@ export default function PostPageLayout({
                         <img
                           src={post.image}
                           alt={post.title}
+                          width="1280"
+                          height="720"
                           className={styles.relatedCardImage}
                           loading="lazy"
+                          decoding="async"
                         />
                       </div>
                     )}

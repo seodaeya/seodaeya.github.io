@@ -9,6 +9,13 @@ const videosMdDir = path.join(process.cwd(), 'files/videos');
 const postsPagesDir = path.join(process.cwd(), 'pages/posts');
 const videosPagesDir = path.join(process.cwd(), 'pages/videos');
 
+function normalizeEscapedTildes(html) {
+  if (!html || !html.includes('\\~')) return html;
+  // 마크다운 이스케이프 규칙 설명 문구("물결은 \~로 이스케이프")는 보존하고,
+  // <code>, <svg>, <td> 내부에서 리터럴로 남은 \~ 를 ~ 로 정규화한다.
+  return html.replace(/\\~(?!로 이스케이프)/g, '~');
+}
+
 function renderPostMarkdown(markdownBody) {
   const renderer = new marked.Renderer();
   let headingIndex = 0;
@@ -30,7 +37,7 @@ function renderPostMarkdown(markdownBody) {
     return html.replace(/\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(<br\s*\/?>)?/gi, '');
   };
 
-  return enrichLocalImageDimensions(marked(markdownBody, { renderer }));
+  return normalizeEscapedTildes(enrichLocalImageDimensions(marked(markdownBody, { renderer })));
 }
 
 function renderVideoMarkdown(markdownBody) {
