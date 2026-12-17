@@ -5,6 +5,7 @@ import {
   getAllContentPool,
   pickSmartRandomPost,
   pickBookmarkMatchedPost,
+  pickReadHistoryMatchedPost,
   useReadPostsSet,
   useBookmarksList,
 } from '@/lib/readingHistory';
@@ -54,7 +55,7 @@ export default function SmartRandomWidget({
     }, 240);
   };
 
-  // 2. 본문 하단 카드용: 모드별('random' 또는 'bookmark')로 추천 글을 뽑아 미리보기 제공
+  // 2. 본문 하단 카드용: 모드별('random' | 'history' | 'bookmark')로 추천 글을 뽑아 미리보기 제공
   const handleDrawCard = (mode = 'random') => {
     if (isSpinning) return;
     setSpinMode(mode);
@@ -65,6 +66,8 @@ export default function SmartRandomWidget({
       const target =
         mode === 'bookmark'
           ? pickBookmarkMatchedPost(activeCurrentKey, exclude)
+          : mode === 'history'
+          ? pickReadHistoryMatchedPost(activeCurrentKey, exclude)
           : pickSmartRandomPost(activeCurrentKey, exclude);
       setPickedPost(target);
       setIsSpinning(false);
@@ -183,7 +186,7 @@ export default function SmartRandomWidget({
             다음에 읽을 글을 어떻게 골라드릴까요?
           </h3>
           <p className="smart-random-desc">
-            <strong>안 읽은 글 무작위 뽑기</strong>로 새로운 주제를 발견하거나, <strong>내 북마크 맞춤 추천</strong>으로 관심 태그와 연결된 글을 뽑아보세요.
+            <strong>안 읽은 글 뽑기</strong>로 새로운 주제를 발견하거나, <strong>읽은 글·북마크 맞춤 추천</strong>으로 내 관심 태그와 연결된 다음 글을 골라보세요.
           </p>
         </div>
 
@@ -204,6 +207,27 @@ export default function SmartRandomWidget({
             </span>
             <span>
               {pickedPost && spinMode === 'random' ? '랜덤 다시 뽑기' : '안 읽은 글 뽑기'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleDrawCard('history')}
+            disabled={isSpinning}
+            className="smart-random-history-btn"
+          >
+            <span
+              className={`${styles.randomDiceIcon} ${
+                isSpinning && spinMode === 'history' ? styles.randomDiceSpin : ''
+              }`}
+              aria-hidden="true"
+            >
+              📖
+            </span>
+            <span>
+              {pickedPost && spinMode === 'history'
+                ? '읽은 글 추천 다시 뽑기'
+                : `읽은 글 맞춤 추천${readCount > 0 ? ` (${readCount})` : ''}`}
             </span>
           </button>
 
@@ -234,17 +258,20 @@ export default function SmartRandomWidget({
       {isHelpOpen && (
         <div className="smart-random-help-box">
           <div className="smart-random-help-title">
-            💡 2가지 추천 모드는 이렇게 동작합니다
+            3가지 추천 모드는 이렇게 동작합니다
           </div>
           <ul className="smart-random-help-list">
             <li>
-              <strong>🎲 안 읽은 글 뽑기:</strong> 5초 이상 체류하거나 30% 이상 스크롤해 읽은 글(`✓ 읽음`)은 제외하고, 아직 보지 않은 글 중에서 무작위로 새로운 글을 뽑아줍니다.
+              <strong>안 읽은 글 뽑기:</strong> 5초 이상 체류하거나 30% 이상 스크롤해 읽은 글은 제외하고, 아직 보지 않은 글 중에서 무작위로 새로운 글을 뽑아줍니다.
             </li>
             <li>
-              <strong>🔖 북마크 맞춤 추천:</strong> 내가 `🔖 북마크`에 저장한 글들의 <strong>#태그·키워드·카테고리 유사도</strong>를 분석해 가장 관련성이 높은 글을 추천하며, 어떤 북마크 글과 연결되었는지 함께 알려줍니다.
+              <strong>읽은 글 맞춤 추천:</strong> 최근 읽은 글들의 <strong>#태그·키워드·카테고리</strong>에 최근성 가중치를 적용해 아직 읽지 않은 가장 비슷한 글을 추천합니다.
             </li>
             <li>
-              <strong>🔒 개인정보·속도 영향 제로:</strong> 모든 북마크와 열람 기록은 서버 전송 없이 내 브라우저에만 초경량(약 4KB 이하)으로 안전하게 보관됩니다.
+              <strong>북마크 맞춤 추천:</strong> 북마크에 저장한 글들의 관심 태그와 연결된 글을 추천하며, 어떤 북마크 글과 이어지는지 함께 알려줍니다.
+            </li>
+            <li>
+              <strong>개인정보·속도 영향 제로:</strong> 모든 북마크와 열람 기록은 서버 전송 없이 내 브라우저에만 초경량(약 4KB 이하)으로 안전하게 보관됩니다.
             </li>
           </ul>
         </div>

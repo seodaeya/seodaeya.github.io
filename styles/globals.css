@@ -610,6 +610,36 @@ body {
   transform: translateY(-2px);
 }
 
+.smart-random-history-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(14, 165, 233, 0.42);
+  background: rgba(14, 165, 233, 0.12);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+:root.light .smart-random-history-btn {
+  background: rgba(14, 165, 233, 0.08);
+  border-color: rgba(2, 132, 199, 0.34);
+}
+
+.smart-random-history-btn:hover {
+  border-color: var(--accent-secondary);
+  background: rgba(14, 165, 233, 0.22);
+  transform: translateY(-2px);
+}
+
 .smart-random-tag-pill {
   display: inline-flex;
   align-items: center;
@@ -877,6 +907,7 @@ body {
     width: 100%;
   }
   .smart-random-action-btn,
+  .smart-random-history-btn,
   .smart-random-bookmark-btn {
     width: 100%;
     padding: 11px 16px;

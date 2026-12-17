@@ -3,6 +3,7 @@ import Link from 'next/link';
 import SEO from '@/components/SEO';
 import { BOOKMARK_KEY } from '@/components/BookmarkButton';
 import SmartRandomWidget from '@/components/SmartRandomWidget';
+import ReadingRecommendationsSection from '@/components/ReadingRecommendationsSection';
 import {
   useReadPostsSet,
   isContentRead,
@@ -205,6 +206,11 @@ export default function Bookmarks() {
             )}
           </>
         )}
+
+        {/* 최근 읽은 글 기반 맞춤 추천 (북마크가 없어도 읽은 기록만으로 동작) */}
+        <ReadingRecommendationsSection
+          excludeKeys={visibleRecs.map((item) => item.key)}
+        />
 
         <SmartRandomWidget variant="card" />
       </div>

@@ -13,6 +13,11 @@ const SearchSeasonalFX = dynamic(() => import('@/components/SearchSeasonalFX'), 
   ssr: false,
 });
 
+const ReadingRecommendationsSection = dynamic(
+  () => import('@/components/ReadingRecommendationsSection'),
+  { ssr: false }
+);
+
 const { createPlainExcerpt, createRichExcerpt } = contentUtils;
 
 export async function getStaticProps() {
@@ -511,6 +516,11 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
               </div>
             </div>
           </section>
+        )}
+
+        {/* 3.5. 최근 읽은 글 기준 맞춤 추천 (읽은 기록이 있는 방문자에게만 표시) */}
+        {!cleanQuery && selectedCategory === 'ALL' && (
+          <ReadingRecommendationsSection compact={true} />
         )}
 
         {/* 4. Dual Column Feeds */}
