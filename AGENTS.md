@@ -16,7 +16,7 @@
 ## 4. SEO/GEO Metadata & Link Guardrails (`verify-seo.js`)
 - **Post Title (`≤ 44` chars, optimal `32~42`)**: Site suffix ` | 여전히, 나는 사람이다.` adds 16 chars (`44 + 16 = 60` SERP limit). Prioritize 3–4 core Korean keywords; prune redundant English subtitles.
 - **Post Excerpt (`120~160` chars)**: Must be a complete sentence (`120~160` chars, never ending in `...`) to pass `files/gen/verify-seo.js`.
-- **Trailing Slash (`/`)**: `trailingSlash: true` is active. Every internal link (`/posts/.../`, `/videos/.../`, `/categories/.../`) MUST end with `/`.
+- **Trailing Slash (`/`)**: `trailingSlash: true` is active and **MUST be kept** on this GitHub Pages static-export architecture (`folder/index.html`) to avoid 301 redirect chains and GSC URL-migration churn. Every internal URL in `<Link href>`, `<a>`, JSON data (`files/trending-posts.json`, `__NEXT_DATA__`), `canonical`, `sitemap.xml`, `rss.xml`, and `llms.txt` MUST end with `/` (enforced by `files/gen/verify-seo.js`).
 - **CLS Image Dimensions**: Raw `<img>` tags outside CLS-safe wrappers must specify `width` and `height`.
 - **Instant Pre-Check**: If `docs/scripts/check-post.mjs` exists locally, run `node docs/scripts/check-post.mjs files/posts/<slug>.md` (~50ms) before running `npm run build`.
 
@@ -39,6 +39,12 @@
 - **Before editing a skill**, read `docs/skills-audit.md` (known gaps, exact file locations, status) and `~/.gemini/config/skills/README.md` (inventory and test commands).
 - **Legacy copies**: `~/.gemini/skills/{wrangler,workers-best-practices,web-perf}` are synced mirrors, not the source. Edit `config/skills` first, then sync; do not let the two diverge.
 - **Do not** add a new skill without a `SKILL.md`, a concrete `description`, and at least one verification command. Keep long command catalogs in `references/`, not in `SKILL.md`.
+
+## 8. Security & Privacy Invariants
+- **Zero Secret Leakage**: NEVER commit API keys, service account JSONs, `.env*` files, OAuth tokens, or private keys. Keep runtime credentials exclusively in GitHub Actions Secrets or Cloudflare Workers Secrets.
+- **No Sensitive Metadata in Public Output**: NEVER leak local filesystem paths, internal operational endpoints, or private tokens into committed files, markdown posts, or static `out/` bundles (verified by `files/gen/verify-seo.js`).
+- **XSS & External Link Hygiene**: NEVER pass untrusted user/URL input into `dangerouslySetInnerHTML` (only build-time trusted markdown HTML is permitted). Always pair external `target="_blank"` links with `rel="noopener noreferrer"`.
+- **Least-Privilege Local Docs**: Keep local channel logs under gitignored `docs/` and never force-add (`git add -f`) private operational notes.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

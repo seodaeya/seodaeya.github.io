@@ -173,6 +173,24 @@ function verifySEO() {
       }
     }
 
+    // __NEXT_DATA__ pageProps 내 내부 URL 슬래시(/) 누락 검증 (Googlebot JSON 추출 중복 크롤링 방지)
+    const nextDataMatch = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+    if (nextDataMatch) {
+      try {
+        const nextData = JSON.parse(nextDataMatch[1]);
+        const pagePropsStr = JSON.stringify(nextData?.props?.pageProps || {});
+        const badJsonUrls = pagePropsStr.match(/"\/(?:posts|videos)\/[^"\/]+"/g) || [];
+        for (const badUrl of [...new Set(badJsonUrls)]) {
+          errors.push(`[__NEXT_DATA__ 슬래시(/) 누락] ${relPath}: ${badUrl} (JSON 데이터 내 내부 URL도 '/'로 끝나야 합니다)`);
+        }
+      } catch (e) {}
+    }
+
+    // 정적 산출물 보안 가드레일: 개인키·민감 자격증명 패턴 노출 차단
+    if (/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|AIza[0-9A-Za-z_-]{35}|ghp_[0-9A-Za-z]{36}/.test(html)) {
+      errors.push(`[보안 위험 - 민감 키 노출 의심] ${relPath}: 정적 HTML 산출물에 개인키 또는 API 토큰 패턴이 포함되어 있습니다.`);
+    }
+
     const datePairMatch = html.match(/"datePublished":"([^"]+)","dateModified":"([^"]+)"/);
     if (datePairMatch) {
       dateModByRelPath.set(relPath, {
