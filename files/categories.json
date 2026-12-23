@@ -402,6 +402,17 @@
   ],
   "Dev & Software": [
     {
+      "title": "GitHub Dependabot 취약점 패치 실전 가이드와 최근 보안 이슈",
+      "file": "posts/20261223-1-github-dependabot-npm-vulnerability-patch-guide.md",
+      "tags": [
+        "Dependabot",
+        "보안취약점",
+        "npm audit",
+        "Next.js",
+        "공급망보안"
+      ]
+    },
+    {
       "title": "애드센스 대안 Monetag(모네태그) 가이드: 가입·설치·정산 총정리",
       "file": "posts/20261207-2-monetag-adsense-alternative-setup-payout-guide.md",
       "tags": [

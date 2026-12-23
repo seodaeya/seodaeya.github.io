@@ -5,8 +5,15 @@
   <link>https://nardlog.com</link>
   <description>AI 시대에 남기는 지극히 인간적인 기록들</description>
   <language>ko</language>
-  <lastBuildDate>Mon, 14 Dec 2026 13:23:59 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 10:08:58 GMT</lastBuildDate>
   <atom:link href="https://nardlog.com/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title><![CDATA[GitHub Dependabot 취약점 패치 실전 가이드와 최근 보안 이슈]]></title>
+    <link>https://nardlog.com/posts/20261223-1-github-dependabot-npm-vulnerability-patch-guide/</link>
+    <guid>https://nardlog.com/posts/20261223-1-github-dependabot-npm-vulnerability-patch-guide/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[GitHub Dependabot PR 머지만으로 끝나지 않는 npm 간접 의존성 취약점 패치 절차를 정리했습니다. Next.js 16.5.x 보안 패치, es-toolkit, js-yaml 등 2026년 최근 보안 이슈와 실전 점검 체크리스트를 확인하세요.]]></description>
+  </item>
   <item>
     <title><![CDATA[모두의 AI 출시 총정리: 에이닷올·톡톡박사·이음큐브 기능과 계획]]></title>
     <link>https://nardlog.com/posts/20261214-1-everyone-ai-launch-features-roadmap-guide/</link>

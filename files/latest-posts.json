@@ -1,5 +1,11 @@
 [
   {
+    "title": "GitHub Dependabot 취약점 패치 실전 가이드와 최근 보안 이슈",
+    "category": "Dev & Software",
+    "file": "posts/20261223-1-github-dependabot-npm-vulnerability-patch-guide.md",
+    "date": "20261223"
+  },
+  {
     "title": "모두의 AI 출시 총정리: 에이닷올·톡톡박사·이음큐브 기능과 계획",
     "category": "AI & Intelligence",
     "file": "posts/20261214-1-everyone-ai-launch-features-roadmap-guide.md",
@@ -52,11 +58,5 @@
     "category": "Lifestyle & Tech",
     "file": "posts/20261121-1-your-chairs-think-mesh-child-chair-review.md",
     "date": "20261121"
-  },
-  {
-    "title": "NGINX 취약점 NGINX2Root, 영향 확인과 패치 방법",
-    "category": "Dev & Software",
-    "file": "posts/20261120-2-nginx2root-cve-2026-123007-security-advisory-guide.md",
-    "date": "20261120"
   }
 ]

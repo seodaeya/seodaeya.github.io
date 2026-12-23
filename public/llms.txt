@@ -44,7 +44,8 @@
 - [중국 문샷 AI Kimi 3(K3) 공개: 2.8조 파라미터 기술 스펙 분석](https://nardlog.com/posts/20260803-1-kimi-k3-moonshot-ai/) (2026-08-03): 초대용량 문서 분석과 장문 추론에 특화된 Moonshot AI의 Kimi 모델 아키텍처와 글로벌 AI 검색 시장에서의 차별화 강점을 분석합니다.
 - [AI 결정 시대에 인간에게 남은 질문: 휴먼 인 더 루프](https://nardlog.com/posts/20260723-1-human-in-the-loop-ai-ethics/) (2026-07-23): 생성형 AI 시대에 인간의 개입과 통제(Human-in-the-loop)가 왜 필수적인지, 윤리적 거버넌스와 공존의 철학적 기준을 고찰합니다.
 
-## Dev & Software (22)
+## Dev & Software (23)
+- [GitHub Dependabot 취약점 패치 실전 가이드와 최근 보안 이슈](https://nardlog.com/posts/20261223-1-github-dependabot-npm-vulnerability-patch-guide/) (2026-12-23): GitHub Dependabot PR 머지만으로 끝나지 않는 npm 간접 의존성 취약점 패치 절차를 정리했습니다. Next.js 16.5.x 보안 패치, es-toolkit, js-yaml 등 2026년 최근 보안 이슈와 실전 점검 체크리스트를 확인하세요.
 - [애드센스 대안 Monetag(모네태그) 가이드: 가입·설치·정산 총정리](https://nardlog.com/posts/20261207-2-monetag-adsense-alternative-setup-payout-guide/) (2026-12-07): 구글 애드센스 승인이 막힌 개인 블로그·웹앱을 위한 대안 광고 플랫폼 Monetag(모네태그)의 특징, 도메인 인증(sw.js) 및 MultiTag 설치 방법, Priority Program 등급별 정산 기준, SEO·UX 주의사항을 정리합니다.
 - [Cloudflare 도메인 이메일 무료 설정: 수신·Gmail 발신 가이드](https://nardlog.com/posts/20261207-1-cloudflare-email-routing-gmail-smtp-setup-guide/) (2026-12-07): Cloudflare Email Routing으로 도메인 이메일을 무료로 수신하고 Gmail SMTP로 발신하는 방법, 2027년 1월 Gmail Send as 종료 대안과 SPF·Catch-all·앱 비밀번호 보안 수칙을 정리합니다.
 - [NGINX 취약점 NGINX2Root, 영향 확인과 패치 방법](https://nardlog.com/posts/20261120-2-nginx2root-cve-2026-123007-security-advisory-guide/) (2026-11-20): 2026년 11월 공개된 NGINX 치명적 보안 취약점 'NGINX2Root'(CVE-2026-123007 등)의 원인과 영향 버전, KISA 권고 패치 버전(1.30.7 · 1.31.9) 및 임시 HTTP/2 비활성화 대응 방법을 정리합니다.

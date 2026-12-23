@@ -3,6 +3,348 @@
 > Source: https://nardlog.com/ | Summary Index: https://nardlog.com/llms.txt
 
 ---
+## GitHub Dependabot 취약점 패치 실전 가이드와 최근 보안 이슈
+- URL: https://nardlog.com/posts/20261223-1-github-dependabot-npm-vulnerability-patch-guide/
+- Category: Dev & Software
+- Published: 2026-12-23
+- Tags: Dependabot, 보안취약점, npm audit, Next.js, 공급망보안
+- Summary: GitHub Dependabot PR 머지만으로 끝나지 않는 npm 간접 의존성 취약점 패치 절차를 정리했습니다. Next.js 16.5.x 보안 패치, es-toolkit, js-yaml 등 2026년 최근 보안 이슈와 실전 점검 체크리스트를 확인하세요.
+
+> 핵심 요약: GitHub Dependabot의 버전 업데이트는 package.json의 직접 의존성을 주기적으로 최신 버전으로 올려 주는 장치이고, 취약점 대응은 저장소 보안 설정에서 별도로 켜는 Dependabot 보안 업데이트와 npm audit이 담당합니다. package-lock.json 깊숙이 남아 있는 간접(Transitive) 의존성 취약점은 PR 머지 이후 npm audit으로 한 번 더 점검해야 완전히 해소됩니다. 2026년 말 기준 Next.js 16.5.2 보안 패치(현재 16.5.3), es-toolkit 코드 주입, js-yaml CPU DoS 등 실제 웹 생태계 보안 이슈를 바탕으로 실전 대응 루틴을 정리했습니다.
+
+## 1. Dependabot PR을 머지했는데도 취약점이 남는 이유
+
+정적 블로그나 웹 서비스를 운영하다 보면 GitHub Dependabot이 매주 자동으로 의존성 업데이트 PR을 열어줍니다. 실제로 본 블로그(Next.js 16 정적 Export 기반)에서도 Dependabot의 npm-minor-and-patch 그룹 PR을 머지해 next(16.5.0 ➔ 16.5.3), @google-analytics/data(7.3.0 ➔ 7.4.1), @types/node(26.6.11 ➔ 26.6.12), @types/react(19.3.3 ➔ 19.3.4)를 올렸습니다.
+
+문제는 PR 머지 직후 로컬에서 npm ci와 npm audit을 실행했을 때 High 등급 취약점 2건이 그대로 남아 있었다는 점입니다. es-toolkit과 js-yaml이었고, 원인은 다음 타임라인을 보면 분명해집니다.
+
+  
+    
+      시점 (KST)
+      사건
+      내용
+    
+  
+  
+    
+      12-16 06:24
+      Next.js 16.5.2 보안 릴리스
+      보안 권고 8건(High 5·Moderate 3) 패치, 15.x 15.5.31도 함께 배포(12-15 21:24 UTC)
+    
+    
+      12-17 14:48
+      Next.js 16.5.3 릴리스
+      보안 패치가 아닌 버그픽스 백포트
+    
+    
+      12-21 09:24
+      Dependabot 그룹 PR 커밋 생성
+      next·@google-analytics/data·@types/node·@types/react 4개 직접 의존성 갱신
+    
+    
+      12-23 03:43
+      es-toolkit 보안 권고 공개
+      GHSA-mc5p-3gj7-h877 / CVE-2026-144776 (High, CVSS 8.1)
+    
+    
+      12-23 17:57
+      Dependabot PR 머지
+      lockfile에는 es-toolkit@1.51.0·js-yaml@3.14.2가 그대로 잔존
+    
+    
+      12-23 18:06
+      npm audit fix 커밋
+      두 패키지의 버전·해시 6줄 교체(삭제 6줄·추가 6줄), 감사 High 2건 ➔ 0건
+    
+  
+
+이유는 두 가지입니다. 첫째, npm 기준 Dependabot 버전 업데이트는 package.json에 선언된 직접 의존성을 갱신하는 기능이라, gray-matter@4.0.3 아래 lockfile에 고정된 js-yaml이나 mermaid@12.4.1 아래의 es-toolkit 같은 간접 의존성은 그대로 남기 쉽습니다. 둘째, 버전 업데이트는 취약점을 인지해 동작하는 기능이 아니며 기본 3일 쿨다운이 적용됩니다. es-toolkit 권고는 이 PR이 만들어진 뒤에 공개됐고, 취약점 대응은 별도로 활성화하는 Dependabot 보안 업데이트와 npm audit이 맡습니다.
+
+  
+    
+      구분
+      Dependabot 버전 업데이트
+      Dependabot 보안 업데이트 + npm audit
+    
+  
+  
+    
+      설정 위치
+      .github/dependabot.yml의 스케줄·그룹 설정
+      저장소 보안 설정에서 Dependabot alerts·보안 업데이트를 별도 활성화, npm audit은 수동·CI 실행
+    
+    
+      주요 대상
+      package.json의 직접 의존성(npm 기준)
+      dependency graph와 lockfile의 취약 패키지(간접 의존성 포함), 전체 lockfile 감사
+    
+    
+      실행 시점
+      dependabot.yml 스케줄 기준(기본 3일 쿨다운 적용)
+      취약점 alert가 생성되면 PR 시도(쿨다운 없음), 자동 해결이 불가능하면 alert에 오류 기록
+    
+    
+      한계점
+      취약점을 인지하지 못하며, 간접 의존성 패치가 누락될 수 있음
+      npm은 상위 의존성을 올려 해결할 수 있을 때만 자동 PR을 만들고, Major 파괴 변경·미등록 취약점은 수동 검토가 필요
+    
+  
+
+참고로 .github/dependabot.yml의 groups는 applies-to를 생략하면 버전 업데이트에만 적용됩니다. 보안 업데이트 PR도 묶고 싶다면 applies-to: security-updates인 그룹을 따로 두어야 합니다. open-pull-requests-limit 역시 버전 업데이트에만 적용되고, 보안 업데이트 PR은 별도 고정 한도(10개)를 씁니다.
+
+---
+
+## 2. 2026년 하반기 주요 웹·공급망 보안 이슈 정리
+
+최근 몇 달 사이 웹 프레임워크와 JavaScript 유틸리티, 서버 인프라 전반에서 굵직한 취약점이 연이어 공개되었습니다. 실제 블로그 운영과 웹 개발 환경에서 반드시 짚고 넘어가야 할 핵심 이슈를 정리했습니다.
+
+### 2-1. Next.js 16.5.x 보안 릴리스 (2026년 12월)
+
+2026년 12월 15일(UTC) Next.js 팀은 Active LTS 16.x와 Maintenance LTS 15.x를 대상으로 보안 패치 16.5.2와 15.5.31을 배포했습니다. 16.5.2에는 High 5건·Moderate 3건, 총 8건의 보안 권고가 포함됩니다.
+
+- High 5건:
+  - GHSA-4f2j-f7g9-g3gf: Vercel 호스팅 App Router 앱에서 Server Action 리다이렉트가 같은 앱의 다른 라우트를 거쳐 공격자 출처로 이어질 때 플랫폼 자격 증명 헤더(캐시 자격 증명·OIDC 토큰)가 노출될 수 있는 문제.
+  - GHSA-rq6j-fh97-5944: 자체 호스팅 앱이 사용자 지정 distDir을 public/처럼 정적으로 서빙되는 경로와 겹치게 설정하면 빌드 산출물과 Server Action 암호화 키가 노출되는 문제. 기본 .next 디렉터리는 영향받지 않습니다.
+  - GHSA-88fg-wmqf-r2vf: 스트리밍 Route Handler의 자동 HEAD 처리에서 발생하는 무인증 DoS.
+  - GHSA-8887-pcm3-cj28: 조작된 TIFF 이미지로 인한 이미지 최적화 DoS.
+  - GHSA-7v27-pfr2-q832: 자체 호스팅 이미지 최적화의 DoS.
+- Moderate 3건:
+  - GHSA-v7pf-f7p7-pj9g: App Router의 크로스 오리진 링크 프리페치를 통한 XSS.
+  - GHSA-v3w4-h9c5-whmh: 중복 쿼리 파라미터를 이용한 미들웨어(프록시) 인가 우회.
+  - GHSA-ccxq-p9j9-rxm5: Turbopack 폰트 다운로드가 침해된 인증 기관을 신뢰하는 문제.
+
+본 블로그 같은 정적 Export(output: 'export') 사이트는 Server Action·이미지 최적화·Route Handler 런타임을 사용하지 않으므로 이 중 상당수는 직접 영향이 없습니다. 그래도 빌드 도구(Turbopack)와 프레임워크 공통 코드의 수정이 포함되고, 향후 서버 기능을 추가하거나 빌드 체인을 유지할 때를 대비해 16.5.2 이상을 유지하는 편이 안전합니다. 16.5.3(12월 17일)은 보안 릴리스가 아닌 버그픽스 백포트이며, Next.js 15.x 보안 지원은 2027-01-31까지 연장되어 있습니다.
+
+### 2-2. es-toolkit 코드 주입 취약점 (GHSA-mc5p-3gj7-h877 / CVE-2026-144776)
+
+국내외 TypeScript 프로젝트에서 Lodash 대안으로 자리 잡은 es-toolkit의 Lodash 호환 모듈 es-toolkit/compat(src/compat/string/template.ts)에서 코드 주입 취약점이 보고되었습니다. 2026년 12월 22일(UTC) 공개된 High 등급 권고로 CVSS는 8.1이며, 영향 범위는 1.26.0부터 1.53.0까지입니다.
+
+- 공격 원리: template 함수가 options.variable, options.imports의 키, options.sourceURL 값을 검증 없이 new Function 소스에 삽입합니다. 애플리케이션이 신뢰할 수 없는 입력을 이 옵션 중 하나에라도 흘려보내면 템플릿을 호출하는 시점(컴파일 타임)에 임의 JavaScript가 실행됩니다. Node.js 환경에서는 프로세스 권한의 원격 코드 실행(RCE)으로 이어지고, 브라우저 번들에서는 해당 페이지 출처에서 스크립트가 실행됩니다. 권고의 CWE 분류는 CWE-94·CWE-95·CWE-1336이며, 루트 진입점 es-toolkit은 template을 export하지 않으므로 es-toolkit/compat만 영향받습니다.
+- 간접 유입 경로: 본 블로그는 es-toolkit을 직접 설치하지 않았지만, 다이어그램 렌더링 라이브러리 mermaid@12.4.1이 es-toolkit(^1.45.1)을 하위 의존성으로 선언하고 lockfile에서 1.51.0으로 해석되어 프로덕션 의존성 트리에 포함되었습니다.
+- 이 블로그의 실제 영향: mermaid는 es-toolkit/compat에서 isEmpty만 가져다 쓰고, 다이어그램 소스도 운영자가 작성한 마크다운에서만 나옵니다. 취약한 template 경로에 외부 입력이 유입되는 통로는 확인되지 않았습니다. 다만 프로덕션 의존성 트리에 취약 버전이 남아 있는 이상 감사 경고를 없애고 공급망 리스크를 줄이기 위해 즉시 패치하는 것이 맞습니다.
+- 조치 버전: es-toolkit 1.53.1 이상(패치 후 1.54.0 확인)으로 업데이트.
+
+### 2-3. js-yaml CPU 고갈 DoS 취약점 (CVE-2026-59870 외)
+
+마크다운 frontmatter나 설정 파일 파싱에 널리 쓰이는 js-yaml에서 2026년 6월부터 9월까지 알고리즘 복잡도 기반 DoS 권고가 연달아 공개되었습니다. 대표적으로 5.x의 !!omap 문제가 CVE-2026-59870(GHSA-724g-mxrg-4qvm)이고, 같은 비용 문제가 3.x·4.x에도 백포트되지 않은 건이 GHSA-5p4m-2wfm-xmqj입니다.
+
+  
+    
+      권고 / CVE
+      영향 범위와 원인
+      패치 버전
+    
+  
+  
+    
+      GHSA-724g-mxrg-4qvmCVE-2026-59870
+      5.0.0부터 5.2.0까지, YAML11_SCHEMA의 !!omap 중복 키 검사 O(n²)
+      5.2.1
+    
+    
+      GHSA-5p4m-2wfm-xmqj별도 CVE 없음
+      3.x·4.x, 같은 !!omap 문제의 백포트 누락
+      3.15.1 / 4.3.1
+    
+    
+      GHSA-h67p-54hq-rp68CVE-2026-53550
+      3.x(3.15.0 미만)·4.0.0부터 4.1.1까지, 같은 alias를 반복 병합하는 merge key 처리 O(K × M)
+      3.15.0 / 4.2.0
+    
+    
+      GHSA-52cp-r559-cp3mCVE-2026-59869
+      3.x(3.15.0 미만)·4.0.0부터 4.2.x까지, merge key 체인이 길어질 때 O(n²)
+      3.15.0 / 4.3.0
+    
+    
+      GHSA-2883-xcg3-v3hhCVE-2026-84375
+      3.x(3.15.2 미만)·4.0.0부터 4.3.1까지, maxTotalMergeKeys가 빈 매핑을 세지 않아 O(N × K) 소비
+      3.15.2 / 4.3.2
+    
+  
+
+- 공격 원리: !!omap은 항목마다 Array.prototype.indexOf로 중복 키를 선형 탐색해 항목 수 n에 대해 O(n²) 시간이 듭니다. merge key 계열은 같은 alias 반복, 체인형 병합, 빈 매핑 예산 우회 등 원인이 각각 다르지만 모두 입력 크기보다 훨씬 큰 CPU를 쓰게 만듭니다. js-yaml의 load()는 동기 실행이라, 악의적 YAML 한 건이 Node.js 단일 스레드 이벤트 루프를 막습니다. 공개 PoC 측정값(js-yaml 4.3.0, Node 20)으로는 80,000개 항목(약 1.26MB)에서 약 2.6초, 150,000개 항목(약 2.48MB)에서 약 10.8초가 걸렸습니다.
+- 간접 유입 경로: 마크다운 파서 gray-matter@4.0.3은 js-yaml(^3.13.1)을 하위 의존성으로 선언하고, lockfile에서 3.14.2로 해석되어 있었습니다. 정적 사이트 빌드 시 운영자가 작성한 마크다운 frontmatter만 파싱하므로 외부 공격 표면은 낮지만, CI 빌드 환경까지 생각하면 최신 패치를 유지하는 편이 안전합니다.
+- 조치 버전: 모든 권고를 피하려면 사용하는 메이저 라인에서 3.15.2·4.3.2·5.2.1 이상이 최소선입니다. 기준일 현재 최신 패치는 3.15.3·4.3.3·5.6.1이므로 각 라인의 최신 패치 버전으로 올리는 것을 권합니다. 이번 작업에서는 3.x 계열 최신인 3.15.3으로 패치했습니다.
+
+### 2-4. 2026년 하반기 인프라·런타임 보안 흐름
+
+프론트엔드 패키지뿐 아니라 서버·런타임 계층에서도 연말 대형 보안 권고가 잇따랐습니다.
+
+  
+    
+      이슈 / 패키지
+      식별자 및 유형
+      영향 범위 및 핵심 교훈
+    
+  
+  
+    
+      Next.js 16.5.x
+      GHSA-4f2j-f7g9-g3gf 외 8건(16.5.2 보안 패치)
+      Server Action 리다이렉트, distDir, 이미지 최적화, Route Handler 등. 16.x Active LTS·15.x Maintenance LTS 패치 트랙을 추적해야 합니다. 16.5.3은 버그픽스 백포트입니다.
+    
+    
+      es-toolkit
+      CVE-2026-144776GHSA-mc5p-3gj7-h877
+      1.26.0부터 1.53.0까지, es-toolkit/compat의 template 옵션 주입. mermaid 등 상위 패키지를 통한 간접 유입 여부와 실제 도달성을 함께 확인해야 합니다.
+    
+    
+      js-yaml
+      CVE-2026-59870 외GHSA-5p4m-2wfm-xmqj 등 4건
+      !!omap·merge key 처리의 O(n²) 동기 이벤트 루프 차단 DoS. 빌드 전용(dev)인지 런타임 입력 파싱인지 구분해 평가하고, 메이저 라인별 최신 패치를 적용해야 합니다.
+    
+    
+      인프라·런타임
+      Java4Shell / Nginx2Root
+      단일 앱 패치를 넘어 웹 서버·JVM 계층 동시 점검 필요. ([Java4Shell 분석](/posts/20261118-1-java4shell-cve-2026-114938-security-advisory-guide/), [Nginx2Root 분석](/posts/20261120-2-nginx2root-cve-2026-123007-security-advisory-guide/))
+    
+  
+
+2026년 전반의 대규모 장애와 침해 사고가 개발팀의 보안 운영 기준을 어떻게 바꾸고 있는지는 [2026년 사이버 보안 동향 분석 글](/posts/20261119-1-us-cybersecurity-anxiety-outages-breaches-2026/)에서도 별도로 정리해 두었습니다.
+
+---
+
+## 3. 실전에서 바로 쓰는 Dependabot + npm audit 패치 루틴
+
+의존성 보안 관리는 한 번의 대청소보다 "자동 PR + 머지 후 3단계 검증"을 루틴으로 고정하는 편이 훨씬 안전하고 품이 적게 듭니다.
+
+### Step 1. .github/dependabot.yml 그룹 설정으로 PR 피로도 낮추기
+
+패키지마다 PR이 10개씩 열리면 리뷰를 미루다가 보안 패치까지 놓치기 쉽습니다. minor와 patch 업데이트를 하나의 그룹으로 묶고, 파괴적 변경이 큰 패키지(예: marked, typescript)의 major 업데이트는 ignore로 제외하면 유지보수 부담이 크게 줄어듭니다.
+
+```yaml
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Seoul"
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "marked"
+        update-types: ["version-update:semver-major"]
+    labels:
+      - "dependencies"
+```
+
+이 설정은 버전 업데이트 PR에만 적용됩니다. 보안 업데이트는 저장소의 Settings ➔ Security ➔ Code security에서 Dependabot alerts와 Dependabot security updates를 별도로 켜야 동작합니다. 보안 업데이트 PR까지 그룹으로 묶으려면 groups에 applies-to: security-updates를 지정한 그룹을 따로 추가하면 됩니다.
+
+### Step 2. PR 머지 직후 간접 의존성 감사와 영향도 판별
+
+Dependabot PR을 머지한 뒤 로컬 또는 CI에서 아래 순서로 확인합니다.
+
+```bash
+# 1. lockfile 기준 클린 설치
+npm ci
+
+# 2. 프로덕션 의존성 우선 점검 후 전체 트리 감사
+npm audit --omit=dev
+npm audit
+
+# 3. 취약 패키지가 어디서 유입되었는지 경로 추적
+npm ls es-toolkit js-yaml
+```
+
+여기서 중요한 판단 기준은 실제 공격 표면(Reachability)입니다. 취약한 패키지가 의존성 트리에 포함됐다는 사실과, 그 취약 함수에 외부 입력이 실제로 도달한다는 것은 별개입니다.
+- es-toolkit처럼 프로덕션 의존성 트리(브라우저 번들·상위 라이브러리)에 들어가는 패키지는 우선순위가 높습니다. 다만 이 블로그의 mermaid는 es-toolkit/compat의 isEmpty만 사용하고 다이어그램도 운영자가 작성한 글에서만 나오므로, template 주입 경로는 확인되지 않았습니다.
+- js-yaml처럼 정적 사이트 빌드 시 운영자 마크다운만 파싱하는 devDependencies 경로는 외부 공격 표면이 낮지만, CI 빌드 환경과 향후 서버 코드 재사용 가능성, 감사 경고를 없애기 위해 함께 패치해 두는 것이 원칙입니다.
+
+### Step 3. 비파괴 패치 적용 및 회귀 테스트
+
+npm audit fix는 package.json의 semver 범위를 넘지 않는 선에서 package-lock.json과 node_modules를 안전하게 갱신합니다. --force 옵션은 예상치 못한 Major 다운그레이드나 업그레이드를 강제할 수 있으므로 함부로 쓰지 않습니다.
+
+```bash
+# 1. semver 호환 범위 내 자동 패치
+npm audit fix
+
+# 2. 잔여 취약점 0건 확인
+npm audit
+
+# 3. 단위 테스트 + 전체 프로덕션 빌드 검증
+npm test && npm run build
+```
+
+자동 패치로 해결되지 않는 항목은 npm ls &lt;패키지명&gt;으로 유입 경로를 확인한 뒤 상위 패키지를 업그레이드하고, 그게 어렵다면 package.json의 overrides로 하위 의존성 버전을 고정하는 방법을 검토합니다. overrides는 강제 고정이라 상위 패키지가 업데이트되면 불필요해질 수 있으므로, 테스트와 함께 주기적으로 재점검해야 합니다.
+
+```json
+{
+  "overrides": {
+    "js-yaml": "^3.15.3"
+  }
+}
+```
+
+실제로 이번 작업에서는 package-lock.json에서 두 패키지의 version·resolved·integrity 6줄을 교체(삭제 6줄·추가 6줄)해 es-toolkit(1.51.0 ➔ 1.54.0)과 js-yaml(3.14.2 ➔ 3.15.3)을 모두 패치했고, npm audit에서 found 0 vulnerabilities 상태를 확인했습니다. 33개 단위 테스트와 100개 정적 HTML 페이지 빌드가 SEO 가드레일까지 회귀 없이 통과했습니다.
+
+---
+
+## 4. 정적 사이트·블로그 운영자가 함께 챙겨야 할 보안 가드레일
+
+의존성 패치만으로는 모든 웹 취약점을 막을 수 없습니다. 빌드 파이프라인에 아래 3가지 안전장치를 같이 걸어두면 실수로 인한 보안 사고 위험을 크게 줄일 수 있습니다.
+
+1. 정적 산출물 비밀키 스캔: 빌드 검증 스크립트(verify-seo.js)가 최종 생성된 HTML 산출물에서 개인키(BEGIN PRIVATE KEY)나 Google API 키(AIza...), GitHub 토큰(ghp_...) 패턴이 포함됐는지 자동 검사해 배포 전에 차단합니다. 현재 검사 범위는 HTML까지이며, JS 청크까지 확장하면 더 촘촘해집니다.
+2. 외부 링크 및 HTML 주입 위생 관리: dangerouslySetInnerHTML은 빌드 타임에 검증된 마크다운 HTML에만 제한하고, 사용자 입력이나 URL 쿼리를 그대로 주입하지 않습니다. target="_blank"를 쓰는 컴포넌트는 rel="noopener noreferrer"를 함께 지정하며, 마크다운 렌더러에도 외부 링크 rel 자동 부여를 추가하면 누락을 막을 수 있습니다.
+3. 시크릿 분리 및 최소 권한: GA4 서비스 계정 키, 배포 토큰, API 키는 절대 저장소에 커밋하지 않고 GitHub Actions Secrets 또는 Cloudflare Workers Secrets에만 보관합니다.
+
+---
+
+## 5. 배포 전 보안 점검 체크리스트
+
+- ☐ Dependabot alerts·보안 업데이트가 저장소 보안 설정에서 활성화되어 있는지 확인
+- ☐ PR 머지 후 npm ci로 lockfile 기준 클린 설치
+- ☐ npm audit --omit=dev로 프로덕션 의존성, npm audit으로 전체 트리 확인
+- ☐ 취약 패키지는 npm ls &lt;패키지명&gt;으로 유입 경로와 런타임 도달성 확인
+- ☐ npm audit fix 적용 후 남는 항목은 상위 업그레이드·overrides 검토(--force 지양)
+- ☐ lockfile diff에서 예상치 못한 Major 변경이나 신규 패키지가 없는지 검토
+- ☐ npm test ➔ npm run build ➔ verify-seo.js 통과 확인
+- ☐ HTML 산출물·저장소에 비밀키와 API 토큰이 섞이지 않았는지 확인
+
+---
+
+## 자주 묻는 질문 (FAQ)
+
+### Q1. Dependabot PR만 잘 머지하면 npm audit을 따로 실행하지 않아도 되나요?
+아닙니다. Dependabot 버전 업데이트 PR은 주로 package.json에 명시된 직접 의존성을 갱신하고, 보안 업데이트는 별도 설정으로 켜야 동작합니다. 보안 업데이트를 켜 두면 취약한 간접 의존성도 상위 의존성 업데이트 PR로 처리되지만, 감지 시점과 해결 가능성은 보장되지 않습니다. 이번에 확인된 es-toolkit이나 js-yaml처럼 lockfile에 구버전이 남는 경우가 있으므로, PR 머지 후 npm audit으로 전체 트리를 한 번 더 검증하는 습관이 필요합니다.
+
+### Q2. npm audit fix --force를 바로 실행해도 괜찮을까요?
+권장하지 않습니다. --force 옵션은 호환성이 깨지는 Major 버전 변경(또는 오히려 구버전으로의 다운그레이드)을 강제로 적용해 빌드가 깨지거나 런타임 오류가 발생할 수 있습니다. 먼저 일반 npm audit fix로 해결되는 항목을 처리하고, 남는 항목은 npm ls 패키지명으로 유입 경로를 확인한 뒤 상위 패키지 업그레이드나 overrides 적용을 검토해야 합니다.
+
+### Q3. 정적 블로그(GitHub Pages)는 백엔드 서버가 없는데도 의존성 보안 패치가 필요한가요?
+필요합니다. 첫째, mermaid처럼 클라이언트 번들에 포함되는 라이브러리는 취약 함수에 외부 입력이 도달할 경우 방문자 브라우저에서 스크립트가 실행될 수 있습니다. 둘째, CI/CD 빌드 파이프라인(GitHub Actions)에서 실행되는 패키지나 공급망 악성 코드는 빌드 환경의 시크릿과 배포 토큰을 노릴 수 있으므로, 정적 사이트라도 프론트엔드 번들과 빌드 도구 모두 최신 보안 패치를 유지해야 합니다. 다만 실제 악용 가능성은 취약 함수의 도달성에 따라 달라집니다. 이 블로그의 다이어그램은 운영자가 작성한 글에서만 나오므로 이번 es-toolkit 취약점의 실제 악용 경로는 확인되지 않았고, 의존성 트리와 공급망 위생을 위해 방어적으로 패치했습니다.
+
+### Q4. npm ci와 npm install 중 보안 패치 검증에는 무엇을 써야 하나요?
+Dependabot PR을 머지한 직후 상태를 검증할 때는 반드시 npm ci를 사용해야 합니다. npm ci는 package-lock.json에 기록된 정확한 버전과 무결성 해시(integrity) 그대로 설치하며, package.json과 lockfile이 어긋나면 설치를 중단합니다. 다만 OS나 Node.js 버전까지 자동으로 같아지는 것은 아니므로, .nvmrc·engines와 CI의 actions/setup-node로 Node 버전을 맞춰야 배포 환경과 동일한 의존성 트리를 재현할 수 있습니다.
+
+---
+
+> 참고 자료 (기준일: 2026년 12월 23일)
+>
+> - [GitHub Advisory Database — GHSA-mc5p-3gj7-h877 (`es-toolkit` `compat` `template` 옵션 주입, `CVE-2026-144776`)](https://github.com/advisories/GHSA-mc5p-3gj7-h877)
+> - [GitHub Advisory Database — GHSA-724g-mxrg-4qvm (`js-yaml` 5.x `!!omap` DoS, `CVE-2026-59870`)](https://github.com/advisories/GHSA-724g-mxrg-4qvm)
+> - [GitHub Advisory Database — GHSA-5p4m-2wfm-xmqj (`js-yaml` 3.x·4.x `!!omap` 백포트 누락)](https://github.com/advisories/GHSA-5p4m-2wfm-xmqj)
+> - [GitHub Advisory Database — GHSA-h67p-54hq-rp68 (`js-yaml` 반복 alias merge key, `CVE-2026-53550`)](https://github.com/advisories/GHSA-h67p-54hq-rp68)
+> - [GitHub Advisory Database — GHSA-52cp-r559-cp3m (`js-yaml` merge-key 체인, `CVE-2026-59869`)](https://github.com/advisories/GHSA-52cp-r559-cp3m)
+> - [GitHub Advisory Database — GHSA-2883-xcg3-v3hh (`js-yaml` 빈 매핑 merge 우회, `CVE-2026-84375`)](https://github.com/advisories/GHSA-2883-xcg3-v3hh)
+> - [Next.js v16.5.2 릴리스 노트 — 2026년 12월 보안 패치 8건](https://github.com/vercel/next.js/releases/tag/v16.5.2)
+> - [Next.js v16.5.3 릴리스 노트 — 버그픽스 백포트](https://github.com/vercel/next.js/releases/tag/v16.5.3)
+> - [Next.js Support Policy — Active LTS·Maintenance LTS 지원 기간](https://nextjs.org/support-policy)
+> - [GitHub Docs — About Dependabot security updates](https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/about-dependabot-security-updates)
+> - [GitHub Docs — About Dependabot version updates](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/about-dependabot-version-updates)
+> - [GitHub Docs — Dependabot options reference](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference)
+> - 관련 글: [Java4Shell(CVE-2026-114938) 보안 권고 분석](/posts/20261118-1-java4shell-cve-2026-114938-security-advisory-guide/), [Nginx2Root(CVE-2026-123007) 보안 권고 분석](/posts/20261120-2-nginx2root-cve-2026-123007-security-advisory-guide/), [2026년 사이버 보안 동향 분석](/posts/20261119-1-us-cybersecurity-anxiety-outages-breaches-2026/)
+
+---
 ## 모두의 AI 출시 총정리: 에이닷올·톡톡박사·이음큐브 기능과 계획
 - URL: https://nardlog.com/posts/20261214-1-everyone-ai-launch-features-roadmap-guide/
 - Category: AI & Intelligence
