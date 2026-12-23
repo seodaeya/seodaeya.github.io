@@ -31,7 +31,8 @@ export default function SeriesNav({ title, posts, currentId }) {
                 </span>
               ) : (
                 <Link
-                  href={`/posts/${post.id}`}
+                  href={`/posts/${post.id}/`}
+                  prefetch={false}
                   style={{ color: 'var(--accent-light)', fontWeight: 600, textDecoration: 'none' }}
                 >
                   Part {i + 1}. {post.title}
@@ -44,7 +45,8 @@ export default function SeriesNav({ title, posts, currentId }) {
       <div style={{ display: 'flex', gap: '10px', marginTop: '16px', flexWrap: 'wrap' }}>
         {currentIndex > 0 && (
           <Link
-            href={`/posts/${posts[currentIndex - 1].id}`}
+            href={`/posts/${posts[currentIndex - 1].id}/`}
+            prefetch={false}
             style={{
               padding: '8px 16px',
               borderRadius: '20px',
@@ -60,7 +62,8 @@ export default function SeriesNav({ title, posts, currentId }) {
         )}
         {currentIndex !== -1 && currentIndex < posts.length - 1 && (
           <Link
-            href={`/posts/${posts[currentIndex + 1].id}`}
+            href={`/posts/${posts[currentIndex + 1].id}/`}
+            prefetch={false}
             style={{
               padding: '8px 16px',
               borderRadius: '20px',

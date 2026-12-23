@@ -499,7 +499,7 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
                   Featured Video
                 </span>
                 <h2 className={styles.showcaseTitle}>
-                  <Link href={`/${featuredVideo.file.replace('.md', '')}`} prefetch={false}>
+                  <Link href={`/${featuredVideo.file.replace('.md', '')}/`} prefetch={false}>
                     {featuredVideo.title}
                   </Link>
                 </h2>
@@ -552,7 +552,7 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
                   {displayedPosts.map((post, idx) => (
                     <Link 
                       key={post.file} 
-                      href={`/${post.file.replace('.md', '')}`} 
+                      href={`/${post.file.replace('.md', '')}/`} 
                       prefetch={false}
                       className={styles.miniCard}
                       style={!isFiltering && idx >= visiblePostCount ? { display: 'none' } : undefined}
@@ -606,7 +606,7 @@ export default function Home({ allPosts = [], allVideos = [], trendingData = { u
                   {displayedVideos.map((video, idx) => (
                     <Link 
                       key={video.file} 
-                      href={`/${video.file.replace('.md', '')}`} 
+                      href={`/${video.file.replace('.md', '')}/`} 
                       prefetch={false}
                       className={`${styles.miniCard} ${styles.videoMiniCard}`}
                       style={!cleanQuery && idx >= visibleVideoCount ? { display: 'none' } : undefined}

@@ -110,7 +110,7 @@ export default function Bookmarks() {
                   style={{ padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', minWidth: 0 }}>
-                    <Link href={`/posts/${b.id}`} style={{ color: 'var(--text-primary)', fontWeight: 700, textDecoration: 'none' }}>
+                    <Link href={`/posts/${b.id}/`} prefetch={false} style={{ color: 'var(--text-primary)', fontWeight: 700, textDecoration: 'none' }}>
                       {b.title || b.id}
                     </Link>
                     {isContentRead(`posts/${b.id}`, readSet) && (

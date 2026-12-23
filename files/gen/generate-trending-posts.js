@@ -259,7 +259,7 @@ function getPreservedViewsMap() {
       if (Array.isArray(baselineData.posts)) {
         baselineData.posts.forEach(p => {
           if (p.views && p.url) {
-            const slug = p.url.replace('/posts/', '');
+            const slug = p.url.replace(/^\/posts\//, '').replace(/\/+$/, '');
             viewsMap[slug] = p.views;
           }
         });
@@ -274,7 +274,7 @@ function getPreservedViewsMap() {
       const list = prevTrending.allPosts || prevTrending.posts || [];
       list.forEach(p => {
         if (p.views && p.url) {
-          const slug = p.url.replace('/posts/', '');
+          const slug = p.url.replace(/^\/posts\//, '').replace(/\/+$/, '');
           if (!viewsMap[slug]) {
             viewsMap[slug] = p.views;
           }
@@ -346,7 +346,7 @@ async function main() {
     const newBaselineMap = {};
     const baselinePosts = rankedBaseline.map((item, idx) => {
       const rank = idx + 1;
-      const url = `/posts/${item.slug}`;
+      const url = `/posts/${item.slug}/`;
       newBaselineMap[url] = rank;
       return {
         rank,
@@ -386,8 +386,8 @@ async function main() {
   // 5. 월간 기준 순위 대비 일일 변동폭(▲, ▼, -, NEW) 계산
   const allRankedList = scoredPosts.map((item, currentIdx) => {
     const currentRank = currentIdx + 1;
-    const postUrl = `/posts/${item.slug}`;
-    const prevRank = monthlyBaselineMap[postUrl];
+    const postUrl = `/posts/${item.slug}/`;
+    const prevRank = monthlyBaselineMap[postUrl] ?? monthlyBaselineMap[`/posts/${item.slug}`];
     let change = 'same';
     let changeText = '-';
 
