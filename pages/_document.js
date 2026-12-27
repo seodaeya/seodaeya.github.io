@@ -1,5 +1,4 @@
 import { Html, Head, Main, NextScript } from 'next/document';
-import { ADMIN_NOADS_DURATION_MS, ADMIN_NOADS_KEY } from '@/lib/adminNoAds.mjs';
 
 export default function Document() {
   return (
@@ -7,13 +6,6 @@ export default function Document() {
       <Head>
         {/* Google AdSense Account Verification Meta (Script is conditionally loaded in SEO.js only on indexable pages) */}
         <meta name="google-adsense-account" content="ca-pub-9646087317436086" />
-
-        {/* Monetag 개별 존 2종 (Vignette + In-Page Push, OnClick Popunder 제외 · 운영자 1시간 차단 + 초기 FCP/LCP 보호 지연 로드) */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var k=${JSON.stringify(ADMIN_NOADS_KEY)};var u=new URL(window.location.href);var found=null;u.searchParams.forEach(function(v,key){if(key.toLowerCase()==='isadmin'){found={key:key,val:String(v).toLowerCase()};}});if(found){if(found.val==='true'||found.val==='1'){localStorage.setItem(k,String(Date.now()+${ADMIN_NOADS_DURATION_MS}));}else if(found.val==='false'||found.val==='0'){localStorage.removeItem(k);}u.searchParams.delete(found.key);window.history.replaceState(null,'',u.pathname+(u.search||'')+(u.hash||''));}var expiresAt=Number(localStorage.getItem(k));if(Number.isSafeInteger(expiresAt)&&expiresAt>Date.now())return;localStorage.removeItem(k);}catch(e){}var loaded=false;function loadMonetag(){if(loaded)return;loaded=true;var zones=[{zone:'12439896',src:'https://n6wxm.com/vignette.min.js'},{zone:'12439898',src:'https://nap5k.com/tag.min.js'}];var target=document.head||document.documentElement;zones.forEach(function(z){var s=document.createElement('script');s.dataset.zone=z.zone;s.src=z.src;s.async=true;s.setAttribute('data-cfasync','false');target.appendChild(s);});}var evs=['scroll','touchstart','pointerdown','keydown'];for(var i=0;i<evs.length;i++){window.addEventListener(evs[i],loadMonetag,{passive:true,once:true});}window.addEventListener('load',function(){if('requestIdleCallback' in window){requestIdleCallback(function(){setTimeout(loadMonetag,7000);},{timeout:9000});}else{setTimeout(loadMonetag,7000);}},{once:true});})();`,
-          }}
-        />
 
         {/* Static Hosting Security Meta Directives */}
         <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
