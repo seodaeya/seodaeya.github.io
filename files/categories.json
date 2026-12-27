@@ -402,6 +402,17 @@
   ],
   "Dev & Software": [
     {
+      "title": "Next.js 없는 React CSR, 프리렌더링으로 정적 HTML 생성",
+      "file": "posts/20261227-1-react-csr-build-time-prerendering-static-html-guide.md",
+      "tags": [
+        "React",
+        "CSR",
+        "프리렌더링",
+        "Vite",
+        "SEO"
+      ]
+    },
+    {
       "title": "GitHub Dependabot 취약점 패치 실전 가이드와 최근 보안 이슈",
       "file": "posts/20261223-1-github-dependabot-npm-vulnerability-patch-guide.md",
       "tags": [

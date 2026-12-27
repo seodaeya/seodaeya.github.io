@@ -5,8 +5,15 @@
   <link>https://nardlog.com</link>
   <description>AI 시대에 남기는 지극히 인간적인 기록들</description>
   <language>ko</language>
-  <lastBuildDate>Wed, 23 Dec 2026 10:08:58 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 08:21:00 GMT</lastBuildDate>
   <atom:link href="https://nardlog.com/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title><![CDATA[Next.js 없는 React CSR, 프리렌더링으로 정적 HTML 생성]]></title>
+    <link>https://nardlog.com/posts/20261227-1-react-csr-build-time-prerendering-static-html-guide/</link>
+    <guid>https://nardlog.com/posts/20261227-1-react-csr-build-time-prerendering-static-html-guide/</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[Next.js 도입 없이 일반 React(Vite) CSR 앱에서 빌드 타임 프리렌더링으로 라우트별 정적 HTML을 생성하는 실전 전략을 정리했습니다. renderToString과 헤드리스 브라우저 비교, 하이드레이션·데이터 주입 주의점까지 확인하세요.]]></description>
+  </item>
   <item>
     <title><![CDATA[GitHub Dependabot 취약점 패치 실전 가이드와 최근 보안 이슈]]></title>
     <link>https://nardlog.com/posts/20261223-1-github-dependabot-npm-vulnerability-patch-guide/</link>

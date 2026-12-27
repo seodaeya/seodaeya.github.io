@@ -1,5 +1,11 @@
 [
   {
+    "title": "Next.js 없는 React CSR, 프리렌더링으로 정적 HTML 생성",
+    "category": "Dev & Software",
+    "file": "posts/20261227-1-react-csr-build-time-prerendering-static-html-guide.md",
+    "date": "20261227"
+  },
+  {
     "title": "GitHub Dependabot 취약점 패치 실전 가이드와 최근 보안 이슈",
     "category": "Dev & Software",
     "file": "posts/20261223-1-github-dependabot-npm-vulnerability-patch-guide.md",
@@ -51,12 +57,6 @@
     "title": "전동 모션데스크 추천: Xpanse 1200×600 조립·사용법 후기",
     "category": "Hardware & DIY",
     "file": "posts/20261121-2-xpanse-electric-standing-desk-assembly-guide.md",
-    "date": "20261121"
-  },
-  {
-    "title": "초등학생 의자 추천: 유어체어스 띵크 메쉬 재구매 조립 후기",
-    "category": "Lifestyle & Tech",
-    "file": "posts/20261121-1-your-chairs-think-mesh-child-chair-review.md",
     "date": "20261121"
   }
 ]
