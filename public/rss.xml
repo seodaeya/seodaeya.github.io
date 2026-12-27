@@ -5,8 +5,15 @@
   <link>https://nardlog.com</link>
   <description>AI 시대에 남기는 지극히 인간적인 기록들</description>
   <language>ko</language>
-  <lastBuildDate>Sun, 27 Dec 2026 08:21:00 GMT</lastBuildDate>
+  <lastBuildDate>Sun, 27 Dec 2026 10:54:46 GMT</lastBuildDate>
   <atom:link href="https://nardlog.com/rss.xml" rel="self" type="application/rss+xml" />
+  <item>
+    <title><![CDATA[Raycast 실전 가이드: Spotlight 대체와 Jira·윈도우 연동]]></title>
+    <link>https://nardlog.com/posts/20261227-2-raycast-jira-confluence-windows-mac-productivity-guide/</link>
+    <guid>https://nardlog.com/posts/20261227-2-raycast-jira-confluence-windows-mac-productivity-guide/</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <description><![CDATA[macOS Spotlight을 대체하는 런처 Raycast로 Jira 티켓 검색·등록과 Confluence 문서 조회를 단축키 하나로 처리하는 방법을 정리했습니다. Windows 버전과 Cloud Sync로 Mac·PC 환경을 통합하는 실전 팁까지 확인하세요.]]></description>
+  </item>
   <item>
     <title><![CDATA[Next.js 없는 React CSR, 프리렌더링으로 정적 HTML 생성]]></title>
     <link>https://nardlog.com/posts/20261227-1-react-csr-build-time-prerendering-static-html-guide/</link>

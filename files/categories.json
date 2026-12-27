@@ -402,6 +402,17 @@
   ],
   "Dev & Software": [
     {
+      "title": "Raycast 실전 가이드: Spotlight 대체와 Jira·윈도우 연동",
+      "file": "posts/20261227-2-raycast-jira-confluence-windows-mac-productivity-guide.md",
+      "tags": [
+        "Raycast",
+        "Jira",
+        "Confluence",
+        "Windows",
+        "생산성도구"
+      ]
+    },
+    {
       "title": "Next.js 없는 React CSR, 프리렌더링으로 정적 HTML 생성",
       "file": "posts/20261227-1-react-csr-build-time-prerendering-static-html-guide.md",
       "tags": [
